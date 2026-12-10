@@ -1,0 +1,3842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>B.Pol.Sc. Sean — Ramkhamhaeng University Curriculum Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='26' fill='white'%3EPOL%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: 'Inter', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    html, body {
+      font-family: var(--font-sans);
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .code-font {
+      font-family: var(--font-mono);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-animate {
+      animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Sticky Top App Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 pt-3 pb-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-blue-700 text-white text-xs font-bold shadow-sm">POL</span>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 truncate">B.Pol.Sc. • Sean</h1>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 truncate">Political Science (Government) • Ramkhamhaeng University • 126 Credits</p>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-blue-50 border border-blue-200/70 text-xs font-semibold text-blue-800">
+            <span id="headerCreditsBadge" class="code-font">0/126 Cr.</span>
+            <span class="text-blue-300">|</span>
+            <span id="headerGpaxBadge" class="code-font">GPAX 0.00</span>
+          </div>
+          <input type="file" id="importJsonFileInput" accept=".json,application/json" onchange="handleImportJsonFile(event)" class="hidden" />
+          <button type="button" onclick="exportProgressJson()" title="Export Backup (JSON)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 transition">
+            <svg class="w-3.5 h-3.5 text-blue-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Export</span>
+          </button>
+          <button type="button" onclick="triggerImportJson()" title="Import Backup (JSON)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 transition">
+            <svg class="w-3.5 h-3.5 text-sky-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            <span>Import</span>
+          </button>
+          <button type="button" onclick="openResetConfirm()" title="Reset to Default Data" class="p-2 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Segmented Navigation Tabs -->
+      <nav class="mt-2.5 grid grid-cols-4 gap-1 p-1 rounded-2xl bg-slate-100/90 border border-slate-200/60" aria-label="Primary Tabs">
+        <button type="button" id="tab-overview" onclick="switchTab('overview')" class="tab-btn py-1.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+          Overview
+        </button>
+        <button type="button" id="tab-tracker" onclick="switchTab('tracker')" class="tab-btn py-1.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+          Courses <span id="tabTrackerCount" class="code-font text-[10px] opacity-75">42</span>
+        </button>
+        <button type="button" id="tab-catalog" onclick="switchTab('catalog')" class="tab-btn py-1.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+          Catalogue
+        </button>
+        <button type="button" id="tab-planner" onclick="switchTab('planner')" class="tab-btn py-1.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+          Planner &amp; Exams
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-4 pb-24">
+    <div id="view-overview" class="space-y-4"></div>
+    <div id="view-tracker" class="hidden space-y-3"></div>
+    <div id="view-catalog" class="hidden space-y-3"></div>
+    <div id="view-planner" class="hidden space-y-4"></div>
+  </main>
+
+  <!-- Bottom Sheet / Modal: Assign Course to Elective Slot -->
+  <div id="assignModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-[1px]" onclick="if(event.target===this) closeAssignModal()">
+    <div class="sheet-animate w-full sm:max-w-xl max-h-[88vh] flex flex-col bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="sm:hidden flex justify-center pt-2.5 pb-1">
+        <div class="w-10 h-1 rounded-full bg-slate-300"></div>
+      </div>
+
+      <div class="px-4 sm:px-6 pt-2 sm:pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <h2 id="assignModalTitle" class="text-base sm:text-lg font-bold text-slate-900 truncate">Select Course</h2>
+          <p id="assignModalSubtitle" class="text-xs text-slate-500 mt-0.5 truncate"></p>
+        </div>
+        <button type="button" onclick="closeAssignModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-4 sm:px-6 py-2.5 bg-slate-50/80 border-b border-slate-100 space-y-2">
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <input type="text" id="modalSearchInput" oninput="renderAssignModalList()" placeholder="Search course code or title..." class="w-full pl-8 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-blue-600" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </div>
+          <button type="button" onclick="toggleCustomCourseForm()" id="toggleCustomFormBtn" class="shrink-0 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+            + Custom
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-600">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+            <input type="checkbox" id="modalHideTaken" onchange="renderAssignModalList()" class="rounded text-blue-600 focus:ring-blue-500" />
+            <span>Hide courses already assigned to another slot</span>
+          </label>
+          <span id="modalCandidateCount" class="text-[11px] text-slate-400 code-font"></span>
+        </div>
+
+        <div id="customCourseBox" class="hidden p-3 rounded-2xl bg-amber-50/80 border border-amber-200/80 space-y-2">
+          <div class="text-[11px] font-semibold text-amber-900">Enter Custom Course Details (e.g., Free Elective / Other Faculty):</div>
+          <div class="grid grid-cols-3 gap-2">
+            <input type="text" id="customCodeInput" placeholder="Code (LAW3116)" class="col-span-2 px-2.5 py-1.5 text-xs rounded-xl border border-amber-300 bg-white code-font uppercase" />
+            <input type="number" id="customCreditsInput" min="1" max="9" value="3" placeholder="Credits" class="col-span-1 px-2.5 py-1.5 text-xs rounded-xl border border-amber-300 bg-white text-center code-font" />
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="text" id="customNameInput" placeholder="Course Title *" class="flex-1 px-2.5 py-1.5 text-xs rounded-xl border border-amber-300 bg-white" />
+            <button type="button" onclick="applyCustomCourse()" class="shrink-0 px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-amber-600 text-white hover:bg-amber-700 transition">
+              Save Course
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="assignModalList" class="flex-1 overflow-y-auto p-4 space-y-2 bg-slate-50/40"></div>
+
+      <div class="px-4 sm:px-6 py-3 border-t border-slate-100 bg-white flex items-center justify-between gap-2">
+        <button id="clearSlotAssignmentBtn" type="button" onclick="clearSlotAssignment()" class="hidden text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 transition">
+          Clear Slot
+        </button>
+        <button type="button" onclick="closeAssignModal()" class="ml-auto px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Sheet / Modal: Quick Slot Picker (from Catalogue Tab) -->
+  <div id="quickSlotPickerModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-[1px]" onclick="if(event.target===this) closeQuickSlotPicker()">
+    <div class="sheet-animate w-full sm:max-w-lg max-h-[82vh] flex flex-col bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="sm:hidden flex justify-center pt-2.5 pb-1">
+        <div class="w-10 h-1 rounded-full bg-slate-300"></div>
+      </div>
+      <div class="px-5 pt-2 sm:pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <h3 class="text-base font-bold text-slate-900">Choose Elective Slot</h3>
+          <p id="quickSlotCourseLabel" class="text-xs text-blue-700 font-semibold mt-0.5 truncate"></p>
+        </div>
+        <button type="button" onclick="closeQuickSlotPicker()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="quickSlotOptions" class="flex-1 overflow-y-auto p-4 space-y-2 bg-slate-50/40"></div>
+      <div class="px-5 py-3 border-t border-slate-100 bg-white flex justify-end">
+        <button type="button" onclick="closeQuickSlotPicker()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-slate-900 text-white">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Dialog -->
+  <div id="resetConfirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50" onclick="if(event.target===this) closeResetConfirm()">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div>
+        <h3 class="text-base font-bold text-slate-900">Reset Curriculum Data?</h3>
+        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+          All grades, statuses, elective selections, custom catalogue courses, and study planner entries modified in this browser will be restored to your initial Google Sheets snapshot.
+        </p>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" onclick="closeResetConfirm()" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">Cancel</button>
+        <button type="button" onclick="confirmResetAll()" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-rose-600 text-white hover:bg-rose-700">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 transition-all duration-200">
+    <div id="toastText" class="px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white text-xs font-medium shadow-lg whitespace-nowrap max-w-[92vw] truncate"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM MASTER DATA (42 SLOTS — 126 CREDITS TOTAL)
+    // =========================================================================
+    const INITIAL_SLOTS = [
+  {
+    "id": 1,
+    "category": "Core",
+    "subCategory": "2.1 Faculty Core Courses (18 Credits)",
+    "defaultCode": "POL1101",
+    "defaultName": "Thai Politics & Government",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "Completed",
+    "semester": "66 2",
+    "grade": "C",
+    "notes": "",
+    "exam": "W 13 MAR. 2024 B",
+    "etest": "",
+    "assignedCourse": null
+  },
+  {
+    "id": 2,
+    "category": "Major Compulsory",
+    "subCategory": "2.2 Major in Government Compulsory (24 Credits)",
+    "defaultCode": "POL2100",
+    "defaultName": "Comparative Government",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "Completed",
+    "semester": "67 1",
+    "grade": "A",
+    "notes": "",
+    "exam": "SUN 20 OCT. 2024 B",
+    "etest": "",
+    "assignedCourse": null
+  },
+  {
+    "id": 3,
+    "category": "Major Compulsory",
+    "subCategory": "2.2 Major in Government Compulsory (24 Credits)",
+    "defaultCode": "POL2101",
+    "defaultName": "Political Theory & Ethics I",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "Completed",
+    "semester": "66 S",
+    "grade": "D+",
+    "notes": "",
+    "exam": "S 25 MAY. 2024 A VKB501",
+    "etest": "",
+    "assignedCourse": null
+  },
+  {
+    "id": 4,
+    "category": "Major Compulsory",
+    "subCategory": "2.2 Major in Government Compulsory (24 Credits)",
+    "defaultCode": "POL2102",
+    "defaultName": "Constitutional Principles & Political Institutions",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "Completed",
+    "semester": "67 1",
+    "grade": "C+",
+    "notes": "",
+    "exam": "S 26 OCT. 2024 B",
+    "etest": "",
+    "assignedCourse": null
+  },
+  {
+    "id": 5,
+    "category": "Major Compulsory",
+    "subCategory": "2.2 Major in Government Compulsory (24 Credits)",
+    "defaultCode": "POL2104",
+    "defaultName": "Political Parties & Interest Groups",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "In Progress",
+    "semester": "69 2",
+    "grade": "",
+    "notes": "Redo (prev. F* in 67 2)",
+    "exam": "W 10 MAR. 2027 A",
+    "etest": "FALSE",
+    "assignedCourse": null
+  },
+  {
+    "id": 6,
+    "category": "Major Compulsory",
+    "subCategory": "2.2 Major in Government Compulsory (24 Credits)",
+    "defaultCode": "POL2105",
+    "defaultName": "Political Theories & Ethics 2",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "In Progress",
+    "semester": "69 2",
+    "grade": "",
+    "notes": "",
+    "exam": "M 22 MAR. 2027 A",
+    "etest": "",
+    "assignedCourse": null
+  },
+  {
+    "id": 7,
+    "category": "Core",
+    "subCategory": "2.1 Faculty Core Courses (18 Credits)",
+    "defaultCode": "POL2106",
+    "defaultName": "Introduction to Political Philosophy",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "Completed",
+    "semester": "66 S",
+    "grade": "C+",
+    "notes": "Redo in 68 1",
+    "exam": "F 24 OCT. 2025 B",
+    "etest": "TRUE",
+    "assignedCourse": null
+  },
+  {
+    "id": 8,
+    "category": "Core",
+    "subCategory": "2.1 Faculty Core Courses (18 Credits)",
+    "defaultCode": "POL2107",
+    "defaultName": "Introduction to Comparative Politics",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "Completed",
+    "semester": "67 1",
+    "grade": "A",
+    "notes": "",
+    "exam": "S 19 OCT. 2024 B",
+    "etest": "",
+    "assignedCourse": null
+  },
+  {
+    "id": 9,
+    "category": "Major Compulsory",
+    "subCategory": "2.2 Major in Government Compulsory (24 Credits)",
+    "defaultCode": "POL2108",
+    "defaultName": "Administrative Procedure & Governance in Public Sector",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "Completed",
+    "semester": "68 2",
+    "grade": "B+",
+    "notes": "",
+    "exam": "W 16 OCT. 2024 B",
+    "etest": "",
+    "assignedCourse": null
+  },
+  {
+    "id": 10,
+    "category": "Major Compulsory",
+    "subCategory": "2.2 Major in Government Compulsory (24 Credits)",
+    "defaultCode": "POL2109",
+    "defaultName": "Local Politics & Local Government in Thailand",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "In Progress",
+    "semester": "69 2",
+    "grade": "",
+    "notes": "",
+    "exam": "TU 16 MAR. 2027 A",
+    "etest": "",
+    "assignedCourse": null
+  },
+  {
+    "id": 11,
+    "category": "Core",
+    "subCategory": "2.1 Faculty Core Courses (18 Credits)",
+    "defaultCode": "POL2200",
+    "defaultName": "Introduction to International Relations",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "In Progress",
+    "semester": "69 2",
+    "grade": "",
+    "notes": "",
+    "exam": "S 13 MAR. 2027 B",
+    "etest": "",
+    "assignedCourse": null
+  },
+  {
+    "id": 12,
+    "category": "Core",
+    "subCategory": "2.1 Faculty Core Courses (18 Credits)",
+    "defaultCode": "POL2300",
+    "defaultName": "Introduction to Public Administration",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "Completed",
+    "semester": "67 2",
+    "grade": "D+",
+    "notes": "",
+    "exam": "TU 18 MAR. 2025 B",
+    "etest": "TRUE",
+    "assignedCourse": null
+  },
+  {
+    "id": 13,
+    "category": "Major Compulsory",
+    "subCategory": "2.2 Major in Government Compulsory (24 Credits)",
+    "defaultCode": "POL3128",
+    "defaultName": "Approaches to Political Theories Analysis",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "In Progress",
+    "semester": "69 2",
+    "grade": "",
+    "notes": "",
+    "exam": "S 20 MAR. 2027 A",
+    "etest": "",
+    "assignedCourse": null
+  },
+  {
+    "id": 14,
+    "category": "Core",
+    "subCategory": "2.1 Faculty Core Courses (18 Credits)",
+    "defaultCode": "POL4100",
+    "defaultName": "Principles & Research Methodology in Political Science",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "Completed",
+    "semester": "68 2",
+    "grade": "A",
+    "notes": "",
+    "exam": "W 11 MAR. 2026 B",
+    "etest": "TRUE",
+    "assignedCourse": null
+  },
+  {
+    "id": 15,
+    "category": "General Education",
+    "subCategory": "1. General Education (30 Credits)",
+    "defaultCode": "RAM1101",
+    "defaultName": "Thai Language Skills",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "Completed",
+    "semester": "66 2",
+    "grade": "C",
+    "notes": "",
+    "exam": "TU 19 MAR. 2024 B",
+    "etest": "",
+    "assignedCourse": null
+  },
+  {
+    "id": 16,
+    "category": "General Education",
+    "subCategory": "1. General Education (30 Credits)",
+    "defaultCode": "RAM1111",
+    "defaultName": "English in Daily Life",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "Completed",
+    "semester": "66 2",
+    "grade": "A",
+    "notes": "",
+    "exam": "S 16 MAR. 2024 B",
+    "etest": "",
+    "assignedCourse": null
+  },
+  {
+    "id": 17,
+    "category": "General Education",
+    "subCategory": "1. General Education (30 Credits)",
+    "defaultCode": "RAM1125",
+    "defaultName": "German Language & Culture",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "Completed",
+    "semester": "68 1",
+    "grade": "C",
+    "notes": "",
+    "exam": "S 25 OCT. 2025 A",
+    "etest": "FALSE",
+    "assignedCourse": null
+  },
+  {
+    "id": 18,
+    "category": "General Education",
+    "subCategory": "1. General Education (30 Credits)",
+    "defaultCode": "RAM1131",
+    "defaultName": "Digital Literacy",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "Completed",
+    "semester": "66 2",
+    "grade": "B+",
+    "notes": "",
+    "exam": "W 20 MAR. 2024 A",
+    "etest": "",
+    "assignedCourse": null
+  },
+  {
+    "id": 19,
+    "category": "General Education",
+    "subCategory": "1. General Education (30 Credits)",
+    "defaultCode": "RAM1141",
+    "defaultName": "Science of Personality",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "Completed",
+    "semester": "66 2",
+    "grade": "A",
+    "notes": "Missed, remedial",
+    "exam": "SUN 24 MAR. 2024 A",
+    "etest": "",
+    "assignedCourse": null
+  },
+  {
+    "id": 20,
+    "category": "General Education",
+    "subCategory": "1. General Education (30 Credits)",
+    "defaultCode": "RAM1202",
+    "defaultName": "Creativity Arts",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "Completed",
+    "semester": "68 1",
+    "grade": "C+",
+    "notes": "Missed, redo",
+    "exam": "F 24 OCT. 2025 A",
+    "etest": "TRUE",
+    "assignedCourse": null
+  },
+  {
+    "id": 21,
+    "category": "General Education",
+    "subCategory": "1. General Education (30 Credits)",
+    "defaultCode": "RAM1211",
+    "defaultName": "Principles of Entrepreneurship",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "Completed",
+    "semester": "67 1",
+    "grade": "C",
+    "notes": "e-testing",
+    "exam": "TU 29 OCT. 2024 B",
+    "etest": "",
+    "assignedCourse": null
+  },
+  {
+    "id": 22,
+    "category": "General Education",
+    "subCategory": "1. General Education (30 Credits)",
+    "defaultCode": "RAM1301",
+    "defaultName": "Morality & Knowledge",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "Completed",
+    "semester": "67 1",
+    "grade": "A",
+    "notes": "e-testing",
+    "exam": "S 19 OCT. 2024 B",
+    "etest": "",
+    "assignedCourse": null
+  },
+  {
+    "id": 23,
+    "category": "General Education",
+    "subCategory": "1. General Education (30 Credits)",
+    "defaultCode": "RAM1302",
+    "defaultName": "Politics & Law in Daily Life",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "Completed",
+    "semester": "68 1",
+    "grade": "A",
+    "notes": "Missed, remedial",
+    "exam": "S 18 OCT. 2025 B",
+    "etest": "TRUE",
+    "assignedCourse": null
+  },
+  {
+    "id": 24,
+    "category": "General Education",
+    "subCategory": "1. General Education (30 Credits)",
+    "defaultCode": "RAM1311",
+    "defaultName": "Thai Local Art & Culture",
+    "credits": 3,
+    "isElective": false,
+    "poolType": null,
+    "status": "Completed",
+    "semester": "68 1",
+    "grade": "D+",
+    "notes": "apply for e-testing",
+    "exam": "M 27 OCT. 2025 B",
+    "etest": "TRUE",
+    "assignedCourse": null
+  },
+  {
+    "id": 25,
+    "category": "Major Elective",
+    "subCategory": "2.3 Major in Government Electives (24 Credits)",
+    "defaultCode": "MAJOR-ELEC-1",
+    "defaultName": "Major in Government Elective 1 (Choose 3 Credits)",
+    "credits": 3,
+    "isElective": true,
+    "poolType": "MAJOR_ELECTIVE",
+    "status": "Completed",
+    "semester": "68 1",
+    "grade": "A",
+    "notes": "",
+    "exam": "W 15 OCT. 2025 B",
+    "etest": "FALSE",
+    "assignedCourse": {
+      "code": "POL2128",
+      "name": "Election",
+      "credits": 3,
+      "notes": "",
+      "exam": "W 15 OCT. 2025 B",
+      "etest": "FALSE"
+    }
+  },
+  {
+    "id": 26,
+    "category": "Major Elective",
+    "subCategory": "2.3 Major in Government Electives (24 Credits)",
+    "defaultCode": "MAJOR-ELEC-2",
+    "defaultName": "Major in Government Elective 2 (Choose 3 Credits)",
+    "credits": 3,
+    "isElective": true,
+    "poolType": "MAJOR_ELECTIVE",
+    "status": "Completed",
+    "semester": "68 1",
+    "grade": "C",
+    "notes": "",
+    "exam": "SUN 19 OCT. 2025 A",
+    "etest": "FALSE",
+    "assignedCourse": {
+      "code": "POL2129",
+      "name": "State & Civil Society in Political System",
+      "credits": 3,
+      "notes": "",
+      "exam": "SUN 19 OCT. 2025 A",
+      "etest": "FALSE"
+    }
+  },
+  {
+    "id": 27,
+    "category": "Major Elective",
+    "subCategory": "2.3 Major in Government Electives (24 Credits)",
+    "defaultCode": "MAJOR-ELEC-3",
+    "defaultName": "Major in Government Elective 3 (Choose 3 Credits)",
+    "credits": 3,
+    "isElective": true,
+    "poolType": "MAJOR_ELECTIVE",
+    "status": "In Progress",
+    "semester": "68 2",
+    "grade": "",
+    "notes": "",
+    "exam": "SUN 15 MAR. 2026 A",
+    "etest": "",
+    "assignedCourse": {
+      "code": "POL2146",
+      "name": "Regional Government",
+      "credits": 3,
+      "notes": "",
+      "exam": "SUN 15 MAR. 2026 A",
+      "etest": ""
+    }
+  },
+  {
+    "id": 28,
+    "category": "Major Elective",
+    "subCategory": "2.3 Major in Government Electives (24 Credits)",
+    "defaultCode": "MAJOR-ELEC-4",
+    "defaultName": "Major in Government Elective 4 (Choose 3 Credits)",
+    "credits": 3,
+    "isElective": true,
+    "poolType": "MAJOR_ELECTIVE",
+    "status": "Redo",
+    "semester": "67 2",
+    "grade": "F",
+    "notes": "",
+    "exam": "SUN 23 MAR. 2025 A",
+    "etest": "FALSE",
+    "assignedCourse": {
+      "code": "POL3100",
+      "name": "Legislative Process",
+      "credits": 3,
+      "notes": "",
+      "exam": "SUN 23 MAR. 2025 A",
+      "etest": "FALSE"
+    }
+  },
+  {
+    "id": 29,
+    "category": "Major Elective",
+    "subCategory": "2.3 Major in Government Electives (24 Credits)",
+    "defaultCode": "MAJOR-ELEC-5",
+    "defaultName": "Major in Government Elective 5 (Choose 3 Credits)",
+    "credits": 3,
+    "isElective": true,
+    "poolType": "MAJOR_ELECTIVE",
+    "status": "In Progress",
+    "semester": "68 2",
+    "grade": "",
+    "notes": "",
+    "exam": "S 21 MAR. 2026 B",
+    "etest": "",
+    "assignedCourse": {
+      "code": "POL3101",
+      "name": "Comparative Politics",
+      "credits": 3,
+      "notes": "",
+      "exam": "S 21 MAR. 2026 B",
+      "etest": ""
+    }
+  },
+  {
+    "id": 30,
+    "category": "Major Elective",
+    "subCategory": "2.3 Major in Government Electives (24 Credits)",
+    "defaultCode": "MAJOR-ELEC-6",
+    "defaultName": "Major in Government Elective 6 (Choose 3 Credits)",
+    "credits": 3,
+    "isElective": true,
+    "poolType": "MAJOR_ELECTIVE",
+    "status": "In Progress",
+    "semester": "68 2",
+    "grade": "",
+    "notes": "",
+    "exam": "SUN 22 MAR. 2026 A",
+    "etest": "FALSE",
+    "assignedCourse": {
+      "code": "POL3179",
+      "name": "Politics in the United States of America",
+      "credits": 3,
+      "notes": "",
+      "exam": "SUN 22 MAR. 2026 A",
+      "etest": "FALSE"
+    }
+  },
+  {
+    "id": 31,
+    "category": "Major Elective",
+    "subCategory": "2.3 Major in Government Electives (24 Credits)",
+    "defaultCode": "MAJOR-ELEC-7",
+    "defaultName": "Major in Government Elective 7 (Choose 3 Credits)",
+    "credits": 3,
+    "isElective": true,
+    "poolType": "MAJOR_ELECTIVE",
+    "status": "In Progress",
+    "semester": "68 2",
+    "grade": "",
+    "notes": "",
+    "exam": "S 14 MAR. 2026 A",
+    "etest": "",
+    "assignedCourse": {
+      "code": "POL4114",
+      "name": "Principles & Concepts of Human Rights",
+      "credits": 3,
+      "notes": "",
+      "exam": "S 14 MAR. 2026 A",
+      "etest": ""
+    }
+  },
+  {
+    "id": 32,
+    "category": "Major Elective",
+    "subCategory": "2.3 Major in Government Electives (24 Credits)",
+    "defaultCode": "MAJOR-ELEC-8",
+    "defaultName": "Major in Government Elective 8 (Choose 3 Credits)",
+    "credits": 3,
+    "isElective": true,
+    "poolType": "MAJOR_ELECTIVE",
+    "status": "In Progress",
+    "semester": "69 2",
+    "grade": "",
+    "notes": "",
+    "exam": "F 19 MAR. 2027 B",
+    "etest": "",
+    "assignedCourse": {
+      "code": "POL3171",
+      "name": "Politics in Communist Countries",
+      "credits": 3,
+      "notes": "",
+      "exam": "F 19 MAR. 2027 B",
+      "etest": ""
+    }
+  },
+  {
+    "id": 33,
+    "category": "Faculty Elective",
+    "subCategory": "2.4 Faculty Political Science Electives (18 Credits)",
+    "defaultCode": "FAC-ELEC-1",
+    "defaultName": "Faculty Elective 1 (IR / Pub Admin / Gov)",
+    "credits": 3,
+    "isElective": true,
+    "poolType": "FACULTY_ELECTIVE",
+    "status": "Completed",
+    "semester": "67 2",
+    "grade": "D+",
+    "notes": "",
+    "exam": "W 12 MAR. 2025 B",
+    "etest": "TRUE",
+    "assignedCourse": {
+      "code": "POL3301",
+      "name": "Public Policy",
+      "credits": 3,
+      "notes": "",
+      "exam": "W 12 MAR. 2025 B",
+      "etest": "TRUE"
+    }
+  },
+  {
+    "id": 34,
+    "category": "Faculty Elective",
+    "subCategory": "2.4 Faculty Political Science Electives (18 Credits)",
+    "defaultCode": "FAC-ELEC-2",
+    "defaultName": "Faculty Elective 2 (IR / Pub Admin / Gov)",
+    "credits": 3,
+    "isElective": true,
+    "poolType": "FACULTY_ELECTIVE",
+    "status": "Not Started",
+    "semester": "",
+    "grade": "",
+    "notes": "",
+    "exam": "",
+    "etest": "",
+    "assignedCourse": null
+  },
+  {
+    "id": 35,
+    "category": "Faculty Elective",
+    "subCategory": "2.4 Faculty Political Science Electives (18 Credits)",
+    "defaultCode": "FAC-ELEC-3",
+    "defaultName": "Faculty Elective 3 (IR / Pub Admin / Gov)",
+    "credits": 3,
+    "isElective": true,
+    "poolType": "FACULTY_ELECTIVE",
+    "status": "Not Started",
+    "semester": "",
+    "grade": "",
+    "notes": "",
+    "exam": "",
+    "etest": "",
+    "assignedCourse": null
+  },
+  {
+    "id": 36,
+    "category": "Faculty Elective",
+    "subCategory": "2.4 Faculty Political Science Electives (18 Credits)",
+    "defaultCode": "FAC-ELEC-4",
+    "defaultName": "Faculty Elective 4 (IR / Pub Admin / Gov)",
+    "credits": 3,
+    "isElective": true,
+    "poolType": "FACULTY_ELECTIVE",
+    "status": "Not Started",
+    "semester": "",
+    "grade": "",
+    "notes": "",
+    "exam": "",
+    "etest": "",
+    "assignedCourse": null
+  },
+  {
+    "id": 37,
+    "category": "Faculty Elective",
+    "subCategory": "2.4 Faculty Political Science Electives (18 Credits)",
+    "defaultCode": "FAC-ELEC-5",
+    "defaultName": "Faculty Elective 5 (IR / Pub Admin / Gov)",
+    "credits": 3,
+    "isElective": true,
+    "poolType": "FACULTY_ELECTIVE",
+    "status": "Not Started",
+    "semester": "",
+    "grade": "",
+    "notes": "",
+    "exam": "",
+    "etest": "",
+    "assignedCourse": null
+  },
+  {
+    "id": 38,
+    "category": "Faculty Elective",
+    "subCategory": "2.4 Faculty Political Science Electives (18 Credits)",
+    "defaultCode": "FAC-ELEC-6",
+    "defaultName": "Faculty Elective 6 (IR / Pub Admin / Gov)",
+    "credits": 3,
+    "isElective": true,
+    "poolType": "FACULTY_ELECTIVE",
+    "status": "Not Started",
+    "semester": "",
+    "grade": "",
+    "notes": "",
+    "exam": "",
+    "etest": "",
+    "assignedCourse": null
+  },
+  {
+    "id": 39,
+    "category": "Free Elective",
+    "subCategory": "3. Free Electives (12 Credits)",
+    "defaultCode": "FREE-ELEC-1",
+    "defaultName": "Free Elective 1 (Any Faculty)",
+    "credits": 3,
+    "isElective": true,
+    "poolType": "FREE_ELECTIVE",
+    "status": "Completed",
+    "semester": "67 2",
+    "grade": "D",
+    "notes": "",
+    "exam": "S 15 MAR. 2025 A",
+    "etest": "FALSE",
+    "assignedCourse": {
+      "code": "ANT1013",
+      "name": "Introduction to Anthropology",
+      "credits": 3,
+      "notes": "",
+      "exam": "S 15 MAR. 2025 A",
+      "etest": "FALSE"
+    }
+  },
+  {
+    "id": 40,
+    "category": "Free Elective",
+    "subCategory": "3. Free Electives (12 Credits)",
+    "defaultCode": "FREE-ELEC-2",
+    "defaultName": "Free Elective 2 (Any Faculty)",
+    "credits": 3,
+    "isElective": true,
+    "poolType": "FREE_ELECTIVE",
+    "status": "Completed",
+    "semester": "68 1",
+    "grade": "B",
+    "notes": "",
+    "exam": "TU 28 OCT. 2025 A",
+    "etest": "TRUE",
+    "assignedCourse": {
+      "code": "GER1011",
+      "name": "German for Communication 1",
+      "credits": 3,
+      "notes": "",
+      "exam": "TU 28 OCT. 2025 A",
+      "etest": "TRUE"
+    }
+  },
+  {
+    "id": 41,
+    "category": "Free Elective",
+    "subCategory": "3. Free Electives (12 Credits)",
+    "defaultCode": "FREE-ELEC-3",
+    "defaultName": "Free Elective 3 (Any Faculty)",
+    "credits": 3,
+    "isElective": true,
+    "poolType": "FREE_ELECTIVE",
+    "status": "Completed",
+    "semester": "66 S",
+    "grade": "D+",
+    "notes": "Fac. Law",
+    "exam": "F 24 MAY. 2024 A VKB301",
+    "etest": "",
+    "assignedCourse": {
+      "code": "LAW1104",
+      "name": "Introduction to Law",
+      "credits": 3,
+      "notes": "Fac. Law",
+      "exam": "F 24 MAY. 2024 A VKB301",
+      "etest": ""
+    }
+  },
+  {
+    "id": 42,
+    "category": "Free Elective",
+    "subCategory": "3. Free Electives (12 Credits)",
+    "defaultCode": "FREE-ELEC-4",
+    "defaultName": "Free Elective 4 (Any Faculty)",
+    "credits": 3,
+    "isElective": true,
+    "poolType": "FREE_ELECTIVE",
+    "status": "Not Started",
+    "semester": "",
+    "grade": "",
+    "notes": "",
+    "exam": "",
+    "etest": "",
+    "assignedCourse": null
+  }
+];
+
+    // =========================================================================
+    // 2. INITIAL ELECTIVE CATALOGUE (52 COURSES FROM SHEET)
+    // =========================================================================
+    const INITIAL_CATALOG = [
+  {
+    "code": "ANT1013",
+    "name": "Introduction to Anthropology",
+    "credits": 3,
+    "group": "Free Elective",
+    "subField": "Free",
+    "notes": "",
+    "interest": "0",
+    "exam": "S 15 MAR. 2025 A",
+    "etest": "FALSE"
+  },
+  {
+    "code": "GER1011",
+    "name": "German for Communication 1",
+    "credits": 3,
+    "group": "Free Elective",
+    "subField": "Free",
+    "notes": "",
+    "interest": "",
+    "exam": "TU 28 OCT. 2025 A",
+    "etest": "TRUE"
+  },
+  {
+    "code": "HIS3200",
+    "name": "Political History of Thailand since the revolution of 1932 to the present",
+    "credits": 3,
+    "group": "Free Elective",
+    "subField": "Free",
+    "notes": "Do not enrol, no video tape",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "LAW1104",
+    "name": "Introduction to Law",
+    "credits": 3,
+    "group": "Free Elective",
+    "subField": "Free",
+    "notes": "Fac. Law",
+    "interest": "5",
+    "exam": "F 24 MAY. 2024 A VKB301",
+    "etest": ""
+  },
+  {
+    "code": "LAW3116",
+    "name": "Administrative law",
+    "credits": 3,
+    "group": "Free Elective",
+    "subField": "Free",
+    "notes": "Fac. Law",
+    "interest": "5",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "LAW3150",
+    "name": "Law on Constitutional Court",
+    "credits": 3,
+    "group": "Free Elective",
+    "subField": "Free",
+    "notes": "no tapes",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "LAW4151",
+    "name": "Legislative drafting",
+    "credits": 3,
+    "group": "Free Elective",
+    "subField": "Free",
+    "notes": "Fac. Law",
+    "interest": "5",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "PHI2002",
+    "name": "Logic",
+    "credits": 3,
+    "group": "Free Elective",
+    "subField": "Free",
+    "notes": "Fac. Humanities",
+    "interest": "5",
+    "exam": "SUN 16 MAR. 2025 A",
+    "etest": "FALSE"
+  },
+  {
+    "code": "PHI4307",
+    "name": "Existentialist Philosophy",
+    "credits": 3,
+    "group": "Free Elective",
+    "subField": "Free",
+    "notes": "Fac. Humanities",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL2110",
+    "name": "Eastern Political Theory and Ethics",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL2128",
+    "name": "Election",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "W 15 OCT. 2025 B",
+    "etest": "FALSE"
+  },
+  {
+    "code": "POL2129",
+    "name": "State & Civil Society in Political System",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "SUN 19 OCT. 2025 A",
+    "etest": "FALSE"
+  },
+  {
+    "code": "POL2146",
+    "name": "Regional Government",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "SUN 15 MAR. 2026 A",
+    "etest": ""
+  },
+  {
+    "code": "POL2147",
+    "name": "Contemporary Thai Politics",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL2201",
+    "name": "International Politics",
+    "credits": 3,
+    "group": "International Relations",
+    "subField": "Int Relations",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL2202",
+    "name": "International Political Economy",
+    "credits": 3,
+    "group": "International Relations",
+    "subField": "Int Relations",
+    "notes": "",
+    "interest": "0",
+    "exam": "SUN 23 MAR. 2025 B",
+    "etest": "FALSE"
+  },
+  {
+    "code": "POL2203",
+    "name": "Thai Foreign Policy",
+    "credits": 3,
+    "group": "International Relations",
+    "subField": "Int Relations",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL2204",
+    "name": "International Organisation",
+    "credits": 3,
+    "group": "International Relations",
+    "subField": "Int Relations",
+    "notes": "",
+    "interest": "0",
+    "exam": "S 25 OCT. 2025 A",
+    "etest": "FALSE"
+  },
+  {
+    "code": "POL2211",
+    "name": "Theories in International Relations",
+    "credits": 3,
+    "group": "International Relations",
+    "subField": "Int Relations",
+    "notes": "",
+    "interest": "0",
+    "exam": "S 15 MAR. 2025 A",
+    "etest": "FALSE"
+  },
+  {
+    "code": "POL3100",
+    "name": "Legislative Process",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "5",
+    "exam": "SUN 23 MAR. 2025 A",
+    "etest": "FALSE"
+  },
+  {
+    "code": "POL3101",
+    "name": "Comparative Politics",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "S 21 MAR. 2026 B",
+    "etest": ""
+  },
+  {
+    "code": "POL3102",
+    "name": "Contemporary Theories in Political Economy",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL3110",
+    "name": "Political Theories & Ethics 3",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL3111",
+    "name": "Democratic Theory",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL3112",
+    "name": "Political Thoughts in Buddhism",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL3129",
+    "name": "Comparative Local Government",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL3130",
+    "name": "Political Elites",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "S 14 MAR. 2026 B",
+    "etest": ""
+  },
+  {
+    "code": "POL3146",
+    "name": "Metropolitan Government",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL3171",
+    "name": "Politics in Communist Countries",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "5",
+    "exam": "F 19 MAR. 2027 B",
+    "etest": ""
+  },
+  {
+    "code": "POL3179",
+    "name": "Politics in the United States of America",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "SUN 22 MAR. 2026 A",
+    "etest": "FALSE"
+  },
+  {
+    "code": "POL3182",
+    "name": "Thai Legislative Process and Administration",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL3301",
+    "name": "Public Policy",
+    "credits": 3,
+    "group": "Public Administration",
+    "subField": "Pub Admin",
+    "notes": "",
+    "interest": "0",
+    "exam": "W 12 MAR. 2025 B",
+    "etest": "TRUE"
+  },
+  {
+    "code": "POL3302",
+    "name": "Public Planning",
+    "credits": 3,
+    "group": "Public Administration",
+    "subField": "Pub Admin",
+    "notes": "",
+    "interest": "0",
+    "exam": "S 14 MAR. 2026 A",
+    "etest": "TRUE"
+  },
+  {
+    "code": "POL3318",
+    "name": "Public Health Administration",
+    "credits": 3,
+    "group": "Public Administration",
+    "subField": "Pub Admin",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL3364",
+    "name": "Public Budgeting Process",
+    "credits": 3,
+    "group": "Public Administration",
+    "subField": "Pub Admin",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL4111",
+    "name": "Political Thoughts of Ancient China",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL4112",
+    "name": "Political Thoughts of Modern China",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL4113",
+    "name": "Politics and Contemporary Religions and Beliefs",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL4114",
+    "name": "Principles & Concepts of Human Rights",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "S 14 MAR. 2026 A",
+    "etest": ""
+  },
+  {
+    "code": "POL4115",
+    "name": "Political Ideologies that Changing the History of Modern World",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL4128",
+    "name": "Political Behavior",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL4129",
+    "name": "Political Systems Analysis",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL4130",
+    "name": "Political Development Theory",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL4131",
+    "name": "Theory of Modernization",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL4132",
+    "name": "Cultural Politics",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL4133",
+    "name": "Development and Political Change",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL4146",
+    "name": "Thai Political Thoughts",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL4182",
+    "name": "Transition to Democracy",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL4183",
+    "name": "Public Opinions & Democracy",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL4192",
+    "name": "Peace & Conflict Resolution Studies",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  },
+  {
+    "code": "POL4194",
+    "name": "The Military & Politics",
+    "credits": 3,
+    "group": "Major in Government",
+    "subField": "Gov",
+    "notes": "",
+    "interest": "0",
+    "exam": "S 14 MAR. 2026 B",
+    "etest": "FALSE"
+  },
+  {
+    "code": "POL4329",
+    "name": "Labour Studies",
+    "credits": 3,
+    "group": "Public Administration",
+    "subField": "Pub Admin",
+    "notes": "",
+    "interest": "0",
+    "exam": "",
+    "etest": ""
+  }
+];
+
+    // =========================================================================
+    // 3. INITIAL STUDY PLANNER ITEMS (FROM STUDY PLANNING & SCHEDULE SHEETS)
+    // =========================================================================
+    const INITIAL_PLANNER = [
+  {
+    "id": 2,
+    "code": "POL2146",
+    "name": "Regional Government",
+    "credits": 3,
+    "term": "68 2",
+    "exam": "SUN 15 MAR. 2026 A",
+    "etest": "",
+    "selected": true
+  },
+  {
+    "id": 3,
+    "code": "POL3101",
+    "name": "Comparative Politics",
+    "credits": 3,
+    "term": "68 2",
+    "exam": "S 21 MAR. 2026 B",
+    "etest": "",
+    "selected": true
+  },
+  {
+    "id": 4,
+    "code": "POL3179",
+    "name": "Politics in the United States of America",
+    "credits": 3,
+    "term": "68 2",
+    "exam": "SUN 22 MAR. 2026 A",
+    "etest": "FALSE",
+    "selected": true
+  },
+  {
+    "id": 5,
+    "code": "POL4114",
+    "name": "Principles & Concepts of Human Rights",
+    "credits": 3,
+    "term": "68 2",
+    "exam": "S 14 MAR. 2026 A",
+    "etest": "",
+    "selected": true
+  },
+  {
+    "id": 6,
+    "code": "POL4194",
+    "name": "The Military & Politics",
+    "credits": 3,
+    "term": "68 2",
+    "exam": "S 14 MAR. 2026 B",
+    "etest": "FALSE",
+    "selected": false
+  },
+  {
+    "id": 7,
+    "code": "POL3302",
+    "name": "Public Planning",
+    "credits": 3,
+    "term": "68 2",
+    "exam": "S 14 MAR. 2026 A",
+    "etest": "TRUE",
+    "selected": false
+  },
+  {
+    "id": 8,
+    "code": "POL3130",
+    "name": "Political Elites",
+    "credits": 3,
+    "term": "68 2",
+    "exam": "S 14 MAR. 2026 B",
+    "etest": "",
+    "selected": false
+  },
+  {
+    "id": 9,
+    "code": "POL2202",
+    "name": "International Political Economy",
+    "credits": 3,
+    "term": "68 2",
+    "exam": "S 14 MAR. 2026 B",
+    "etest": "",
+    "selected": false
+  },
+  {
+    "id": 10,
+    "code": "POL2204",
+    "name": "International Organisation",
+    "credits": 3,
+    "term": "68 2",
+    "exam": "S 21 MAR. 2026 B",
+    "etest": "",
+    "selected": false
+  },
+  {
+    "id": 11,
+    "code": "POL2104",
+    "name": "Political Parties & Interest Groups",
+    "credits": 3,
+    "term": "69 2",
+    "exam": "W 10 MAR. 2027 A",
+    "etest": "",
+    "selected": true
+  },
+  {
+    "id": 12,
+    "code": "POL2200",
+    "name": "Introduction to International Relations",
+    "credits": 3,
+    "term": "69 2",
+    "exam": "S 13 MAR. 2027 B",
+    "etest": "",
+    "selected": true
+  },
+  {
+    "id": 13,
+    "code": "POL2109",
+    "name": "Local Politics & Local Government in Thailand",
+    "credits": 3,
+    "term": "69 2",
+    "exam": "TU 16 MAR. 2027 A",
+    "etest": "",
+    "selected": true
+  },
+  {
+    "id": 14,
+    "code": "POL3171",
+    "name": "Politics in Communist Countries",
+    "credits": 3,
+    "term": "69 2",
+    "exam": "F 19 MAR. 2027 B",
+    "etest": "",
+    "selected": true
+  },
+  {
+    "id": 15,
+    "code": "POL2105",
+    "name": "Political Theories & Ethics 2",
+    "credits": 3,
+    "term": "69 2",
+    "exam": "M 22 MAR. 2027 A",
+    "etest": "",
+    "selected": true
+  },
+  {
+    "id": 16,
+    "code": "POL3128",
+    "name": "Approaches to Political Theories Analysis",
+    "credits": 3,
+    "term": "69 2",
+    "exam": "S 20 MAR. 2027 A",
+    "etest": "",
+    "selected": true
+  }
+];
+
+    // =========================================================================
+    // 4. APPLICATION STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'sean_bpolsc_tracker_v4';
+
+    const GRADE_POINTS = {
+      'A': 4.0, 'B+': 3.5, 'B': 3.0, 'C+': 2.5, 'C': 2.0,
+      'D+': 1.5, 'D': 1.0, 'F': 0.0, 'F*': 0.0,
+      'S': null, 'O': null, 'U': null, 'P': null, 'I': null, 'X': null, 'T': null, 'W': null, 'AU': null
+    };
+
+    const CATEGORY_META = [
+      { key: 'General Education', label: 'General Education (GE)', required: 30, color: 'bg-sky-500' },
+      { key: 'Core', label: 'Faculty Core Courses', required: 18, color: 'bg-indigo-500' },
+      { key: 'Major Compulsory', label: 'Major in Government Compulsory', required: 24, color: 'bg-blue-700' },
+      { key: 'Major Elective', label: 'Major in Government Electives', required: 24, color: 'bg-teal-600' },
+      { key: 'Faculty Elective', label: 'Faculty Electives (IR / Pub Admin)', required: 18, color: 'bg-amber-500' },
+      { key: 'Free Elective', label: 'Free Electives', required: 12, color: 'bg-purple-600' }
+    ];
+
+    let appState = {
+      activeTab: 'overview',
+      slots: [],
+      catalog: [],
+      plannerItems: [],
+      plannerTermFilter: 'ALL',
+      showAddCatalogForm: false,
+      expandedSlots: {},
+      expandedCatalog: {},
+      trackerFilter: {
+        search: '',
+        category: 'ALL',
+        status: 'ALL'
+      },
+      catalogFilter: {
+        search: '',
+        pool: 'ALL',
+        availableOnly: false
+      },
+      activeAssignSlotId: null,
+      quickAssignCourse: null
+    };
+
+    function cloneInitialSlots() {
+      return INITIAL_SLOTS.map(s => ({
+        ...s,
+        assignedCourse: s.assignedCourse ? { ...s.assignedCourse } : null
+      }));
+    }
+
+    function cloneInitialCatalog() {
+      return INITIAL_CATALOG.map(c => ({ ...c }));
+    }
+
+    function cloneInitialPlanner() {
+      return INITIAL_PLANNER.map(p => ({ ...p }));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('sean_bpolsc_tracker_v2');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.slots) && parsed.slots.length === INITIAL_SLOTS.length) {
+            appState.slots = parsed.slots;
+            appState.catalog = Array.isArray(parsed.catalog) && parsed.catalog.length > 0 ? parsed.catalog : cloneInitialCatalog();
+            appState.plannerItems = Array.isArray(parsed.plannerItems) ? parsed.plannerItems : cloneInitialPlanner();
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+      appState.slots = cloneInitialSlots();
+      appState.catalog = cloneInitialCatalog();
+      appState.plannerItems = cloneInitialPlanner();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          slots: appState.slots,
+          catalog: appState.catalog,
+          plannerItems: appState.plannerItems
+        }));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    // =========================================================================
+    // 5. CORE HELPERS (EFFECTIVE SLOT, GPAX, EXAM CLASH DETECTOR)
+    // =========================================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getEffectiveSlot(slot) {
+      if (slot.assignedCourse) {
+        return {
+          code: slot.assignedCourse.code || slot.defaultCode,
+          name: slot.assignedCourse.name || slot.defaultName,
+          credits: Number(slot.assignedCourse.credits) || slot.credits,
+          notes: slot.assignedCourse.notes || slot.notes || '',
+          exam: slot.assignedCourse.exam || slot.exam || '',
+          etest: slot.assignedCourse.etest || slot.etest || '',
+          isAssigned: true
+        };
+      }
+      return {
+        code: slot.defaultCode,
+        name: slot.defaultName,
+        credits: slot.credits,
+        notes: slot.notes || '',
+        exam: slot.exam || '',
+        etest: slot.etest || '',
+        isAssigned: false
+      };
+    }
+
+    function normalizeExamSlotKey(examStr) {
+      if (!examStr) return '';
+      const m = examStr.toUpperCase().match(/(\d{1,2}\s+[A-Z]{3}\.?\s+\d{4})\s+([AB])/);
+      if (!m) return examStr.trim().toUpperCase();
+      const datePart = m[1].replace(/\./g, '').replace(/\s+/g, ' ').trim();
+      const sessionPart = m[2];
+      return `${datePart} (${sessionPart})`;
+    }
+
+    function parseExamSortTimestamp(examStr) {
+      if (!examStr) return Number.MAX_SAFE_INTEGER;
+      const m = examStr.toUpperCase().match(/(\d{1,2})\s+([A-Z]{3})\.?\s+(\d{4})(?:\s+([AB]))?/);
+      if (!m) return Number.MAX_SAFE_INTEGER - 1;
+      const months = { JAN: 1, FEB: 2, MAR: 3, APR: 4, MAY: 5, JUN: 6, JUL: 7, AUG: 8, SEP: 9, OCT: 10, NOV: 11, DEC: 12 };
+      const day = parseInt(m[1], 10);
+      const mon = months[m[2]] || 99;
+      const year = parseInt(m[3], 10);
+      const sess = m[4] === 'A' ? 1 : (m[4] === 'B' ? 2 : 3);
+      return year * 100000 + mon * 1000 + day * 10 + sess;
+    }
+
+    function lookupCourseMeta(codeInput) {
+      const code = (codeInput || '').trim().toUpperCase();
+      if (!code) return null;
+      for (const s of appState.slots) {
+        const eff = getEffectiveSlot(s);
+        if (eff.code.toUpperCase() === code) {
+          return { code: eff.code, name: eff.name, credits: eff.credits, exam: eff.exam, etest: eff.etest };
+        }
+        if (s.defaultCode.toUpperCase() === code) {
+          return { code: s.defaultCode, name: s.defaultName, credits: s.credits, exam: s.exam, etest: s.etest };
+        }
+      }
+      for (const c of appState.catalog) {
+        if (c.code.toUpperCase() === code) {
+          return { code: c.code, name: c.name, credits: c.credits, exam: c.exam, etest: c.etest };
+        }
+      }
+      return null;
+    }
+
+    function computeMetrics() {
+      let earnedCredits = 0;
+      let inProgressCredits = 0;
+      let redoCredits = 0;
+      let completedCount = 0;
+      let inProgressCount = 0;
+      let redoCount = 0;
+      let gpaPoints = 0;
+      let gpaCredits = 0;
+
+      const catStats = {};
+      CATEGORY_META.forEach(c => {
+        catStats[c.key] = { ...c, earned: 0, inProgress: 0 };
+      });
+
+      const semesterMap = {};
+
+      appState.slots.forEach(s => {
+        const eff = getEffectiveSlot(s);
+        const cr = eff.credits;
+
+        if (s.status === 'Completed') {
+          earnedCredits += cr;
+          completedCount += 1;
+          if (catStats[s.category]) catStats[s.category].earned += cr;
+        } else if (s.status === 'In Progress') {
+          inProgressCredits += cr;
+          inProgressCount += 1;
+          if (catStats[s.category]) catStats[s.category].inProgress += cr;
+        } else if (s.status === 'Redo') {
+          redoCredits += cr;
+          redoCount += 1;
+        }
+
+        if (s.grade && Object.prototype.hasOwnProperty.call(GRADE_POINTS, s.grade)) {
+          const pts = GRADE_POINTS[s.grade];
+          if (pts !== null) {
+            gpaPoints += pts * cr;
+            gpaCredits += cr;
+          }
+        }
+
+        const semRaw = (s.semester || '').trim();
+        const semKey = semRaw || 'UNASSIGNED';
+        if (!semesterMap[semKey]) {
+          semesterMap[semKey] = {
+            key: semKey,
+            label: semRaw ? `Term ${semRaw}` : 'Unassigned Term',
+            earned: 0,
+            inProgress: 0,
+            redo: 0,
+            courseCount: 0
+          };
+        }
+
+        if (s.status === 'Completed') {
+          semesterMap[semKey].earned += cr;
+          semesterMap[semKey].courseCount += 1;
+        } else if (s.status === 'In Progress') {
+          semesterMap[semKey].inProgress += cr;
+          semesterMap[semKey].courseCount += 1;
+        } else if (s.status === 'Redo') {
+          semesterMap[semKey].redo += cr;
+          semesterMap[semKey].courseCount += 1;
+        }
+      });
+
+      const parseSemesterSortValue = (key) => {
+        if (key === 'UNASSIGNED') return Number.MAX_SAFE_INTEGER;
+        const m = key.match(/^(\d{2,4})\s+([123sS])$/);
+        if (!m) return Number.MAX_SAFE_INTEGER - 1;
+        const yearNum = parseInt(m[1], 10);
+        const termRaw = m[2].toUpperCase();
+        const termOrder = termRaw === '1' ? 1 : (termRaw === '2' ? 2 : 3);
+        return yearNum * 10 + termOrder;
+      };
+
+      const semesterStats = Object.values(semesterMap)
+        .filter(sem => sem.earned > 0 || sem.inProgress > 0 || sem.redo > 0)
+        .sort((a, b) => parseSemesterSortValue(a.key) - parseSemesterSortValue(b.key));
+
+      const gpax = gpaCredits > 0 ? (gpaPoints / gpaCredits) : 0;
+      const pct = Math.min(100, Math.round((earnedCredits / 126) * 100));
+
+      return {
+        earnedCredits,
+        inProgressCredits,
+        redoCredits,
+        remainingCredits: Math.max(0, 126 - earnedCredits),
+        completedCount,
+        inProgressCount,
+        redoCount,
+        gpax,
+        pct,
+        catStats,
+        semesterStats
+      };
+    }
+
+    function updateHeaderBadges() {
+      const m = computeMetrics();
+      const crEl = document.getElementById('headerCreditsBadge');
+      const gpEl = document.getElementById('headerGpaxBadge');
+      if (crEl) crEl.textContent = `${m.earnedCredits}/126 Cr.`;
+      if (gpEl) gpEl.textContent = `GPAX ${m.gpax.toFixed(2)}`;
+    }
+
+    // =========================================================================
+    // 6. TAB NAVIGATION
+    // =========================================================================
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      ['overview', 'tracker', 'catalog', 'planner'].forEach(t => {
+        const viewEl = document.getElementById(`view-${t}`);
+        const btnEl = document.getElementById(`tab-${t}`);
+        if (!viewEl || !btnEl) return;
+        if (t === tabName) {
+          viewEl.classList.remove('hidden');
+          btnEl.className = 'tab-btn py-1.5 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition';
+        } else {
+          viewEl.classList.add('hidden');
+          btnEl.className = 'tab-btn py-1.5 px-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition';
+        }
+      });
+      renderCurrentTab();
+    }
+
+    function renderCurrentTab() {
+      updateHeaderBadges();
+      if (appState.activeTab === 'overview') renderOverview();
+      else if (appState.activeTab === 'tracker') renderTracker();
+      else if (appState.activeTab === 'catalog') renderCatalog();
+      else if (appState.activeTab === 'planner') renderPlannerView();
+    }
+
+    // =========================================================================
+    // 7. VIEW 1: OVERVIEW DASHBOARD
+    // =========================================================================
+    function renderOverview() {
+      const m = computeMetrics();
+      const container = document.getElementById('view-overview');
+      const radius = 34;
+      const circumference = 2 * Math.PI * radius;
+      const dashOffset = circumference - (m.pct / 100) * circumference;
+
+      const activeCourses = appState.slots
+        .filter(s => s.status === 'In Progress')
+        .map(s => ({ slot: s, eff: getEffectiveSlot(s) }));
+
+      const redoCourses = appState.slots
+        .filter(s => s.status === 'Redo')
+        .map(s => ({ slot: s, eff: getEffectiveSlot(s) }));
+
+      container.innerHTML = `
+        <!-- Hero Progress Card -->
+        <section class="bg-white rounded-3xl p-4 sm:p-6 border border-slate-200/80 shadow-sm">
+          <div class="flex items-center gap-4 sm:gap-6">
+            <div class="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 84 84">
+                <circle cx="42" cy="42" r="${radius}" stroke="#e2e8f0" stroke-width="8" fill="none" />
+                <circle cx="42" cy="42" r="${radius}" stroke="#1d4ed8" stroke-width="8" stroke-linecap="round" fill="none"
+                  stroke-dasharray="${circumference}" stroke-dashoffset="${dashOffset}" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="text-base sm:text-lg font-bold text-slate-900 code-font">${m.pct}%</span>
+                <span class="text-[10px] text-slate-400">Done</span>
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-semibold text-blue-700 uppercase tracking-wide">Degree Progress</div>
+              <div class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5 code-font">
+                ${m.earnedCredits} <span class="text-sm font-medium text-slate-400">/ 126 Credits</span>
+              </div>
+              <div class="mt-2 flex flex-wrap gap-1.5 text-[11px]">
+                <span class="px-2 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200/70 font-medium">
+                  In Progress: ${m.inProgressCredits} Cr. (${m.inProgressCount})
+                </span>
+                <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 font-medium">
+                  Remaining: ${m.remainingCredits} Cr.
+                </span>
+                ${m.redoCount > 0 ? `
+                  <span class="px-2 py-0.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200/70 font-medium">
+                    Redo: ${m.redoCredits} Cr. (${m.redoCount})
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Compact KPI Tiles -->
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 mt-4 pt-4 border-t border-slate-100">
+            <div class="p-2.5 sm:p-3 rounded-2xl bg-slate-50 border border-slate-100 text-center">
+              <div class="text-[11px] text-slate-500">Cumulative GPAX</div>
+              <div class="text-base sm:text-lg font-bold text-slate-900 code-font mt-0.5">${m.gpax.toFixed(2)}</div>
+            </div>
+            <div class="p-2.5 sm:p-3 rounded-2xl bg-emerald-50/60 border border-emerald-100 text-center">
+              <div class="text-[11px] text-emerald-700">Completed</div>
+              <div class="text-base sm:text-lg font-bold text-emerald-800 code-font mt-0.5">${m.completedCount}/42</div>
+            </div>
+            <div class="p-2.5 sm:p-3 rounded-2xl bg-amber-50/60 border border-amber-100 text-center">
+              <div class="text-[11px] text-amber-700">In Progress</div>
+              <div class="text-base sm:text-lg font-bold text-amber-800 code-font mt-0.5">${m.inProgressCount} Courses</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Currently Enrolled & Redo Courses Card -->
+        <section class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-slate-900">Currently Enrolled (${activeCourses.length})</h2>
+            <button type="button" onclick="switchTab('tracker')" class="text-xs font-semibold text-blue-700 hover:underline">Manage Courses →</button>
+          </div>
+          ${activeCourses.length === 0 ? `
+            <div class="text-xs text-slate-400 py-3 text-center">No courses marked as "In Progress"</div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${activeCourses.map(({ slot, eff }) => `
+                <div onclick="jumpToSlot(${slot.id})" class="cursor-pointer p-3 rounded-2xl bg-amber-50/50 border border-amber-200/80 hover:border-amber-400 transition flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-xs font-bold text-slate-900 code-font">${escapeHtml(eff.code)}</span>
+                      ${slot.semester ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-white text-amber-800 border border-amber-200 code-font">${escapeHtml(slot.semester)}</span>` : ''}
+                    </div>
+                    <div class="text-xs text-slate-700 font-medium truncate mt-0.5">${escapeHtml(eff.name)}</div>
+                  </div>
+                  <span class="shrink-0 text-xs font-semibold text-slate-600 code-font">${eff.credits} Cr.</span>
+                </div>
+              `).join('')}
+            </div>
+          `}
+
+          ${redoCourses.length > 0 ? `
+            <div class="pt-2 border-t border-slate-100 space-y-2">
+              <div class="text-xs font-bold text-rose-700">Courses to Redo (${redoCourses.length})</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${redoCourses.map(({ slot, eff }) => `
+                  <div onclick="jumpToSlot(${slot.id})" class="cursor-pointer p-3 rounded-2xl bg-rose-50/60 border border-rose-200/80 hover:border-rose-400 transition flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-bold text-slate-900 code-font">${escapeHtml(eff.code)}</span>
+                        ${slot.semester ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-white text-rose-700 border border-rose-200 code-font">${escapeHtml(slot.semester)}</span>` : ''}
+                      </div>
+                      <div class="text-xs text-slate-700 font-medium truncate mt-0.5">${escapeHtml(eff.name)}</div>
+                    </div>
+                    <span class="shrink-0 text-xs font-semibold text-rose-700 code-font">${eff.credits} Cr.</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </section>
+
+        <!-- Category Progress Breakdown -->
+        <section class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-slate-900">Credits by Curriculum Category</h2>
+            <span class="text-[11px] text-slate-400">126 Cr. Requirement</span>
+          </div>
+          <div class="space-y-3">
+            ${CATEGORY_META.map(cat => {
+              const st = m.catStats[cat.key];
+              const earnedPct = Math.min(100, (st.earned / st.required) * 100);
+              const progPct = Math.min(100 - earnedPct, (st.inProgress / st.required) * 100);
+              return `
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-medium text-slate-700">${cat.label}</span>
+                    <span class="code-font font-semibold text-slate-900">
+                      ${st.earned}<span class="text-slate-400 font-normal">/${st.required} Cr.</span>
+                      ${st.inProgress > 0 ? `<span class="text-amber-600 text-[11px]"> (+${st.inProgress})</span>` : ''}
+                    </span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden flex">
+                    <div class="${cat.color} h-full transition-all duration-300" style="width: ${earnedPct}%"></div>
+                    <div class="bg-amber-400 h-full transition-all duration-300" style="width: ${progPct}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- Credits by Academic Term -->
+        <section class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-slate-900">Credits by Academic Term</h2>
+            <span class="text-[11px] text-slate-400">Sorted Chronologically</span>
+          </div>
+          ${m.semesterStats.length === 0 ? `
+            <div class="text-xs text-slate-400 py-3 text-center">No courses recorded for any academic term yet</div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              ${m.semesterStats.map(sem => {
+                const totalRegistered = sem.earned + sem.inProgress;
+                const earnedPct = totalRegistered > 0 ? Math.min(100, (sem.earned / totalRegistered) * 100) : 0;
+                const inProgPct = totalRegistered > 0 ? Math.min(100 - earnedPct, (sem.inProgress / totalRegistered) * 100) : 0;
+                return `
+                  <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-bold text-slate-800">${escapeHtml(sem.label)}</span>
+                      <span class="text-[11px] font-semibold text-slate-600 code-font">${totalRegistered} Cr. (${sem.courseCount})</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-slate-200/80 overflow-hidden flex">
+                      <div class="bg-emerald-600 h-full transition-all duration-300" style="width: ${earnedPct}%"></div>
+                      <div class="bg-amber-400 h-full transition-all duration-300" style="width: ${inProgPct}%"></div>
+                    </div>
+                    <div class="space-y-1 pt-0.5">
+                      <div class="text-xs text-slate-500 flex justify-between">
+                        <span>Completed:</span>
+                        <span class="code-font font-semibold text-emerald-700">${sem.earned} Cr.</span>
+                      </div>
+                      <div class="text-xs text-slate-500 flex justify-between">
+                        <span>In Progress:</span>
+                        <span class="code-font font-semibold text-amber-700">${sem.inProgress} Cr.</span>
+                      </div>
+                      ${sem.redo > 0 ? `
+                        <div class="text-xs text-slate-500 flex justify-between">
+                          <span>Redo:</span>
+                          <span class="code-font font-semibold text-rose-700">${sem.redo} Cr.</span>
+                        </div>
+                      ` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </section>
+
+        <!-- External Links Section -->
+        <section class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-slate-900">External Links</h2>
+            <span class="text-[11px] text-slate-400">Opens in New Tab</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- 1. RU e-Service -->
+            <a href="https://beta-e-service.ru.ac.th/" target="_blank" rel="noopener noreferrer"
+              class="group p-3 rounded-2xl bg-slate-50/90 hover:bg-blue-50/60 border border-slate-200/80 hover:border-blue-300 transition flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-blue-800 truncate">RU e-Service</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">Student portal for enrolment, transcripts, grades, and student records</p>
+                <div class="text-[10px] text-slate-400 code-font mt-1 truncate">beta-e-service.ru.ac.th</div>
+              </div>
+            </a>
+
+            <!-- 2. RU e-Testing -->
+            <a href="https://elearn02.ru.ac.th/" target="_blank" rel="noopener noreferrer"
+              class="group p-3 rounded-2xl bg-slate-50/90 hover:bg-sky-50/60 border border-slate-200/80 hover:border-sky-300 transition flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-sky-800 truncate">RU e-Testing</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-600 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">Electronic exam booking and e-Testing system</p>
+                <div class="text-[10px] text-slate-400 code-font mt-1 truncate">elearn02.ru.ac.th</div>
+              </div>
+            </a>
+
+            <!-- 3. RU Course OnDemand -->
+            <a href="https://ondemand.ru.ac.th/" target="_blank" rel="noopener noreferrer"
+              class="group p-3 rounded-2xl bg-slate-50/90 hover:bg-violet-50/60 border border-slate-200/80 hover:border-violet-300 transition flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-violet-800 truncate">RU Course OnDemand</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-violet-600 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">Recorded lecture videos and on-demand course replays</p>
+                <div class="text-[10px] text-slate-400 code-font mt-1 truncate">ondemand.ru.ac.th</div>
+              </div>
+            </a>
+
+            <!-- 4. Central Timetable (MR.30) -->
+            <a href="http://www.regis.ru.ac.th/index.php/schedule/mr30_central" target="_blank" rel="noopener noreferrer"
+              class="group p-3 rounded-2xl bg-slate-50/90 hover:bg-amber-50/60 border border-slate-200/80 hover:border-amber-300 transition flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-amber-800 truncate">Central Timetable (MR.30)</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-600 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">Class schedules and final exam dates for central campus courses</p>
+                <div class="text-[10px] text-slate-400 code-font mt-1 truncate">regis.ru.ac.th</div>
+              </div>
+            </a>
+
+            <!-- 5. RU e-Testing (Facebook) -->
+            <a href="https://www.facebook.com/share/157TKTB358J/" target="_blank" rel="noopener noreferrer"
+              class="group p-3 rounded-2xl bg-slate-50/90 hover:bg-blue-50/60 border border-slate-200/80 hover:border-blue-300 transition flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-blue-800 truncate">RU e-Testing (Facebook)</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">Official Facebook page for RU Electronic Testing Centre</p>
+                <div class="text-[10px] text-slate-400 code-font mt-1 truncate">facebook.com</div>
+              </div>
+            </a>
+
+            <!-- 6. Faculty of Political Science -->
+            <a href="http://www.pol.ru.ac.th/" target="_blank" rel="noopener noreferrer"
+              class="group p-3 rounded-2xl bg-slate-50/90 hover:bg-indigo-50/60 border border-slate-200/80 hover:border-indigo-300 transition flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-indigo-800 truncate">Faculty of Political Science</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">Official website of the Faculty of Political Science, Ramkhamhaeng University</p>
+                <div class="text-[10px] text-slate-400 code-font mt-1 truncate">pol.ru.ac.th</div>
+              </div>
+            </a>
+
+            <!-- 7. Office of Student Affairs -->
+            <a href="https://www.facebook.com/share/1A4QnZeZd8/" target="_blank" rel="noopener noreferrer"
+              class="group p-3 rounded-2xl bg-slate-50/90 hover:bg-purple-50/60 border border-slate-200/80 hover:border-purple-300 transition flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-purple-800 truncate">Student Affairs Office</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-purple-600 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">Official Facebook page for RU Student Affairs</p>
+                <div class="text-[10px] text-slate-400 code-font mt-1 truncate">facebook.com</div>
+              </div>
+            </a>
+
+            <!-- 8. Ramkhamhaeng University -->
+            <a href="https://www.facebook.com/share/1RJuLrFdUj/" target="_blank" rel="noopener noreferrer"
+              class="group p-3 rounded-2xl bg-slate-50/90 hover:bg-blue-50/60 border border-slate-200/80 hover:border-blue-300 transition flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-blue-900 truncate">Ramkhamhaeng University</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-700 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">Main official Ramkhamhaeng University Facebook page</p>
+                <div class="text-[10px] text-slate-400 code-font mt-1 truncate">facebook.com</div>
+              </div>
+            </a>
+          </div>
+        </section>
+      `;
+    }
+
+    function jumpToSlot(slotId) {
+      appState.expandedSlots[slotId] = true;
+      appState.trackerFilter.search = '';
+      appState.trackerFilter.category = 'ALL';
+      appState.trackerFilter.status = 'ALL';
+      switchTab('tracker');
+      setTimeout(() => {
+        const el = document.getElementById(`slot-card-${slotId}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    }
+
+    // =========================================================================
+    // 8. VIEW 2: COURSE TRACKER (42 SLOTS — WITH INLINE EXAM & PLANNER BUTTONS)
+    // =========================================================================
+    function renderTracker() {
+      const container = document.getElementById('view-tracker');
+      const f = appState.trackerFilter;
+
+      const filtered = appState.slots.filter(s => {
+        const eff = getEffectiveSlot(s);
+
+        if (f.category !== 'ALL' && s.category !== f.category) return false;
+        if (f.status !== 'ALL' && s.status !== f.status) return false;
+
+        if (f.search.trim()) {
+          const q = f.search.trim().toLowerCase();
+          const match = eff.code.toLowerCase().includes(q) ||
+                        eff.name.toLowerCase().includes(q) ||
+                        s.defaultCode.toLowerCase().includes(q) ||
+                        (s.semester || '').toLowerCase().includes(q) ||
+                        (eff.exam || '').toLowerCase().includes(q) ||
+                        (eff.notes || '').toLowerCase().includes(q);
+          if (!match) return false;
+        }
+        return true;
+      });
+
+      const categories = ['ALL', 'General Education', 'Core', 'Major Compulsory', 'Major Elective', 'Faculty Elective', 'Free Elective'];
+      const statuses = ['ALL', 'In Progress', 'Completed', 'Redo', 'Not Started'];
+
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl p-3.5 sm:p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+          <div class="relative">
+            <input type="text" id="trackerSearchInput" value="${escapeHtml(f.search)}" oninput="onTrackerSearch(this.value)"
+              placeholder="Search course code, title, term (e.g., 68 2), exam date, or notes..."
+              class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-600" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+            ${f.search ? `
+              <button type="button" onclick="onTrackerSearch('')" class="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 text-xs px-1">✕</button>
+            ` : ''}
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            ${categories.map(cat => {
+              const active = f.category === cat;
+              const label = cat === 'ALL' ? 'All Categories (42)' : cat;
+              return `
+                <button type="button" onclick="setTrackerCategory('${cat}')"
+                  class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-medium transition ${active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                  ${label}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+            ${statuses.map(st => {
+              const active = f.status === st;
+              const label = st === 'ALL' ? 'All Statuses' : st;
+              return `
+                <button type="button" onclick="setTrackerStatus('${st}')"
+                  class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${active ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                  ${label}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between px-1 text-xs text-slate-500">
+          <span>Showing <strong class="text-slate-800 code-font">${filtered.length}</strong> of 42 curriculum slots</span>
+          <span>Tap any card to edit status, term, grade, or exam date</span>
+        </div>
+
+        <div class="space-y-2">
+          ${filtered.length === 0 ? `
+            <div class="bg-white rounded-3xl p-8 text-center border border-slate-200 text-xs text-slate-500">
+              No courses match your current filters.
+            </div>
+          ` : filtered.map(s => renderSlotCard(s)).join('')}
+        </div>
+      `;
+    }
+
+    function renderSlotCard(s) {
+      const eff = getEffectiveSlot(s);
+      const isExp = Boolean(appState.expandedSlots[s.id]);
+
+      let accentBorder = 'border-l-slate-300';
+      let badgeHtml = `<span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-600">Not Started</span>`;
+
+      if (s.status === 'Completed') {
+        accentBorder = 'border-l-emerald-500';
+        badgeHtml = `<span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-emerald-100 text-emerald-800">Completed${s.grade ? ` (${escapeHtml(s.grade)})` : ''}</span>`;
+      } else if (s.status === 'In Progress') {
+        accentBorder = 'border-l-amber-500';
+        badgeHtml = `<span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-amber-100 text-amber-800">In Progress</span>`;
+      } else if (s.status === 'Redo') {
+        accentBorder = 'border-l-rose-500';
+        badgeHtml = `<span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-rose-100 text-rose-800">Redo${s.grade ? ` (${escapeHtml(s.grade)})` : ''}</span>`;
+      }
+
+      const needsElectivePick = s.isElective && !eff.isAssigned;
+
+      return `
+        <article id="slot-card-${s.id}" class="bg-white rounded-2xl border border-slate-200/85 border-l-4 ${accentBorder} shadow-xs overflow-hidden transition">
+          <div onclick="toggleSlotExpand(${s.id})" class="p-3 sm:p-3.5 cursor-pointer flex items-center justify-between gap-2.5 select-none">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[11px] text-slate-400 code-font">#${s.id}</span>
+                <span class="text-xs sm:text-sm font-bold text-slate-900 code-font">${escapeHtml(eff.code)}</span>
+                <span class="text-[11px] px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 code-font">${eff.credits} Cr.</span>
+                ${s.semester ? `<span class="text-[11px] text-slate-400 code-font">• ${escapeHtml(s.semester)}</span>` : ''}
+                ${eff.exam ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200/70 code-font">${escapeHtml(eff.exam)}</span>` : ''}
+                ${needsElectivePick ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200 font-semibold">Elective Slot</span>` : ''}
+              </div>
+              <div class="text-xs sm:text-sm font-medium text-slate-800 truncate mt-0.5">${escapeHtml(eff.name)}</div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${needsElectivePick ? `
+                <button type="button" onclick="event.stopPropagation(); openAssignModal(${s.id})"
+                  class="px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-teal-600 text-white hover:bg-teal-700 active:scale-95 transition">
+                  Select
+                </button>
+              ` : badgeHtml}
+              <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 ${isExp ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
+
+          ${isExp ? `
+            <div class="px-3.5 pb-3.5 pt-2.5 border-t border-slate-100 bg-slate-50/60 space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="text-[11px] text-slate-500">${escapeHtml(s.category)} • ${escapeHtml(s.subCategory)}</div>
+                <button type="button" onclick="event.stopPropagation(); addCourseToPlanner('${escapeHtml(eff.code)}', '${escapeHtml(eff.name)}', ${eff.credits}, '${escapeHtml(s.semester)}', '${escapeHtml(eff.exam)}', '${escapeHtml(eff.etest)}')"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition">
+                  + Send to Study Planner
+                </button>
+              </div>
+
+              ${s.isElective ? `
+                <div class="p-2.5 rounded-xl bg-teal-50/80 border border-teal-200/80 flex items-center justify-between gap-2">
+                  <div class="min-w-0 text-xs text-teal-900">
+                    <span class="font-semibold">Assigned Course:</span>
+                    <span class="truncate">${eff.isAssigned ? `${escapeHtml(eff.code)} — ${escapeHtml(eff.name)}` : 'Unassigned'}</span>
+                  </div>
+                  <button type="button" onclick="event.stopPropagation(); openAssignModal(${s.id})"
+                    class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-700 text-white hover:bg-teal-800 transition">
+                    ${eff.isAssigned ? 'Change' : 'Select'}
+                  </button>
+                </div>
+              ` : ''}
+
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Status</label>
+                  <select onchange="updateSlotStatus(${s.id}, this.value)" class="w-full px-2 py-1.5 text-xs rounded-xl border border-slate-200 bg-white font-medium text-slate-800">
+                    <option value="Not Started" ${s.status === 'Not Started' ? 'selected' : ''}>Not Started</option>
+                    <option value="In Progress" ${s.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                    <option value="Completed" ${s.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                    <option value="Redo" ${s.status === 'Redo' ? 'selected' : ''}>Redo</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Term</label>
+                  <input type="text" value="${escapeHtml(s.semester)}" onchange="updateSlotSemester(${s.id}, this.value)"
+                    placeholder="e.g. 68 2" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white code-font text-slate-800" />
+                </div>
+
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Grade</label>
+                  <select onchange="updateSlotGrade(${s.id}, this.value)" class="w-full px-2 py-1.5 text-xs rounded-xl border border-slate-200 bg-white code-font font-semibold text-slate-800">
+                    <option value="" ${!s.grade ? 'selected' : ''}>-</option>
+                    ${['A', 'B+', 'B', 'C+', 'C', 'D+', 'D', 'F', 'F*', 'S', 'O', 'U', 'P', 'I', 'X', 'T', 'W', 'AU'].map(g => `
+                      <option value="${g}" ${s.grade === g ? 'selected' : ''}>${g}</option>
+                    `).join('')}
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Exam Date &amp; Session</label>
+                  <input type="text" value="${escapeHtml(eff.exam)}" onchange="updateSlotExam(${s.id}, this.value)"
+                    placeholder="e.g. S 14 MAR. 2026 A" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white code-font text-slate-800" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Notes</label>
+                  <input type="text" value="${escapeHtml(eff.notes)}" onchange="updateSlotNotes(${s.id}, this.value)"
+                    placeholder="e.g. e-testing, remedial..." class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white text-slate-800" />
+                </div>
+              </div>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    function toggleSlotExpand(slotId) {
+      appState.expandedSlots[slotId] = !appState.expandedSlots[slotId];
+      renderTracker();
+    }
+
+    function onTrackerSearch(val) {
+      appState.trackerFilter.search = val;
+      renderTracker();
+      const input = document.getElementById('trackerSearchInput');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function setTrackerCategory(cat) {
+      appState.trackerFilter.category = cat;
+      renderTracker();
+    }
+
+    function setTrackerStatus(st) {
+      appState.trackerFilter.status = st;
+      renderTracker();
+    }
+
+    function updateSlotStatus(slotId, newStatus) {
+      const slot = appState.slots.find(s => s.id === slotId);
+      if (!slot) return;
+      slot.status = newStatus;
+      saveState();
+      renderCurrentTab();
+    }
+
+    function updateSlotSemester(slotId, newSemester) {
+      const slot = appState.slots.find(s => s.id === slotId);
+      if (!slot) return;
+      slot.semester = newSemester.trim();
+      saveState();
+      renderCurrentTab();
+    }
+
+    function updateSlotGrade(slotId, newGrade) {
+      const slot = appState.slots.find(s => s.id === slotId);
+      if (!slot) return;
+      slot.grade = newGrade;
+      if (['A', 'B+', 'B', 'C+', 'C', 'D+', 'D', 'S', 'O'].includes(newGrade)) {
+        slot.status = 'Completed';
+      } else if (['F', 'F*', 'U'].includes(newGrade)) {
+        slot.status = 'Redo';
+      }
+      saveState();
+      renderCurrentTab();
+    }
+
+    function updateSlotExam(slotId, newExam) {
+      const slot = appState.slots.find(s => s.id === slotId);
+      if (!slot) return;
+      const val = newExam.trim();
+      if (slot.assignedCourse) slot.assignedCourse.exam = val;
+      else slot.exam = val;
+      saveState();
+      renderCurrentTab();
+      showToast('Updated exam date');
+    }
+
+    function updateSlotNotes(slotId, newNotes) {
+      const slot = appState.slots.find(s => s.id === slotId);
+      if (!slot) return;
+      const val = newNotes.trim();
+      if (slot.assignedCourse) slot.assignedCourse.notes = val;
+      else slot.notes = val;
+      saveState();
+      renderCurrentTab();
+    }
+
+    // =========================================================================
+    // 9. VIEW 3: ELECTIVE CATALOGUE (DYNAMIC — SUPPORTS ADDING NEW COURSES)
+    // =========================================================================
+    function renderCatalog() {
+      const container = document.getElementById('view-catalog');
+      const cf = appState.catalogFilter;
+
+      const assignedMap = {};
+      appState.slots.forEach(s => {
+        if (s.assignedCourse) {
+          assignedMap[s.assignedCourse.code.toUpperCase()] = s.id;
+        }
+      });
+
+      const govCount = appState.catalog.filter(c => c.subField === 'Gov').length;
+      const irCount = appState.catalog.filter(c => c.subField === 'Int Relations').length;
+      const paCount = appState.catalog.filter(c => c.subField === 'Pub Admin').length;
+      const freeCount = appState.catalog.filter(c => c.subField === 'Free').length;
+
+      const filtered = appState.catalog.filter(c => {
+        if (cf.pool === 'GOV' && c.subField !== 'Gov') return false;
+        if (cf.pool === 'IR' && c.subField !== 'Int Relations') return false;
+        if (cf.pool === 'PA' && c.subField !== 'Pub Admin') return false;
+        if (cf.pool === 'FREE' && c.subField !== 'Free') return false;
+
+        if (cf.availableOnly && assignedMap[c.code.toUpperCase()]) return false;
+
+        if (cf.search.trim()) {
+          const q = cf.search.trim().toLowerCase();
+          const match = c.code.toLowerCase().includes(q) ||
+                        c.name.toLowerCase().includes(q) ||
+                        (c.notes || '').toLowerCase().includes(q) ||
+                        (c.exam || '').toLowerCase().includes(q);
+          if (!match) return false;
+        }
+        return true;
+      });
+
+      const pools = [
+        { key: 'ALL', label: `All (${appState.catalog.length})` },
+        { key: 'GOV', label: `Government (${govCount})` },
+        { key: 'IR', label: `Int. Relations (${irCount})` },
+        { key: 'PA', label: `Pub. Admin (${paCount})` },
+        { key: 'FREE', label: `Free Electives (${freeCount})` }
+      ];
+
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl p-3.5 sm:p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <input type="text" id="catalogSearchInput" value="${escapeHtml(cf.search)}" oninput="onCatalogSearch(this.value)"
+                placeholder="Search elective code, title, exam date, or notes..."
+                class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-600" />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+              </svg>
+              ${cf.search ? `<button type="button" onclick="onCatalogSearch('')" class="absolute right-2.5 top-2 text-slate-400 text-xs px-1">✕</button>` : ''}
+            </div>
+            <button type="button" onclick="toggleAddCatalogForm()"
+              class="shrink-0 px-3 py-2 rounded-xl text-xs font-semibold ${appState.showAddCatalogForm ? 'bg-slate-800 text-white' : 'bg-blue-700 text-white hover:bg-blue-800'} transition">
+              ${appState.showAddCatalogForm ? 'Close Form' : '+ Add Course'}
+            </button>
+          </div>
+
+          <!-- Collapsible Add Course to Catalogue Form -->
+          ${appState.showAddCatalogForm ? `
+            <div class="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-blue-900">Add New Course to Elective Catalogue</span>
+                <span class="text-[10px] text-blue-700">Available in Slot Picker &amp; Planner</span>
+              </div>
+
+              <div class="grid grid-cols-12 gap-2">
+                <div class="col-span-5 sm:col-span-3">
+                  <label class="block text-[10px] font-semibold text-slate-600 mb-1">Course Code *</label>
+                  <input type="text" id="catAddCode" placeholder="POL3199"
+                    class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-blue-200 bg-white code-font uppercase" />
+                </div>
+                <div class="col-span-7 sm:col-span-6">
+                  <label class="block text-[10px] font-semibold text-slate-600 mb-1">Course Title *</label>
+                  <input type="text" id="catAddName" placeholder="Special Topics in Government"
+                    class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-blue-200 bg-white" />
+                </div>
+                <div class="col-span-4 sm:col-span-3">
+                  <label class="block text-[10px] font-semibold text-slate-600 mb-1">Credits</label>
+                  <input type="number" id="catAddCredits" value="3" min="1" max="9"
+                    class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-blue-200 bg-white text-center code-font" />
+                </div>
+
+                <div class="col-span-8 sm:col-span-4">
+                  <label class="block text-[10px] font-semibold text-slate-600 mb-1">Elective Group</label>
+                  <select id="catAddSubField" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-blue-200 bg-white font-medium text-slate-800">
+                    <option value="Gov">Major in Government (Gov)</option>
+                    <option value="Int Relations">International Relations (IR)</option>
+                    <option value="Pub Admin">Public Administration (Pub Admin)</option>
+                    <option value="Free">Free Elective (Any Faculty)</option>
+                  </select>
+                </div>
+                <div class="col-span-7 sm:col-span-5">
+                  <label class="block text-[10px] font-semibold text-slate-600 mb-1">Exam Date (Optional)</label>
+                  <input type="text" id="catAddExam" placeholder="e.g. S 20 MAR. 2027 A"
+                    class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-blue-200 bg-white code-font" />
+                </div>
+                <div class="col-span-5 sm:col-span-3 flex items-end pb-1">
+                  <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                    <input type="checkbox" id="catAddEtest" class="rounded text-blue-600" />
+                    <span>e-Testing</span>
+                  </label>
+                </div>
+
+                <div class="col-span-8 sm:col-span-9">
+                  <input type="text" id="catAddNotes" placeholder="Notes (optional, e.g. Fac. Law, has OnDemand video...)"
+                    class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-blue-200 bg-white" />
+                </div>
+                <div class="col-span-4 sm:col-span-3">
+                  <button type="button" onclick="handleAddCatalogCourse()"
+                    class="w-full py-1.5 px-3 rounded-xl text-xs font-semibold bg-blue-700 text-white hover:bg-blue-800 active:scale-95 transition">
+                    Save to Catalogue
+                  </button>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            ${pools.map(p => {
+              const active = cf.pool === p.key;
+              return `
+                <button type="button" onclick="setCatalogPool('${p.key}')"
+                  class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-medium transition ${active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                  ${p.label}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-slate-500 pt-0.5">
+            <span>Found <strong class="text-slate-800 code-font">${filtered.length}</strong> courses</span>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-[11px] font-medium text-slate-600">
+              <input type="checkbox" ${cf.availableOnly ? 'checked' : ''} onchange="toggleCatalogAvailable(this.checked)" class="rounded text-blue-600" />
+              <span>Unassigned only</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          ${filtered.length === 0 ? `
+            <div class="bg-white rounded-3xl p-8 text-center border border-slate-200 text-xs text-slate-500">
+              No electives match your search criteria.
+            </div>
+          ` : filtered.map(c => {
+            const isExp = Boolean(appState.expandedCatalog[c.code]);
+            const assignedSlotId = assignedMap[c.code.toUpperCase()];
+            const encoded = JSON.stringify(c).replace(/'/g, '&#39;');
+            const isNoTape = (c.notes || '').toLowerCase().includes('no video') || (c.notes || '').toLowerCase().includes('no tape');
+
+            return `
+              <article class="bg-white rounded-2xl border border-slate-200/85 shadow-xs overflow-hidden">
+                <div onclick="toggleCatalogExpand('${escapeHtml(c.code)}')" class="p-3 sm:p-3.5 cursor-pointer flex items-center justify-between gap-2.5 select-none">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="text-xs sm:text-sm font-bold text-slate-900 code-font">${escapeHtml(c.code)}</span>
+                      <span class="text-[11px] px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 code-font">${c.credits} Cr.</span>
+                      <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-50 text-slate-500 border border-slate-200/80">${escapeHtml(c.subField)}</span>
+                      ${c.isCustom ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200 font-medium">Custom</span>` : ''}
+                      ${isNoTape ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-medium">No Video</span>` : ''}
+                      ${c.etest === 'TRUE' ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 font-medium">e-Testing</span>` : ''}
+                    </div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-800 truncate mt-0.5">${escapeHtml(c.name)}</div>
+                  </div>
+
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="event.stopPropagation(); addCourseToPlanner('${escapeHtml(c.code)}', '${escapeHtml(c.name)}', ${c.credits}, '', '${escapeHtml(c.exam)}', '${escapeHtml(c.etest)}')"
+                      title="Add to Study Planner"
+                      class="px-2 py-1 rounded-xl text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                      + Plan
+                    </button>
+                    ${assignedSlotId ? `
+                      <span class="px-2 py-1 rounded-xl text-[11px] font-semibold bg-emerald-100 text-emerald-800">Slot #${assignedSlotId}</span>
+                    ` : `
+                      <button type="button" onclick='event.stopPropagation(); openQuickSlotPicker(${encoded})'
+                        class="px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-blue-700 text-white hover:bg-blue-800 active:scale-95 transition">
+                        + Slot
+                      </button>
+                    `}
+                    <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 ${isExp ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </div>
+                </div>
+
+                ${isExp ? `
+                  <div class="px-3.5 pb-3 pt-2 border-t border-slate-100 bg-slate-50/60 text-xs flex items-center justify-between gap-2 flex-wrap">
+                    <div class="space-y-1">
+                      <div class="text-[11px] text-slate-500">Group: ${escapeHtml(c.group)}</div>
+                      ${c.exam ? `<div class="text-[11px] text-slate-600">Exam Slot: <span class="code-font font-semibold text-blue-800">${escapeHtml(c.exam)}</span></div>` : ''}
+                      ${c.notes ? `<div class="text-[11px] text-amber-800">Notes: ${escapeHtml(c.notes)}</div>` : ''}
+                    </div>
+                    ${c.isCustom ? `
+                      <button type="button" onclick="deleteCustomCatalogCourse('${escapeHtml(c.code)}')"
+                        class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+                        Delete Course
+                      </button>
+                    ` : ''}
+                  </div>
+                ` : ''}
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function toggleAddCatalogForm() {
+      appState.showAddCatalogForm = !appState.showAddCatalogForm;
+      renderCatalog();
+    }
+
+    function handleAddCatalogCourse() {
+      const code = (document.getElementById('catAddCode').value || '').trim().toUpperCase();
+      const name = (document.getElementById('catAddName').value || '').trim();
+      const credits = parseInt(document.getElementById('catAddCredits').value, 10) || 3;
+      const subField = document.getElementById('catAddSubField').value;
+      const exam = (document.getElementById('catAddExam').value || '').trim();
+      const etest = document.getElementById('catAddEtest').checked ? 'TRUE' : 'FALSE';
+      const notes = (document.getElementById('catAddNotes').value || '').trim();
+
+      if (!code || !name) {
+        showToast('Please enter both Course Code and Course Title');
+        return;
+      }
+
+      const groupMap = {
+        'Gov': 'Major in Government',
+        'Int Relations': 'International Relations',
+        'Pub Admin': 'Public Administration',
+        'Free': 'Free Elective'
+      };
+
+      const existingIdx = appState.catalog.findIndex(c => c.code.toUpperCase() === code);
+      const newEntry = {
+        code,
+        name,
+        credits,
+        group: groupMap[subField] || 'Free Elective',
+        subField,
+        notes,
+        interest: '5',
+        exam,
+        etest,
+        isCustom: true
+      };
+
+      if (existingIdx >= 0) {
+        appState.catalog[existingIdx] = newEntry;
+        showToast(`Updated ${code} in Catalogue`);
+      } else {
+        appState.catalog.unshift(newEntry);
+        appState.catalog.sort((a, b) => a.code.localeCompare(b.code));
+        showToast(`Added ${code} to Catalogue`);
+      }
+
+      appState.showAddCatalogForm = false;
+      appState.expandedCatalog[code] = true;
+      saveState();
+      renderCatalog();
+    }
+
+    function deleteCustomCatalogCourse(code) {
+      appState.catalog = appState.catalog.filter(c => c.code.toUpperCase() !== code.toUpperCase());
+      saveState();
+      renderCatalog();
+      showToast(`Removed ${code} from Catalogue`);
+    }
+
+    function toggleCatalogExpand(code) {
+      appState.expandedCatalog[code] = !appState.expandedCatalog[code];
+      renderCatalog();
+    }
+
+    function onCatalogSearch(val) {
+      appState.catalogFilter.search = val;
+      renderCatalog();
+      const input = document.getElementById('catalogSearchInput');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function setCatalogPool(pool) {
+      appState.catalogFilter.pool = pool;
+      renderCatalog();
+    }
+
+    function toggleCatalogAvailable(checked) {
+      appState.catalogFilter.availableOnly = checked;
+      renderCatalog();
+    }
+
+    // =========================================================================
+    // 10. QUICK SLOT PICKER MODAL & SLOT COURSE PICKER BOTTOM SHEET
+    // =========================================================================
+    function openQuickSlotPicker(courseObj) {
+      appState.quickAssignCourse = courseObj;
+      document.getElementById('quickSlotCourseLabel').textContent = `${courseObj.code} — ${courseObj.name} (${courseObj.credits} Cr.)`;
+
+      let candidateSlots = [];
+      if (courseObj.subField === 'Gov') {
+        candidateSlots = appState.slots.filter(s => ['MAJOR_ELECTIVE', 'FACULTY_ELECTIVE', 'FREE_ELECTIVE'].includes(s.poolType));
+      } else if (courseObj.subField === 'Int Relations' || courseObj.subField === 'Pub Admin') {
+        candidateSlots = appState.slots.filter(s => ['FACULTY_ELECTIVE', 'FREE_ELECTIVE'].includes(s.poolType));
+      } else {
+        candidateSlots = appState.slots.filter(s => s.poolType === 'FREE_ELECTIVE');
+      }
+
+      candidateSlots.sort((a, b) => Number(Boolean(a.assignedCourse)) - Number(Boolean(b.assignedCourse)) || a.id - b.id);
+
+      const optionsEl = document.getElementById('quickSlotOptions');
+      optionsEl.innerHTML = candidateSlots.map(s => {
+        const eff = getEffectiveSlot(s);
+        const isOccupied = Boolean(s.assignedCourse);
+        return `
+          <button type="button" onclick="confirmQuickAssign(${s.id})"
+            class="w-full text-left p-3 rounded-2xl border ${isOccupied ? 'border-amber-200 bg-amber-50/40' : 'border-slate-200 bg-white hover:border-blue-500'} flex items-center justify-between gap-3 transition">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-900 code-font">Slot #${s.id}: ${escapeHtml(s.defaultCode)}</div>
+              <div class="text-[11px] text-slate-500 truncate">${escapeHtml(s.subCategory)}</div>
+              ${isOccupied
+                ? `<div class="text-[11px] font-semibold text-amber-800 mt-0.5 truncate">Occupied: ${escapeHtml(eff.code)} (${escapeHtml(eff.name)})</div>`
+                : `<div class="text-[11px] font-semibold text-blue-700 mt-0.5">Available Slot</div>`}
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-semibold ${isOccupied ? 'bg-amber-600 text-white' : 'bg-blue-700 text-white'}">
+              ${isOccupied ? 'Replace' : 'Assign'}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('quickSlotPickerModal').classList.remove('hidden');
+    }
+
+    function closeQuickSlotPicker() {
+      document.getElementById('quickSlotPickerModal').classList.add('hidden');
+      appState.quickAssignCourse = null;
+    }
+
+    function confirmQuickAssign(slotId) {
+      const slot = appState.slots.find(s => s.id === slotId);
+      const c = appState.quickAssignCourse;
+      if (!slot || !c) return;
+
+      slot.assignedCourse = {
+        code: c.code,
+        name: c.name,
+        credits: c.credits,
+        notes: c.notes || '',
+        exam: c.exam || '',
+        etest: c.etest || ''
+      };
+      saveState();
+      closeQuickSlotPicker();
+      renderCatalog();
+      showToast(`Assigned ${c.code} to Slot #${slot.id}`);
+    }
+
+    function getCandidateCoursesForSlot(slot) {
+      if (!slot) return [];
+      if (slot.poolType === 'MAJOR_ELECTIVE') {
+        return appState.catalog.filter(c => c.subField === 'Gov');
+      }
+      if (slot.poolType === 'FACULTY_ELECTIVE') {
+        return appState.catalog.filter(c => ['Int Relations', 'Pub Admin', 'Gov'].includes(c.subField));
+      }
+      return appState.catalog;
+    }
+
+    function openAssignModal(slotId) {
+      const slot = appState.slots.find(s => s.id === slotId);
+      if (!slot) return;
+      appState.activeAssignSlotId = slotId;
+
+      document.getElementById('assignModalTitle').textContent = `Select Course • Slot #${slot.id} (${slot.defaultCode})`;
+      document.getElementById('assignModalSubtitle').textContent = `${slot.category} • ${slot.subCategory}`;
+      document.getElementById('modalSearchInput').value = '';
+      document.getElementById('modalHideTaken').checked = false;
+
+      const customBox = document.getElementById('customCourseBox');
+      const customCodeEl = document.getElementById('customCodeInput');
+      const customNameEl = document.getElementById('customNameInput');
+      const customCrEl = document.getElementById('customCreditsInput');
+      const clearBtn = document.getElementById('clearSlotAssignmentBtn');
+
+      if (slot.assignedCourse) {
+        customCodeEl.value = slot.assignedCourse.code || '';
+        customNameEl.value = slot.assignedCourse.name || '';
+        customCrEl.value = slot.assignedCourse.credits !== undefined ? slot.assignedCourse.credits : slot.credits;
+        clearBtn.classList.remove('hidden');
+      } else {
+        customCodeEl.value = '';
+        customNameEl.value = '';
+        customCrEl.value = slot.credits || 3;
+        clearBtn.classList.add('hidden');
+      }
+
+      if (slot.poolType === 'FREE_ELECTIVE') {
+        customBox.classList.remove('hidden');
+      } else {
+        customBox.classList.add('hidden');
+      }
+
+      renderAssignModalList();
+      document.getElementById('assignModal').classList.remove('hidden');
+    }
+
+    function closeAssignModal() {
+      document.getElementById('assignModal').classList.add('hidden');
+      appState.activeAssignSlotId = null;
+    }
+
+    function toggleCustomCourseForm() {
+      const box = document.getElementById('customCourseBox');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    function renderAssignModalList() {
+      const slot = appState.slots.find(s => s.id === appState.activeAssignSlotId);
+      const listEl = document.getElementById('assignModalList');
+      const countEl = document.getElementById('modalCandidateCount');
+      if (!slot || !listEl) return;
+
+      const q = (document.getElementById('modalSearchInput').value || '').trim().toLowerCase();
+      const hideTaken = document.getElementById('modalHideTaken').checked;
+
+      const assignedElsewhere = new Set();
+      appState.slots.forEach(s => {
+        if (s.id !== slot.id && s.assignedCourse) {
+          assignedElsewhere.add(s.assignedCourse.code.toUpperCase());
+        }
+      });
+
+      const candidates = getCandidateCoursesForSlot(slot).filter(c => {
+        if (hideTaken && assignedElsewhere.has(c.code.toUpperCase())) return false;
+        if (q) {
+          const match = c.code.toLowerCase().includes(q) ||
+                        c.name.toLowerCase().includes(q) ||
+                        (c.notes || '').toLowerCase().includes(q);
+          if (!match) return false;
+        }
+        return true;
+      });
+
+      if (countEl) countEl.textContent = `${candidates.length} courses`;
+
+      if (candidates.length === 0) {
+        listEl.innerHTML = `
+          <div class="py-8 text-center text-xs text-slate-500 space-y-2">
+            <div>No matching courses found in this pool.</div>
+            <button type="button" onclick="document.getElementById('customCourseBox').classList.remove('hidden')" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-semibold">
+              + Enter Custom Course
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = candidates.map(c => {
+        const isCurrent = slot.assignedCourse && slot.assignedCourse.code.toUpperCase() === c.code.toUpperCase();
+        const isUsedOther = assignedElsewhere.has(c.code.toUpperCase());
+        const encodedCourse = JSON.stringify(c).replace(/'/g, '&#39;');
+
+        return `
+          <div class="p-3 rounded-2xl border ${isCurrent ? 'border-blue-600 bg-blue-50/70' : 'border-slate-200 bg-white hover:border-blue-400'} flex items-center justify-between gap-2.5 transition">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-bold text-xs sm:text-sm text-slate-900 code-font">${escapeHtml(c.code)}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700 code-font">${c.credits} Cr.</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] bg-slate-50 text-slate-500 border border-slate-200">${escapeHtml(c.subField)}</span>
+                ${isUsedOther ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-purple-100 text-purple-800">Assigned Elsewhere</span>` : ''}
+              </div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-800 mt-0.5">${escapeHtml(c.name)}</div>
+              ${c.exam ? `<div class="text-[10px] text-slate-400 mt-0.5">Exam: <span class="code-font">${escapeHtml(c.exam)}</span></div>` : ''}
+              ${c.notes ? `<div class="text-[10px] text-amber-700 mt-0.5">${escapeHtml(c.notes)}</div>` : ''}
+            </div>
+
+            <button type="button" onclick='selectCourseForActiveSlot(${encodedCourse})'
+              class="shrink-0 px-3 py-2 rounded-xl text-xs font-semibold ${isCurrent ? 'bg-blue-800 text-white' : 'bg-blue-700 text-white hover:bg-blue-800 active:scale-95'} transition">
+              ${isCurrent ? '✓ Selected' : 'Select'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectCourseForActiveSlot(courseObj) {
+      const slot = appState.slots.find(s => s.id === appState.activeAssignSlotId);
+      if (!slot || !courseObj) return;
+
+      slot.assignedCourse = {
+        code: courseObj.code,
+        name: courseObj.name,
+        credits: courseObj.credits !== undefined ? Number(courseObj.credits) : slot.credits,
+        notes: courseObj.notes || '',
+        exam: courseObj.exam || '',
+        etest: courseObj.etest || ''
+      };
+      appState.expandedSlots[slot.id] = true;
+      saveState();
+      closeAssignModal();
+      renderCurrentTab();
+      showToast(`Selected ${courseObj.code} (${courseObj.name})`);
+    }
+
+    function applyCustomCourse() {
+      const slot = appState.slots.find(s => s.id === appState.activeAssignSlotId);
+      if (!slot) return;
+
+      const code = (document.getElementById('customCodeInput').value || '').trim().toUpperCase();
+      const name = (document.getElementById('customNameInput').value || '').trim();
+      const creditsVal = parseInt(document.getElementById('customCreditsInput').value, 10);
+
+      if (!code || !name) {
+        showToast('Please enter both course code and title');
+        return;
+      }
+
+      const finalCredits = !isNaN(creditsVal) && creditsVal > 0 ? creditsVal : slot.credits;
+
+      slot.assignedCourse = {
+        code,
+        name,
+        credits: finalCredits,
+        notes: '',
+        exam: '',
+        etest: ''
+      };
+
+      // Also add to catalogue if not already present
+      if (!appState.catalog.some(c => c.code.toUpperCase() === code)) {
+        const subField = slot.poolType === 'MAJOR_ELECTIVE' ? 'Gov' : (slot.poolType === 'FACULTY_ELECTIVE' ? 'Pub Admin' : 'Free');
+        const group = slot.poolType === 'MAJOR_ELECTIVE' ? 'Major in Government' : (slot.poolType === 'FACULTY_ELECTIVE' ? 'Public Administration' : 'Free Elective');
+        appState.catalog.push({
+          code,
+          name,
+          credits: finalCredits,
+          group,
+          subField,
+          notes: '',
+          interest: '5',
+          exam: '',
+          etest: '',
+          isCustom: true
+        });
+        appState.catalog.sort((a, b) => a.code.localeCompare(b.code));
+      }
+
+      appState.expandedSlots[slot.id] = true;
+      saveState();
+      closeAssignModal();
+      renderCurrentTab();
+      showToast(`Saved ${code} to Slot #${slot.id} & Catalogue`);
+    }
+
+    function clearSlotAssignment() {
+      const slot = appState.slots.find(s => s.id === appState.activeAssignSlotId);
+      if (!slot) return;
+
+      slot.assignedCourse = null;
+      saveState();
+      closeAssignModal();
+      renderCurrentTab();
+      showToast(`Cleared Slot #${slot.id}`);
+    }
+
+    // =========================================================================
+    // 11. VIEW 4: STUDY PLANNER & EXAM TIMETABLE ('PLANNER & EXAMS')
+    // =========================================================================
+    function renderPlannerView() {
+      const container = document.getElementById('view-planner');
+
+      const termsSet = new Set();
+      appState.plannerItems.forEach(p => {
+        if (p.term && p.term.trim()) termsSet.add(p.term.trim());
+      });
+      const termsList = ['ALL', ...Array.from(termsSet).sort()];
+      if (!termsList.includes(appState.plannerTermFilter)) {
+        appState.plannerTermFilter = 'ALL';
+      }
+
+      const visibleItems = appState.plannerItems
+        .filter(p => appState.plannerTermFilter === 'ALL' || (p.term || '').trim() === appState.plannerTermFilter)
+        .sort((a, b) => parseExamSortTimestamp(a.exam) - parseExamSortTimestamp(b.exam));
+
+      const selectedItems = visibleItems.filter(p => p.selected);
+      const selectedCredits = selectedItems.reduce((sum, p) => sum + (Number(p.credits) || 0), 0);
+      const regularExamCount = selectedItems.filter(p => p.etest !== 'TRUE').length;
+      const etestCount = selectedItems.filter(p => p.etest === 'TRUE').length;
+
+      const slotBuckets = {};
+      selectedItems.forEach(p => {
+        if (p.etest === 'TRUE') return;
+        const norm = normalizeExamSlotKey(p.exam);
+        if (!norm) return;
+        const bucketKey = `${(p.term || 'NO_TERM').trim()}__${norm}`;
+        if (!slotBuckets[bucketKey]) slotBuckets[bucketKey] = [];
+        slotBuckets[bucketKey].push(p);
+      });
+
+      const clashes = Object.entries(slotBuckets)
+        .filter(([, arr]) => arr.length > 1)
+        .map(([k, arr]) => ({
+          term: k.split('__')[0],
+          slotLabel: k.split('__')[1],
+          courses: arr
+        }));
+
+      const allKnownCourses = [];
+      const seenCodes = new Set();
+      appState.slots.forEach(s => {
+        const eff = getEffectiveSlot(s);
+        if (!seenCodes.has(eff.code)) {
+          seenCodes.add(eff.code);
+          allKnownCourses.push({ code: eff.code, name: eff.name });
+        }
+      });
+      appState.catalog.forEach(c => {
+        if (!seenCodes.has(c.code)) {
+          seenCodes.add(c.code);
+          allKnownCourses.push({ code: c.code, name: c.name });
+        }
+      });
+
+      container.innerHTML = `
+        <section class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-sm space-y-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Plan Courses &amp; Exam Dates</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Add candidate courses for upcoming terms, input MR.30 exam dates (A = Morning, B = Afternoon), and check for exam clashes.</p>
+          </div>
+
+          <datalist id="ruCourseCodesList">
+            ${allKnownCourses.map(c => `<option value="${escapeHtml(c.code)}">${escapeHtml(c.name)}</option>`).join('')}
+          </datalist>
+
+          <div class="grid grid-cols-12 gap-2">
+            <div class="col-span-5 sm:col-span-3">
+              <label class="block text-[10px] font-semibold text-slate-500 mb-1">Course Code *</label>
+              <input type="text" id="planCodeInput" list="ruCourseCodesList" oninput="onPlannerCodeAutoFill(this.value)"
+                placeholder="POL2104" class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white code-font uppercase" />
+            </div>
+            <div class="col-span-7 sm:col-span-5">
+              <label class="block text-[10px] font-semibold text-slate-500 mb-1">Course Title *</label>
+              <input type="text" id="planNameInput" placeholder="Political Parties & Interest Groups"
+                class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white" />
+            </div>
+            <div class="col-span-4 sm:col-span-2">
+              <label class="block text-[10px] font-semibold text-slate-500 mb-1">Term</label>
+              <input type="text" id="planTermInput" value="${appState.plannerTermFilter !== 'ALL' ? escapeHtml(appState.plannerTermFilter) : '69 2'}"
+                placeholder="69 2" class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white code-font" />
+            </div>
+            <div class="col-span-3 sm:col-span-2">
+              <label class="block text-[10px] font-semibold text-slate-500 mb-1">Credits</label>
+              <input type="number" id="planCreditsInput" value="3" min="1" max="9"
+                class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-center code-font" />
+            </div>
+            <div class="col-span-8 sm:col-span-7">
+              <label class="block text-[10px] font-semibold text-slate-500 mb-1">Exam Date &amp; Session (MR.30)</label>
+              <input type="text" id="planExamInput" placeholder="e.g. W 10 MAR. 2027 A"
+                class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white code-font" />
+            </div>
+            <div class="col-span-4 sm:col-span-2 flex items-end pb-1.5">
+              <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                <input type="checkbox" id="planEtestInput" class="rounded text-blue-600" />
+                <span>e-Testing</span>
+              </label>
+            </div>
+            <div class="col-span-12 sm:col-span-3 flex items-end">
+              <button type="button" onclick="handleAddPlannerItem()"
+                class="w-full py-2 px-3 rounded-xl text-xs font-semibold bg-blue-700 text-white hover:bg-blue-800 active:scale-95 transition">
+                + Add to Plan
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              ${termsList.map(t => {
+                const active = appState.plannerTermFilter === t;
+                return `
+                  <button type="button" onclick="setPlannerTermFilter('${escapeHtml(t)}')"
+                    class="shrink-0 px-3 py-1 rounded-xl text-xs font-semibold code-font transition ${active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                    ${t === 'ALL' ? 'All Planned Terms' : `Term ${escapeHtml(t)}`}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="flex items-center gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-xl bg-blue-50 text-blue-800 border border-blue-200 font-semibold code-font">
+                Selected: ${selectedCredits}/22 Cr. (${selectedItems.length} courses)
+              </span>
+              ${etestCount > 0 ? `<span class="px-2 py-1 rounded-xl bg-sky-50 text-sky-700 font-medium text-[11px]">${etestCount} e-Test</span>` : ''}
+            </div>
+          </div>
+
+          ${selectedCredits > 22 ? `
+            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-900 font-medium">
+              ⚠ Selected load is <strong class="code-font">${selectedCredits} credits</strong>, which exceeds Ramkhamhaeng University's regular semester limit of 22 credits.
+            </div>
+          ` : ''}
+
+          ${clashes.length > 0 ? `
+            <div class="p-3 rounded-2xl bg-rose-50 border border-rose-300 space-y-1">
+              <div class="text-xs font-bold text-rose-800">⚠ Exam Schedule Clash Detected (${clashes.length})</div>
+              ${clashes.map(cl => `
+                <div class="text-xs text-rose-700">
+                  • <span class="code-font font-semibold">${escapeHtml(cl.slotLabel)}</span> (Term ${escapeHtml(cl.term)}):
+                  <strong>${cl.courses.map(c => escapeHtml(c.code)).join(' &amp; ')}</strong>
+                </div>
+              `).join('')}
+            </div>
+          ` : (selectedItems.length > 1 ? `
+            <div class="px-3 py-2 rounded-2xl bg-emerald-50/80 border border-emerald-200 text-xs text-emerald-800 font-medium">
+              ✓ No exam date/session clashes among your ${selectedItems.length} selected courses (${regularExamCount} regular, ${etestCount} e-Testing).
+            </div>
+          ` : '')}
+
+          <div class="space-y-2 pt-1">
+            ${visibleItems.length === 0 ? `
+              <div class="py-6 text-center text-xs text-slate-400">No planned courses in this term yet. Add one above or from the Courses/Catalogue tabs.</div>
+            ` : visibleItems.map(item => {
+              const norm = normalizeExamSlotKey(item.exam);
+              const bucketKey = `${(item.term || 'NO_TERM').trim()}__${norm}`;
+              const hasClash = item.selected && item.etest !== 'TRUE' && norm && slotBuckets[bucketKey] && slotBuckets[bucketKey].length > 1;
+
+              return `
+                <div class="p-3 rounded-2xl border ${hasClash ? 'border-rose-300 bg-rose-50/40' : (item.selected ? 'border-blue-200 bg-blue-50/25' : 'border-slate-200 bg-slate-50/60 opacity-75')} space-y-2 transition">
+                  <div class="flex items-start justify-between gap-2.5">
+                    <label class="flex items-start gap-2.5 cursor-pointer min-w-0 flex-1">
+                      <input type="checkbox" ${item.selected ? 'checked' : ''} onchange="togglePlannerSelected(${item.id})"
+                        class="mt-1 rounded text-blue-700 focus:ring-blue-500" />
+                      <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="text-xs sm:text-sm font-bold text-slate-900 code-font">${escapeHtml(item.code)}</span>
+                          <span class="text-[11px] px-1.5 py-0.2 rounded bg-white border border-slate-200 text-slate-600 code-font">${item.credits} Cr.</span>
+                          ${item.term ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-200/70 text-slate-700 code-font">Term ${escapeHtml(item.term)}</span>` : ''}
+                          ${item.etest === 'TRUE' ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-semibold">e-Testing</span>` : ''}
+                          ${hasClash ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-600 text-white font-semibold">CLASH</span>` : ''}
+                        </div>
+                        <div class="text-xs font-medium text-slate-800 mt-0.5">${escapeHtml(item.name)}</div>
+                      </div>
+                    </label>
+
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button type="button" onclick="syncPlannerExamToTracker(${item.id})" title="Copy exam date &amp; term to Courses tracker"
+                        class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-white border border-slate-200 text-slate-700 hover:border-blue-400 hover:text-blue-700 transition">
+                        Sync
+                      </button>
+                      <button type="button" onclick="deletePlannerItem(${item.id})" title="Remove from planner"
+                        class="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                        ✕
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-12 gap-2 pl-6">
+                    <div class="col-span-4 sm:col-span-3">
+                      <input type="text" value="${escapeHtml(item.term)}" onchange="updatePlannerField(${item.id}, 'term', this.value)"
+                        placeholder="Term (69 2)" class="w-full px-2 py-1 text-[11px] rounded-lg border border-slate-200 bg-white code-font text-slate-700" />
+                    </div>
+                    <div class="col-span-8 sm:col-span-6">
+                      <input type="text" value="${escapeHtml(item.exam)}" onchange="updatePlannerField(${item.id}, 'exam', this.value)"
+                        placeholder="Exam Date (e.g. W 10 MAR. 2027 A)" class="w-full px-2 py-1 text-[11px] rounded-lg border border-slate-200 bg-white code-font font-semibold text-blue-800" />
+                    </div>
+                    <div class="col-span-12 sm:col-span-3 flex items-center justify-end">
+                      <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-600 cursor-pointer select-none">
+                        <input type="checkbox" ${item.etest === 'TRUE' ? 'checked' : ''} onchange="updatePlannerField(${item.id}, 'etest', this.checked ? 'TRUE' : 'FALSE')"
+                          class="rounded text-blue-600" />
+                        <span>e-Testing</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function onPlannerCodeAutoFill(val) {
+      const meta = lookupCourseMeta(val);
+      if (!meta) return;
+      const nameEl = document.getElementById('planNameInput');
+      const crEl = document.getElementById('planCreditsInput');
+      const examEl = document.getElementById('planExamInput');
+      const etestEl = document.getElementById('planEtestInput');
+      if (nameEl && !nameEl.value) nameEl.value = meta.name;
+      if (crEl && meta.credits) crEl.value = meta.credits;
+      if (examEl && !examEl.value && meta.exam) examEl.value = meta.exam;
+      if (etestEl) etestEl.checked = meta.etest === 'TRUE';
+    }
+
+    function handleAddPlannerItem() {
+      const code = (document.getElementById('planCodeInput').value || '').trim().toUpperCase();
+      const name = (document.getElementById('planNameInput').value || '').trim();
+      const term = (document.getElementById('planTermInput').value || '').trim();
+      const credits = parseInt(document.getElementById('planCreditsInput').value, 10) || 3;
+      const exam = (document.getElementById('planExamInput').value || '').trim();
+      const etest = document.getElementById('planEtestInput').checked ? 'TRUE' : 'FALSE';
+
+      if (!code || !name) {
+        showToast('Please enter both Course Code and Course Title');
+        return;
+      }
+
+      const nextId = appState.plannerItems.reduce((max, p) => Math.max(max, p.id || 0), 0) + 1;
+      appState.plannerItems.push({
+        id: nextId,
+        code,
+        name,
+        credits,
+        term,
+        exam,
+        etest,
+        selected: true
+      });
+      if (term) appState.plannerTermFilter = term;
+      saveState();
+      renderPlannerView();
+      showToast(`Added ${code} to Study Planner`);
+    }
+
+    function addCourseToPlanner(code, name, credits, term, exam, etest) {
+      const cleanCode = (code || '').trim().toUpperCase();
+      const targetTerm = (term || '').trim() || (appState.plannerTermFilter !== 'ALL' ? appState.plannerTermFilter : '69 2');
+      const existing = appState.plannerItems.find(p => p.code.toUpperCase() === cleanCode && (p.term || '').trim() === targetTerm);
+      if (existing) {
+        existing.selected = true;
+        if (exam) existing.exam = exam;
+        saveState();
+        showToast(`${cleanCode} is already in Term ${targetTerm} planner`);
+        return;
+      }
+
+      const nextId = appState.plannerItems.reduce((max, p) => Math.max(max, p.id || 0), 0) + 1;
+      appState.plannerItems.push({
+        id: nextId,
+        code: cleanCode,
+        name: name || cleanCode,
+        credits: Number(credits) || 3,
+        term: targetTerm,
+        exam: exam || '',
+        etest: etest || '',
+        selected: true
+      });
+      saveState();
+      showToast(`Added ${cleanCode} to Study Planner (${targetTerm})`);
+    }
+
+    function setPlannerTermFilter(term) {
+      appState.plannerTermFilter = term;
+      renderPlannerView();
+    }
+
+    function togglePlannerSelected(id) {
+      const item = appState.plannerItems.find(p => p.id === id);
+      if (!item) return;
+      item.selected = !item.selected;
+      saveState();
+      renderPlannerView();
+    }
+
+    function updatePlannerField(id, field, val) {
+      const item = appState.plannerItems.find(p => p.id === id);
+      if (!item) return;
+      item[field] = typeof val === 'string' ? val.trim() : val;
+      saveState();
+      renderPlannerView();
+    }
+
+    function deletePlannerItem(id) {
+      appState.plannerItems = appState.plannerItems.filter(p => p.id !== id);
+      saveState();
+      renderPlannerView();
+      showToast('Removed from planner');
+    }
+
+    function syncPlannerExamToTracker(id) {
+      const item = appState.plannerItems.find(p => p.id === id);
+      if (!item) return;
+      const code = item.code.toUpperCase();
+      const targetSlot = appState.slots.find(s => getEffectiveSlot(s).code.toUpperCase() === code);
+      if (!targetSlot) {
+        showToast(`${item.code} is not assigned to a curriculum slot yet`);
+        return;
+      }
+      if (item.term) targetSlot.semester = item.term;
+      if (targetSlot.assignedCourse) {
+        targetSlot.assignedCourse.exam = item.exam;
+        targetSlot.assignedCourse.etest = item.etest;
+      } else {
+        targetSlot.exam = item.exam;
+        targetSlot.etest = item.etest;
+      }
+      saveState();
+      showToast(`Synced ${item.code} exam & term to Slot #${targetSlot.id}`);
+    }
+
+    // =========================================================================
+    // 12. EXPORT, IMPORT, RESET & TOAST UTILITIES
+    // =========================================================================
+    function exportProgressJson() {
+      try {
+        const m = computeMetrics();
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const payload = {
+          app: 'B.Pol.Sc. Sean Curriculum Tracker',
+          version: 3,
+          storageKey: STORAGE_KEY,
+          student: 'Sean Schepers',
+          program: 'B.Pol.Sc. Political Science (Government) — Ramkhamhaeng University',
+          exportedAt: new Date().toISOString(),
+          summary: {
+            earnedCredits: m.earnedCredits,
+            inProgressCredits: m.inProgressCredits,
+            gpax: Number(m.gpax.toFixed(2))
+          },
+          slots: appState.slots.map(s => ({
+            id: s.id,
+            status: s.status,
+            semester: s.semester,
+            grade: s.grade,
+            notes: s.notes,
+            exam: s.exam,
+            etest: s.etest,
+            assignedCourse: s.assignedCourse ? { ...s.assignedCourse } : null
+          })),
+          catalog: appState.catalog.map(c => ({ ...c })),
+          plannerItems: appState.plannerItems.map(p => ({ ...p })),
+          courses: appState.slots.map(s => {
+            const eff = getEffectiveSlot(s);
+            return {
+              slot: s.id,
+              category: s.category,
+              code: eff.code,
+              name: eff.name,
+              credits: eff.credits,
+              isAssigned: eff.isAssigned,
+              status: s.status,
+              semester: s.semester,
+              grade: s.grade,
+              exam: eff.exam
+            };
+          })
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `sean-bpolsc-backup-${todayStr}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`Saved sean-bpolsc-backup-${todayStr}.json`);
+      } catch (e) {
+        showToast('Unable to export backup JSON');
+      }
+    }
+
+    function triggerImportJson() {
+      const input = document.getElementById('importJsonFileInput');
+      if (input) {
+        input.value = '';
+        input.click();
+      }
+    }
+
+    function handleImportJsonFile(event) {
+      const file = event && event.target && event.target.files ? event.target.files[0] : null;
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed !== 'object') {
+            throw new Error('Invalid JSON object');
+          }
+
+          const allowedStatuses = ['Not Started', 'In Progress', 'Completed', 'Redo'];
+          const allowedGrades = ['', 'A', 'B+', 'B', 'C+', 'C', 'D+', 'D', 'F', 'F*', 'S', 'O', 'U', 'P', 'I', 'X', 'T', 'W', 'AU'];
+          let updatedCount = 0;
+
+          const incomingList = Array.isArray(parsed.slots)
+            ? parsed.slots
+            : (Array.isArray(parsed.courses) ? parsed.courses : null);
+
+          if (!incomingList || incomingList.length === 0) {
+            throw new Error('Missing slots or courses array');
+          }
+
+          const freshSlots = cloneInitialSlots();
+
+          incomingList.forEach(item => {
+            if (!item || typeof item !== 'object') return;
+            const slotId = Number(item.id !== undefined ? item.id : item.slot);
+            if (!Number.isInteger(slotId) || slotId < 1 || slotId > INITIAL_SLOTS.length) return;
+
+            const target = freshSlots.find(s => s.id === slotId);
+            if (!target) return;
+
+            if (typeof item.status === 'string' && allowedStatuses.includes(item.status)) {
+              target.status = item.status;
+            }
+            if (typeof item.semester === 'string') {
+              target.semester = item.semester.trim();
+            }
+            if (typeof item.grade === 'string' && allowedGrades.includes(item.grade)) {
+              target.grade = item.grade;
+            }
+            if (typeof item.notes === 'string') target.notes = item.notes.trim();
+            if (typeof item.exam === 'string') target.exam = item.exam.trim();
+            if (typeof item.etest === 'string') target.etest = item.etest.trim();
+
+            if (item.assignedCourse && typeof item.assignedCourse === 'object' && item.assignedCourse.code) {
+              target.assignedCourse = {
+                code: String(item.assignedCourse.code).trim().toUpperCase(),
+                name: String(item.assignedCourse.name || target.defaultName).trim(),
+                credits: Number(item.assignedCourse.credits) || target.credits,
+                notes: String(item.assignedCourse.notes || '').trim(),
+                exam: String(item.assignedCourse.exam || '').trim(),
+                etest: String(item.assignedCourse.etest || '').trim()
+              };
+            } else if (item.isAssigned && item.code && item.code !== target.defaultCode) {
+              target.assignedCourse = {
+                code: String(item.code).trim().toUpperCase(),
+                name: String(item.name || target.defaultName).trim(),
+                credits: Number(item.credits) || target.credits,
+                notes: '',
+                exam: String(item.exam || '').trim(),
+                etest: ''
+              };
+            } else {
+              target.assignedCourse = null;
+            }
+
+            updatedCount += 1;
+          });
+
+          if (updatedCount === 0) {
+            throw new Error('No valid curriculum slots found in file');
+          }
+
+          appState.slots = freshSlots;
+          if (Array.isArray(parsed.catalog) && parsed.catalog.length > 0) {
+            appState.catalog = parsed.catalog;
+          }
+          if (Array.isArray(parsed.plannerItems)) {
+            appState.plannerItems = parsed.plannerItems;
+          }
+          saveState();
+          renderCurrentTab();
+          showToast(`Imported successfully (${updatedCount} slots)`);
+        } catch (err) {
+          console.error('Import JSON failed:', err);
+          showToast('Invalid JSON file or incompatible curriculum format');
+        }
+      };
+      reader.onerror = function () {
+        showToast('Error reading file');
+      };
+      reader.readAsText(file);
+    }
+
+    function openResetConfirm() {
+      document.getElementById('resetConfirmModal').classList.remove('hidden');
+    }
+
+    function closeResetConfirm() {
+      document.getElementById('resetConfirmModal').classList.add('hidden');
+    }
+
+    function confirmResetAll() {
+      appState.slots = cloneInitialSlots();
+      appState.catalog = cloneInitialCatalog();
+      appState.plannerItems = cloneInitialPlanner();
+      appState.expandedSlots = {};
+      saveState();
+      closeResetConfirm();
+      renderCurrentTab();
+      showToast('Reset to initial curriculum snapshot');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const textEl = document.getElementById('toastText');
+      if (!banner || !textEl) return;
+      textEl.textContent = msg;
+      banner.classList.remove('opacity-0', 'translate-y-2');
+      banner.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('opacity-0', 'translate-y-2');
+        banner.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 13. INITIALIZE APP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      switchTab('overview');
+    });
+  </script>
+</body>
+</html>
