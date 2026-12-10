@@ -2221,9 +2221,10 @@
           ` : `
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
               ${m.semesterStats.map(sem => {
-                const totalRegistered = sem.earned + sem.inProgress;
+                const totalRegistered = sem.earned + sem.inProgress + sem.redo;
                 const earnedPct = totalRegistered > 0 ? Math.min(100, (sem.earned / totalRegistered) * 100) : 0;
                 const inProgPct = totalRegistered > 0 ? Math.min(100 - earnedPct, (sem.inProgress / totalRegistered) * 100) : 0;
+                const redoPct = totalRegistered > 0 ? Math.min(100 - earnedPct - inProgPct, (sem.redo / totalRegistered) * 100) : 0;
                 return `
                   <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-2">
                     <div class="flex items-center justify-between gap-2">
@@ -2233,6 +2234,7 @@
                     <div class="w-full h-1.5 rounded-full bg-slate-200/80 overflow-hidden flex">
                       <div class="bg-emerald-600 h-full transition-all duration-300" style="width: ${earnedPct}%"></div>
                       <div class="bg-amber-400 h-full transition-all duration-300" style="width: ${inProgPct}%"></div>
+                      <div class="bg-rose-500 h-full transition-all duration-300" style="width: ${redoPct}%"></div>
                     </div>
                     <div class="space-y-1 pt-0.5">
                       <div class="text-xs text-slate-500 flex justify-between">
