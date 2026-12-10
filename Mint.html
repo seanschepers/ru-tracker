@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BSc Biology Mint — แผนการเรียน วท.บ. ชีววิทยา ม.รามคำแหง</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: 'Inter', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    html, body {
+      font-family: var(--font-sans);
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .code-font {
+      font-family: var(--font-mono);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-animate {
+      animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Sticky Top App Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 pt-3 pb-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-sm">BIO</span>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 truncate">BSc Biology • Mint</h1>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 truncate">วท.บ. ชีววิทยา ม.รามคำแหง • 135 หน่วยกิต</p>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200/70 text-xs font-semibold text-emerald-800">
+            <span id="headerCreditsBadge" class="code-font">0/135 นก.</span>
+            <span class="text-emerald-300">|</span>
+            <span id="headerGpaxBadge" class="code-font">GPAX 0.00</span>
+          </div>
+          <input type="file" id="importJsonFileInput" accept=".json,application/json" onchange="handleImportJsonFile(event)" class="hidden" />
+          <button type="button" onclick="exportProgressJson()" title="ส่งออกไฟล์สำรองข้อมูล (Export JSON)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 transition">
+            <svg class="w-3.5 h-3.5 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Export</span>
+          </button>
+          <button type="button" onclick="triggerImportJson()" title="นำเข้าไฟล์สำรองข้อมูล (Import JSON)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 transition">
+            <svg class="w-3.5 h-3.5 text-sky-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            <span>Import</span>
+          </button>
+          <button type="button" onclick="openResetConfirm()" title="รีเซ็ตข้อมูลเริ่มต้น" class="p-2 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Segmented Navigation Tabs -->
+      <nav class="mt-2.5 grid grid-cols-4 gap-1 p-1 rounded-2xl bg-slate-100/90 border border-slate-200/60" aria-label="Primary Tabs">
+        <button type="button" id="tab-overview" onclick="switchTab('overview')" class="tab-btn py-1.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+          ภาพรวม
+        </button>
+        <button type="button" id="tab-tracker" onclick="switchTab('tracker')" class="tab-btn py-1.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+          รายวิชา <span id="tabTrackerCount" class="code-font text-[10px] opacity-75">50</span>
+        </button>
+        <button type="button" id="tab-catalog" onclick="switchTab('catalog')" class="tab-btn py-1.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+          คลังวิชา
+        </button>
+        <button type="button" id="tab-prereq" onclick="switchTab('prereq')" class="tab-btn py-1.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+          สายวิชา
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-4 pb-24">
+    <div id="view-overview" class="space-y-4"></div>
+    <div id="view-tracker" class="hidden space-y-3"></div>
+    <div id="view-catalog" class="hidden space-y-3"></div>
+    <div id="view-prereq" class="hidden space-y-4"></div>
+  </main>
+
+  <!-- Bottom Sheet / Modal: Assign Course to Elective Slot ('เลือกวิชา') -->
+  <div id="assignModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-[1px]" onclick="if(event.target===this) closeAssignModal()">
+    <div class="sheet-animate w-full sm:max-w-xl max-h-[88vh] flex flex-col bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+      <!-- Drag Handle (Mobile) -->
+      <div class="sm:hidden flex justify-center pt-2.5 pb-1">
+        <div class="w-10 h-1 rounded-full bg-slate-300"></div>
+      </div>
+
+      <!-- Modal Header -->
+      <div class="px-4 sm:px-6 pt-2 sm:pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <h2 id="assignModalTitle" class="text-base sm:text-lg font-bold text-slate-900 truncate">เลือกวิชา</h2>
+          <p id="assignModalSubtitle" class="text-xs text-slate-500 mt-0.5 truncate"></p>
+        </div>
+        <button type="button" onclick="closeAssignModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Search & Filter Bar inside Modal -->
+      <div class="px-4 sm:px-6 py-2.5 bg-slate-50/80 border-b border-slate-100 space-y-2">
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <input type="text" id="modalSearchInput" oninput="renderAssignModalList()" placeholder="ค้นหารหัสวิชา หรือชื่อวิชา..." class="w-full pl-8 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-emerald-500" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </div>
+          <button type="button" onclick="toggleCustomCourseForm()" id="toggleCustomFormBtn" class="shrink-0 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+            + กรอกเอง
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-600">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+            <input type="checkbox" id="modalEligibleOnly" onchange="renderAssignModalList()" class="rounded text-emerald-600 focus:ring-emerald-500" />
+            <span>แสดงเฉพาะวิชาที่ปลดล็อกบุพวิชาแล้ว</span>
+          </label>
+          <span id="modalCandidateCount" class="text-[11px] text-slate-400 code-font"></span>
+        </div>
+
+        <!-- Collapsible Custom Course Form -->
+        <div id="customCourseBox" class="hidden p-3 rounded-2xl bg-amber-50/80 border border-amber-200/80 space-y-2">
+          <div class="text-[11px] font-semibold text-amber-900">กำหนดรหัสและชื่อวิชาด้วยตนเอง (เช่น วิชาเลือกเสรี / ข้ามคณะ):</div>
+          <div class="grid grid-cols-3 gap-2">
+            <input type="text" id="customCodeInput" placeholder="รหัสวิชา (ENG1001)" class="col-span-2 px-2.5 py-1.5 text-xs rounded-xl border border-amber-300 bg-white code-font uppercase" />
+            <input type="number" id="customCreditsInput" min="1" max="9" value="3" placeholder="หน่วยกิต" class="col-span-1 px-2.5 py-1.5 text-xs rounded-xl border border-amber-300 bg-white text-center code-font" />
+          </div>
+          <input type="text" id="customNameThInput" placeholder="ชื่อวิชาภาษาไทย *" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-amber-300 bg-white" />
+          <div class="flex items-center gap-2">
+            <input type="text" id="customNameEnInput" placeholder="ชื่อวิชาภาษาอังกฤษ (ถ้ามี)" class="flex-1 px-2.5 py-1.5 text-xs rounded-xl border border-amber-300 bg-white" />
+            <button type="button" onclick="applyCustomCourse()" class="shrink-0 px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-amber-600 text-white hover:bg-amber-700 transition">
+              บันทึกวิชานี้
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Candidate Course List -->
+      <div id="assignModalList" class="flex-1 overflow-y-auto p-4 space-y-2 bg-slate-50/40"></div>
+
+      <!-- Modal Footer -->
+      <div class="px-4 sm:px-6 py-3 border-t border-slate-100 bg-white flex items-center justify-between gap-2">
+        <button id="clearSlotAssignmentBtn" type="button" onclick="clearSlotAssignment()" class="hidden text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 transition">
+          ล้างค่าช่องนี้
+        </button>
+        <button type="button" onclick="closeAssignModal()" class="ml-auto px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition">
+          ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Sheet / Modal: Quick Slot Picker (from Catalog Tab) -->
+  <div id="quickSlotPickerModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-[1px]" onclick="if(event.target===this) closeQuickSlotPicker()">
+    <div class="sheet-animate w-full sm:max-w-lg max-h-[82vh] flex flex-col bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="sm:hidden flex justify-center pt-2.5 pb-1">
+        <div class="w-10 h-1 rounded-full bg-slate-300"></div>
+      </div>
+      <div class="px-5 pt-2 sm:pt-5 pb-3 border-b border-slate-100 flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <h3 class="text-base font-bold text-slate-900">เลือกช่องที่จะบรรจุวิชา</h3>
+          <p id="quickSlotCourseLabel" class="text-xs text-emerald-700 font-semibold mt-0.5 truncate"></p>
+        </div>
+        <button type="button" onclick="closeQuickSlotPicker()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="quickSlotOptions" class="flex-1 overflow-y-auto p-4 space-y-2 bg-slate-50/40"></div>
+      <div class="px-5 py-3 border-t border-slate-100 bg-white flex justify-end">
+        <button type="button" onclick="closeQuickSlotPicker()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-slate-900 text-white">ยกเลิก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Dialog -->
+  <div id="resetConfirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50" onclick="if(event.target===this) closeResetConfirm()">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div>
+        <h3 class="text-base font-bold text-slate-900">รีเซ็ตข้อมูลแผนการเรียน?</h3>
+        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+          ข้อมูลเกรด สถานะ และวิชาเลือกที่คุณบันทึกไว้ทั้งหมดจะกลับไปเป็นค่าเริ่มต้น (4 วิชาที่กำลังเรียนในภาค 2/69)
+        </p>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" onclick="closeResetConfirm()" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">ยกเลิก</button>
+        <button type="button" onclick="confirmResetAll()" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-rose-600 text-white hover:bg-rose-700">ยืนยันรีเซ็ต</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 transition-all duration-200">
+    <div id="toastText" class="px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white text-xs font-medium shadow-lg whitespace-nowrap max-w-[92vw] truncate"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM MASTER DATA (50 SLOTS — 135 CREDITS TOTAL)
+    // =========================================================================
+    const INITIAL_SLOTS = [
+      // 1. หมวดวิชาศึกษาทั่วไป (30 หน่วยกิต)
+      { id: 1, category: 'วิชาศึกษาทั่วไป', subCategory: '1.1 ภาษา (9 นก.)', defaultCode: 'RAM1101-1103', defaultNameTh: 'ภาษาไทยเพื่อการสื่อสาร / วิชาการ / การทำงาน', defaultNameEn: 'Thai Language Elective (Choose 1)', credits: 3, isElective: true, poolType: 'GE_1_1', status: 'ยังไม่เริ่ม', semester: '1/69', grade: '', prereq: 'ไม่มี' },
+      { id: 2, category: 'วิชาศึกษาทั่วไป', subCategory: '1.1 ภาษา (9 นก.)', defaultCode: 'RAM1111', defaultNameTh: 'ภาษาอังกฤษในชีวิตประจำวัน', defaultNameEn: 'English in Daily Life', credits: 3, isElective: false, status: 'กำลังเรียน', semester: '2/69', grade: '', prereq: 'ไม่มี' },
+      { id: 3, category: 'วิชาศึกษาทั่วไป', subCategory: '1.1 ภาษา (9 นก.)', defaultCode: 'RAM1112-1128', defaultNameTh: 'ภาษาต่างประเทศเลือก (อังกฤษ/จีน/ญี่ปุ่น/เกาหลี/ฯลฯ)', defaultNameEn: 'Foreign Language Elective (Choose 1)', credits: 3, isElective: true, poolType: 'GE_1_1', status: 'ยังไม่เริ่ม', semester: '1/70', grade: '', prereq: 'ไม่มี' },
+      { id: 4, category: 'วิชาศึกษาทั่วไป', subCategory: '1.2 มนุษยศาสตร์และสังคมศาสตร์ (12 นก.)', defaultCode: 'RAM1201-1204', defaultNameTh: 'คุณธรรมจริยธรรม / ศิลปะการใช้ชีวิต / ฯลฯ', defaultNameEn: 'Humanities & Ethics Elective (Choose 1)', credits: 3, isElective: true, poolType: 'GE_1_2', status: 'ยังไม่เริ่ม', semester: '1/69', grade: '', prereq: 'ไม่มี' },
+      { id: 5, category: 'วิชาศึกษาทั่วไป', subCategory: '1.2 มนุษยศาสตร์และสังคมศาสตร์ (12 นก.)', defaultCode: 'RAM1211-1214', defaultNameTh: 'ศาสตร์พระราชา / วิถีไทย / สังคมและการเมือง', defaultNameEn: 'Social Sciences Elective (Choose 1)', credits: 3, isElective: true, poolType: 'GE_1_2', status: 'ยังไม่เริ่ม', semester: '2/70', grade: '', prereq: 'ไม่มี' },
+      { id: 6, category: 'วิชาศึกษาทั่วไป', subCategory: '1.2 มนุษยศาสตร์และสังคมศาสตร์ (12 นก.)', defaultCode: 'RAM1141-1142', defaultNameTh: 'ศาสตร์แห่งการเป็นผู้ประกอบการ / นวัตกรรม', defaultNameEn: 'Entrepreneurship & Innovation (Choose 1)', credits: 3, isElective: true, poolType: 'GE_1_2', status: 'ยังไม่เริ่ม', semester: '1/71', grade: '', prereq: 'ไม่มี' },
+      { id: 7, category: 'วิชาศึกษาทั่วไป', subCategory: '1.2 มนุษยศาสตร์และสังคมศาสตร์ (12 นก.)', defaultCode: 'RAM1311-1312', defaultNameTh: 'กฎหมายในชีวิตประจำวัน / เศรษฐศาสตร์เพื่อการดำเนินชีวิต', defaultNameEn: 'Law or Economics in Daily Life (Choose 1)', credits: 3, isElective: true, poolType: 'GE_1_2', status: 'ยังไม่เริ่ม', semester: '2/71', grade: '', prereq: 'ไม่มี' },
+      { id: 8, category: 'วิชาศึกษาทั่วไป', subCategory: '1.3 วิทยาศาสตร์และคณิตศาสตร์ (9 นก.)', defaultCode: 'RAM1301', defaultNameTh: 'คุณค่าของชีวิต', defaultNameEn: 'Value of Life', credits: 3, isElective: false, status: 'ยังไม่เริ่ม', semester: '1/69', grade: '', prereq: 'ไม่มี' },
+      { id: 9, category: 'วิชาศึกษาทั่วไป', subCategory: '1.3 วิทยาศาสตร์และคณิตศาสตร์ (9 นก.)', defaultCode: 'RAM1131-1132', defaultNameTh: 'ทักษะดิจิทัล / เทคโนโลยีสารสนเทศเพื่อการเรียนรู้', defaultNameEn: 'Digital Literacy & IT (Choose 1)', credits: 3, isElective: true, poolType: 'GE_1_3', status: 'ยังไม่เริ่ม', semester: '1/70', grade: '', prereq: 'ไม่มี' },
+      { id: 10, category: 'วิชาศึกษาทั่วไป', subCategory: '1.3 วิทยาศาสตร์และคณิตศาสตร์ (9 นก.)', defaultCode: 'RAM1302-1303', defaultNameTh: 'การคิดอย่างมีวิจารณญาณ / วิทยาศาสตร์และเทคโนโลยีกับชีวิต', defaultNameEn: 'Critical Thinking or Science & Tech (Choose 1)', credits: 3, isElective: true, poolType: 'GE_1_3', status: 'ยังไม่เริ่ม', semester: '2/70', grade: '', prereq: 'ไม่มี' },
+
+      // 2. วิชาเฉพาะ - วิชาแกน (32 หน่วยกิต)
+      { id: 11, category: 'วิชาแกน', subCategory: '2.1 วิชาแกนวิทยาศาสตร์และคณิตศาสตร์ (32 นก.)', defaultCode: 'BIO1105', defaultNameTh: 'หลักชีววิทยา', defaultNameEn: 'Principles of Biology', credits: 4, isElective: false, status: 'กำลังเรียน', semester: '2/69', grade: '', prereq: 'ไม่มี' },
+      { id: 12, category: 'วิชาแกน', subCategory: '2.1 วิชาแกนวิทยาศาสตร์และคณิตศาสตร์ (32 นก.)', defaultCode: 'CMS1101', defaultNameTh: 'เคมีทั่วไป 1', defaultNameEn: 'General Chemistry 1', credits: 3, isElective: false, status: 'กำลังเรียน', semester: '2/69', grade: '', prereq: 'ไม่มี' },
+      { id: 13, category: 'วิชาแกน', subCategory: '2.1 วิชาแกนวิทยาศาสตร์และคณิตศาสตร์ (32 นก.)', defaultCode: 'CMS1107', defaultNameTh: 'ปฏิบัติการเคมีทั่วไป 1', defaultNameEn: 'General Chemistry Laboratory 1', credits: 1, isElective: false, status: 'ยังไม่เริ่ม', semester: '1/70', grade: '', prereq: 'ไม่มี' },
+      { id: 14, category: 'วิชาแกน', subCategory: '2.1 วิชาแกนวิทยาศาสตร์และคณิตศาสตร์ (32 นก.)', defaultCode: 'CMS1102', defaultNameTh: 'เคมีทั่วไป 2', defaultNameEn: 'General Chemistry 2', credits: 3, isElective: false, status: 'ยังไม่เริ่ม', semester: '1/70', grade: '', prereq: 'CMS1101' },
+      { id: 15, category: 'วิชาแกน', subCategory: '2.1 วิชาแกนวิทยาศาสตร์และคณิตศาสตร์ (32 นก.)', defaultCode: 'CMS1108', defaultNameTh: 'ปฏิบัติการเคมีทั่วไป 2', defaultNameEn: 'General Chemistry Laboratory 2', credits: 1, isElective: false, status: 'ยังไม่เริ่ม', semester: '1/70', grade: '', prereq: 'CMS1107' },
+      { id: 16, category: 'วิชาแกน', subCategory: '2.1 วิชาแกนวิทยาศาสตร์และคณิตศาสตร์ (32 นก.)', defaultCode: 'CMS2201', defaultNameTh: 'เคมีอินทรีย์ 1', defaultNameEn: 'Organic Chemistry 1', credits: 3, isElective: false, status: 'ยังไม่เริ่ม', semester: '2/70', grade: '', prereq: 'CMS1102' },
+      { id: 17, category: 'วิชาแกน', subCategory: '2.1 วิชาแกนวิทยาศาสตร์และคณิตศาสตร์ (32 นก.)', defaultCode: 'CMS2203', defaultNameTh: 'ปฏิบัติการเคมีอินทรีย์ 1', defaultNameEn: 'Organic Chemistry Laboratory 1', credits: 1, isElective: false, status: 'ยังไม่เริ่ม', semester: '2/70', grade: '', prereq: 'CMS1108' },
+      { id: 18, category: 'วิชาแกน', subCategory: '2.1 วิชาแกนวิทยาศาสตร์และคณิตศาสตร์ (32 นก.)', defaultCode: 'BCH2101', defaultNameTh: 'ชีวเคมีเบื้องต้น', defaultNameEn: 'Introduction to Biochemistry', credits: 3, isElective: false, status: 'ยังไม่เริ่ม', semester: '1/71', grade: '', prereq: 'CMS2201' },
+      { id: 19, category: 'วิชาแกน', subCategory: '2.1 วิชาแกนวิทยาศาสตร์และคณิตศาสตร์ (32 นก.)', defaultCode: 'BCH2102', defaultNameTh: 'ปฏิบัติการชีวเคมีเบื้องต้น', defaultNameEn: 'Introduction to Biochemistry Laboratory', credits: 1, isElective: false, status: 'ยังไม่เริ่ม', semester: '1/71', grade: '', prereq: 'CMS2203' },
+      { id: 20, category: 'วิชาแกน', subCategory: '2.1 วิชาแกนวิทยาศาสตร์และคณิตศาสตร์ (32 นก.)', defaultCode: 'MTH1101', defaultNameTh: 'แคลคูลัสและเรขาคณิตวิเคราะห์ 1', defaultNameEn: 'Calculus and Analytic Geometry 1', credits: 3, isElective: false, status: 'กำลังเรียน', semester: '2/69', grade: '', prereq: 'ไม่มี' },
+      { id: 21, category: 'วิชาแกน', subCategory: '2.1 วิชาแกนวิทยาศาสตร์และคณิตศาสตร์ (32 นก.)', defaultCode: 'MTH1102', defaultNameTh: 'แคลคูลัสและเรขาคณิตวิเคราะห์ 2', defaultNameEn: 'Calculus and Analytic Geometry 2', credits: 3, isElective: false, status: 'ยังไม่เริ่ม', semester: '1/70', grade: '', prereq: 'MTH1101' },
+      { id: 22, category: 'วิชาแกน', subCategory: '2.1 วิชาแกนวิทยาศาสตร์และคณิตศาสตร์ (32 นก.)', defaultCode: 'PHY1105', defaultNameTh: 'ฟิสิกส์พื้นฐาน', defaultNameEn: 'Fundamental Physics', credits: 3, isElective: false, status: 'ยังไม่เริ่ม', semester: '1/70', grade: '', prereq: 'MTH1101' },
+      { id: 23, category: 'วิชาแกน', subCategory: '2.1 วิชาแกนวิทยาศาสตร์และคณิตศาสตร์ (32 นก.)', defaultCode: 'STA2016', defaultNameTh: 'สถิติเบื้องต้นสำหรับวิทยาศาสตร์ชีวภาพ', defaultNameEn: 'Elementary Statistics for Biological Sciences', credits: 3, isElective: false, status: 'ยังไม่เริ่ม', semester: '2/70', grade: '', prereq: 'ไม่มี' },
+
+      // 3. วิชาเฉพาะ - วิชาบังคับ (43 หน่วยกิต)
+      { id: 24, category: 'วิชาบังคับ', subCategory: '2.2 วิชาเฉพาะบังคับสาขาชีววิทยา (43 นก.)', defaultCode: 'BIO2103', defaultNameTh: 'เทคนิคทางชีววิทยา', defaultNameEn: 'Biological Techniques', credits: 3, isElective: false, status: 'ยังไม่เริ่ม', semester: '1/70', grade: '', prereq: 'BIO1105' },
+      { id: 25, category: 'วิชาบังคับ', subCategory: '2.2 วิชาเฉพาะบังคับสาขาชีววิทยา (43 นก.)', defaultCode: 'BIO2201', defaultNameTh: 'พันธุศาสตร์', defaultNameEn: 'Genetics', credits: 4, isElective: false, status: 'ยังไม่เริ่ม', semester: '1/70', grade: '', prereq: 'BIO1105' },
+      { id: 26, category: 'วิชาบังคับ', subCategory: '2.2 วิชาเฉพาะบังคับสาขาชีววิทยา (43 นก.)', defaultCode: 'BIO2401', defaultNameTh: 'ชีววิทยาของเซลล์', defaultNameEn: 'Cell Biology', credits: 3, isElective: false, status: 'ยังไม่เริ่ม', semester: '2/70', grade: '', prereq: 'BIO1105' },
+      { id: 27, category: 'วิชาบังคับ', subCategory: '2.2 วิชาเฉพาะบังคับสาขาชีววิทยา (43 นก.)', defaultCode: 'BIO2701', defaultNameTh: 'นิเวศวิทยา', defaultNameEn: 'Ecology', credits: 4, isElective: false, status: 'ยังไม่เริ่ม', semester: '2/70', grade: '', prereq: 'BIO1105' },
+      { id: 28, category: 'วิชาบังคับ', subCategory: '2.2 วิชาเฉพาะบังคับสาขาชีววิทยา (43 นก.)', defaultCode: 'BOT2101', defaultNameTh: 'พฤกษศาสตร์ทั่วไป', defaultNameEn: 'General Botany', credits: 4, isElective: false, status: 'ยังไม่เริ่ม', semester: '1/70', grade: '', prereq: 'BIO1105' },
+      { id: 29, category: 'วิชาบังคับ', subCategory: '2.2 วิชาเฉพาะบังคับสาขาชีววิทยา (43 นก.)', defaultCode: 'ZOO2101', defaultNameTh: 'สัตววิทยาทั่วไป', defaultNameEn: 'General Zoology', credits: 4, isElective: false, status: 'ยังไม่เริ่ม', semester: '1/70', grade: '', prereq: 'BIO1105' },
+      { id: 30, category: 'วิชาบังคับ', subCategory: '2.2 วิชาเฉพาะบังคับสาขาชีววิทยา (43 นก.)', defaultCode: 'MIC2101', defaultNameTh: 'จุลชีววิทยาทั่วไป', defaultNameEn: 'General Microbiology', credits: 4, isElective: false, status: 'ยังไม่เริ่ม', semester: '2/70', grade: '', prereq: 'BIO1105' },
+      { id: 31, category: 'วิชาบังคับ', subCategory: '2.2 วิชาเฉพาะบังคับสาขาชีววิทยา (43 นก.)', defaultCode: 'BIO3101', defaultNameTh: 'ชีวสารสนเทศศาสตร์เบื้องต้น', defaultNameEn: 'Introduction to Bioinformatics', credits: 3, isElective: false, status: 'ยังไม่เริ่ม', semester: '1/71', grade: '', prereq: 'BIO2201' },
+      { id: 32, category: 'วิชาบังคับ', subCategory: '2.2 วิชาเฉพาะบังคับสาขาชีววิทยา (43 นก.)', defaultCode: 'BIO3202', defaultNameTh: 'ชีววิทยาระดับโมเลกุล', defaultNameEn: 'Molecular Biology', credits: 3, isElective: false, status: 'ยังไม่เริ่ม', semester: '1/71', grade: '', prereq: 'BIO2201, BCH2101' },
+      { id: 33, category: 'วิชาบังคับ', subCategory: '2.2 วิชาเฉพาะบังคับสาขาชีววิทยา (43 นก.)', defaultCode: 'BIO3601', defaultNameTh: 'วิวัฒนาการ', defaultNameEn: 'Evolution', credits: 3, isElective: false, status: 'ยังไม่เริ่ม', semester: '2/71', grade: '', prereq: 'BIO2201' },
+      { id: 34, category: 'วิชาบังคับ', subCategory: '2.2 วิชาเฉพาะบังคับสาขาชีววิทยา (43 นก.)', defaultCode: 'BIO4101', defaultNameTh: 'ระเบียบวิธีวิจัยทางชีววิทยา', defaultNameEn: 'Research Methodology in Biology', credits: 2, isElective: false, status: 'ยังไม่เริ่ม', semester: '2/71', grade: '', prereq: 'STA2016' },
+      { id: 35, category: 'วิชาบังคับ', subCategory: '2.2 วิชาเฉพาะบังคับสาขาชีววิทยา (43 นก.)', defaultCode: 'BIO4901', defaultNameTh: 'สัมมนาทางชีววิทยา', defaultNameEn: 'Seminar in Biology', credits: 1, isElective: false, status: 'ยังไม่เริ่ม', semester: '1/72', grade: '', prereq: 'BIO4101' },
+      { id: 36, category: 'วิชาบังคับ', subCategory: '2.2 วิชาเฉพาะบังคับสาขาชีววิทยา (43 นก.)', defaultCode: 'BIO4902', defaultNameTh: 'ปัญหาพิเศษทางชีววิทยา (หรือสหกิจศึกษา)', defaultNameEn: 'Special Problems in Biology', credits: 3, isElective: false, status: 'ยังไม่เริ่ม', semester: '2/72', grade: '', prereq: 'BIO4101' },
+      { id: 37, category: 'วิชาบังคับ', subCategory: '2.2 วิชาเฉพาะบังคับสาขาชีววิทยา (43 นก.)', defaultCode: 'BIO4900', defaultNameTh: 'การฝึกงานทางชีววิทยา', defaultNameEn: 'Practicum in Biology', credits: 2, isElective: false, status: 'ยังไม่เริ่ม', semester: 'S/71', grade: '', prereq: 'BIO2103' },
+
+      // 4. วิชาเฉพาะ - วิชาบังคับเลือก (6 หน่วยกิต — กลุ่มสรีรวิทยา)
+      { id: 38, category: 'วิชาบังคับเลือก', subCategory: '2.3 วิชาบังคับเลือกกลุ่มสรีรวิทยา (6 นก.)', defaultCode: 'COMP-ELEC-1', defaultNameTh: 'วิชาบังคับเลือกกลุ่มสรีรวิทยา 1 (เลือก 3 นก.)', defaultNameEn: 'Physiology Compulsory Elective 1', credits: 3, isElective: true, poolType: 'COMPULSORY_ELECTIVE', status: 'ยังไม่เริ่ม', semester: '1/71', grade: '', prereq: 'ไม่มี' },
+      { id: 39, category: 'วิชาบังคับเลือก', subCategory: '2.3 วิชาบังคับเลือกกลุ่มสรีรวิทยา (6 นก.)', defaultCode: 'COMP-ELEC-2', defaultNameTh: 'วิชาบังคับเลือกกลุ่มสรีรวิทยา 2 (เลือก 3 นก.)', defaultNameEn: 'Physiology Compulsory Elective 2', credits: 3, isElective: true, poolType: 'COMPULSORY_ELECTIVE', status: 'ยังไม่เริ่ม', semester: '2/71', grade: '', prereq: 'ไม่มี' },
+
+      // 5. วิชาเฉพาะ - วิชาเลือกเฉพาะสาขา (18 หน่วยกิต — เลือก 6 วิชา)
+      { id: 40, category: 'วิชาเลือก', subCategory: '2.4 วิชาเลือกเฉพาะสาขาชีววิทยา (18 นก.)', defaultCode: 'MAJOR-ELEC-1', defaultNameTh: 'วิชาเลือกเฉพาะสาขา 1 (BID/BIO/BOT/MIC/ZOO)', defaultNameEn: 'Major Elective 1', credits: 3, isElective: true, poolType: 'MAJOR_ELECTIVE', status: 'ยังไม่เริ่ม', semester: '2/70', grade: '', prereq: 'ไม่มี' },
+      { id: 41, category: 'วิชาเลือก', subCategory: '2.4 วิชาเลือกเฉพาะสาขาชีววิทยา (18 นก.)', defaultCode: 'MAJOR-ELEC-2', defaultNameTh: 'วิชาเลือกเฉพาะสาขา 2 (BID/BIO/BOT/MIC/ZOO)', defaultNameEn: 'Major Elective 2', credits: 3, isElective: true, poolType: 'MAJOR_ELECTIVE', status: 'ยังไม่เริ่ม', semester: '1/71', grade: '', prereq: 'ไม่มี' },
+      { id: 42, category: 'วิชาเลือก', subCategory: '2.4 วิชาเลือกเฉพาะสาขาชีววิทยา (18 นก.)', defaultCode: 'MAJOR-ELEC-3', defaultNameTh: 'วิชาเลือกเฉพาะสาขา 3 (BID/BIO/BOT/MIC/ZOO)', defaultNameEn: 'Major Elective 3', credits: 3, isElective: true, poolType: 'MAJOR_ELECTIVE', status: 'ยังไม่เริ่ม', semester: '2/71', grade: '', prereq: 'ไม่มี' },
+      { id: 43, category: 'วิชาเลือก', subCategory: '2.4 วิชาเลือกเฉพาะสาขาชีววิทยา (18 นก.)', defaultCode: 'MAJOR-ELEC-4', defaultNameTh: 'วิชาเลือกเฉพาะสาขา 4 (BID/BIO/BOT/MIC/ZOO)', defaultNameEn: 'Major Elective 4', credits: 3, isElective: true, poolType: 'MAJOR_ELECTIVE', status: 'ยังไม่เริ่ม', semester: '1/72', grade: '', prereq: 'ไม่มี' },
+      { id: 44, category: 'วิชาเลือก', subCategory: '2.4 วิชาเลือกเฉพาะสาขาชีววิทยา (18 นก.)', defaultCode: 'MAJOR-ELEC-5', defaultNameTh: 'วิชาเลือกเฉพาะสาขา 5 (BID/BIO/BOT/MIC/ZOO)', defaultNameEn: 'Major Elective 5', credits: 3, isElective: true, poolType: 'MAJOR_ELECTIVE', status: 'ยังไม่เริ่ม', semester: '1/72', grade: '', prereq: 'ไม่มี' },
+      { id: 45, category: 'วิชาเลือก', subCategory: '2.4 วิชาเลือกเฉพาะสาขาชีววิทยา (18 นก.)', defaultCode: 'MAJOR-ELEC-6', defaultNameTh: 'วิชาเลือกเฉพาะสาขา 6 (BID/BIO/BOT/MIC/ZOO)', defaultNameEn: 'Major Elective 6', credits: 3, isElective: true, poolType: 'MAJOR_ELECTIVE', status: 'ยังไม่เริ่ม', semester: '2/72', grade: '', prereq: 'ไม่มี' },
+
+      // 6. หมวดวิชาเลือกเสรี (6 หน่วยกิต)
+      { id: 46, category: 'วิชาเลือกเสรี', subCategory: '3. หมวดวิชาเลือกเสรี (6 นก.)', defaultCode: 'FREE-ELEC-1', defaultNameTh: 'วิชาเลือกเสรี 1 (เลือกเรียนได้ทุกคณะ)', defaultNameEn: 'Free Elective 1', credits: 3, isElective: true, poolType: 'FREE_ELECTIVE', status: 'ยังไม่เริ่ม', semester: '1/72', grade: '', prereq: 'ไม่มี' },
+      { id: 47, category: 'วิชาเลือกเสรี', subCategory: '3. หมวดวิชาเลือกเสรี (6 นก.)', defaultCode: 'FREE-ELEC-2', defaultNameTh: 'วิชาเลือกเสรี 2 (เลือกเรียนได้ทุกคณะ)', defaultNameEn: 'Free Elective 2', credits: 3, isElective: true, poolType: 'FREE_ELECTIVE', status: 'ยังไม่เริ่ม', semester: '2/72', grade: '', prereq: 'ไม่มี' },
+
+      // Additional Compulsory Lab/Seminar/Field slots completing exact 43 compulsory credits
+      { id: 48, category: 'วิชาบังคับ', subCategory: '2.2 วิชาเฉพาะบังคับสาขาชีววิทยา (43 นก.)', defaultCode: 'BIO2104', defaultNameTh: 'นิเวศวิทยาภาคสนามและอนุกรมวิธาน', defaultNameEn: 'Field Ecology and Taxonomy', credits: 1, isElective: false, status: 'ยังไม่เริ่ม', semester: '2/70', grade: '', prereq: 'BIO2701' },
+      { id: 49, category: 'วิชาบังคับ', subCategory: '2.2 วิชาเฉพาะบังคับสาขาชีววิทยา (43 นก.)', defaultCode: 'BIO3102', defaultNameTh: 'จริยธรรมทางชีววิทยาและความปลอดภัยทางชีวภาพ', defaultNameEn: 'Bioethics and Biosafety', credits: 1, isElective: false, status: 'ยังไม่เริ่ม', semester: '1/71', grade: '', prereq: 'BIO1105' },
+      { id: 50, category: 'วิชาบังคับ', subCategory: '2.2 วิชาเฉพาะบังคับสาขาชีววิทยา (43 นก.)', defaultCode: 'BIO3203', defaultNameTh: 'ปฏิบัติการชีววิทยาระดับโมเลกุล', defaultNameEn: 'Molecular Biology Laboratory', credits: 1, isElective: false, status: 'ยังไม่เริ่ม', semester: '1/71', grade: '', prereq: 'BIO3202' }
+    ];
+
+    // =========================================================================
+    // 2. ELECTIVE CATALOG (7 COMPULSORY ELECTIVES + 93 MAJOR ELECTIVES = 100)
+    // =========================================================================
+    const ELECTIVE_CATALOG = [
+      // 7 Compulsory Electives (กลุ่มสรีรวิทยา)
+      { code: 'BOT3401', nameTh: 'สรีรวิทยาของพืช', nameEn: 'Plant Physiology', credits: 3, group: 'วิชาบังคับเลือก', subField: 'BOT', prereq: 'BOT2101, BCH2101' },
+      { code: 'BOT3402', nameTh: 'สรีรวิทยาของพืชขั้นสูง', nameEn: 'Advanced Plant Physiology', credits: 3, group: 'วิชาบังคับเลือก', subField: 'BOT', prereq: 'BOT3401' },
+      { code: 'ZOO3401', nameTh: 'สรีรวิทยาของสัตว์', nameEn: 'Animal Physiology', credits: 3, group: 'วิชาบังคับเลือก', subField: 'ZOO', prereq: 'ZOO2101, BCH2101' },
+      { code: 'ZOO3402', nameTh: 'สรีรวิทยาเปรียบเทียบของสัตว์', nameEn: 'Comparative Animal Physiology', credits: 3, group: 'วิชาบังคับเลือก', subField: 'ZOO', prereq: 'ZOO3401' },
+      { code: 'MIC3401', nameTh: 'สรีรวิทยาของจุลินทรีย์', nameEn: 'Microbial Physiology', credits: 3, group: 'วิชาบังคับเลือก', subField: 'MIC', prereq: 'MIC2101, BCH2101' },
+      { code: 'BIO3401', nameTh: 'สรีรวิทยาของเซลล์', nameEn: 'Cell Physiology', credits: 3, group: 'วิชาบังคับเลือก', subField: 'BIO', prereq: 'BIO2401, BCH2101' },
+      { code: 'BIO3402', nameTh: 'สรีรวิทยาสิ่งแวดล้อม', nameEn: 'Environmental Physiology', credits: 3, group: 'วิชาบังคับเลือก', subField: 'BIO', prereq: 'BIO2701' },
+
+      // 93 Major Electives across BID, BIO, BOT, MIC, ZOO
+      // BID (Biodiversity & Ecology - 15 courses)
+      { code: 'BID3101', nameTh: 'ความหลากหลายทางชีวภาพของประเทศไทย', nameEn: 'Biodiversity of Thailand', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BID', prereq: 'BIO2701' },
+      { code: 'BID3102', nameTh: 'ชีววิทยาการอนุรักษ์', nameEn: 'Conservation Biology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BID', prereq: 'BIO2701' },
+      { code: 'BID3103', nameTh: 'นิเวศวิทยาป่าไม้เขตร้อน', nameEn: 'Tropical Forest Ecology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BID', prereq: 'BIO2701' },
+      { code: 'BID3104', nameTh: 'นิเวศวิทยาทางน้ำและแหล่งน้ำจืด', nameEn: 'Aquatic and Freshwater Ecology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BID', prereq: 'BIO2701' },
+      { code: 'BID3105', nameTh: 'ชีวภูมิศาสตร์', nameEn: 'Biogeography', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BID', prereq: 'BIO2701' },
+      { code: 'BID3201', nameTh: 'อนุกรมวิธานและการจำแนกสิ่งมีชีวิต', nameEn: 'Taxonomy and Systematics', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BID', prereq: 'BIO1105' },
+      { code: 'BID3202', nameTh: 'การใช้สารสนเทศความหลากหลายทางชีวภาพ', nameEn: 'Biodiversity Informatics', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BID', prereq: 'BIO3101' },
+      { code: 'BID3301', nameTh: 'นิเวศวิทยาชุมชนและระบบนิเวศ', nameEn: 'Community and Ecosystem Ecology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BID', prereq: 'BIO2701' },
+      { code: 'BID3302', nameTh: 'การฟื้นฟูระบบนิเวศ', nameEn: 'Restoration Ecology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BID', prereq: 'BIO2701' },
+      { code: 'BID4101', nameTh: 'การประเมินผลกระทบสิ่งแวดล้อมทางชีวภาพ', nameEn: 'Biological Environmental Impact Assessment', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BID', prereq: 'BIO2701' },
+      { code: 'BID4102', nameTh: 'นิเวศวิทยาเชิงภูมิทัศน์', nameEn: 'Landscape Ecology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BID', prereq: 'BIO2701' },
+      { code: 'BID4201', nameTh: 'พันธุศาสตร์ประชากรและการอนุรักษ์', nameEn: 'Population and Conservation Genetics', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BID', prereq: 'BIO2201' },
+      { code: 'BID4202', nameTh: 'ความหลากหลายทางชีวภาพทางทะเล', nameEn: 'Marine Biodiversity', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BID', prereq: 'BIO2701' },
+      { code: 'BID4301', nameTh: 'การเปลี่ยนแปลงสภาพภูมิอากาศกับสิ่งมีชีวิต', nameEn: 'Climate Change and Organisms', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BID', prereq: 'BIO2701' },
+      { code: 'BID4302', nameTh: 'หัวข้อพิเศษทางความหลากหลายทางชีวภาพ', nameEn: 'Special Topics in Biodiversity', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BID', prereq: 'BIO2701' },
+
+      // BIO (General, Genetics, Molecular & Applied Biology - 21 courses)
+      { code: 'BIO2301', nameTh: 'คัพภวิทยาและชีววิทยาการเจริญ', nameEn: 'Embryology and Developmental Biology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BIO', prereq: 'BIO1105' },
+      { code: 'BIO2501', nameTh: 'จุลเทคนิคทางชีววิทยา', nameEn: 'Biological Microtechnique', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BIO', prereq: 'BIO2103' },
+      { code: 'BIO2801', nameTh: 'ชีววิทยารังสี', nameEn: 'Radiation Biology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BIO', prereq: 'BIO1105' },
+      { code: 'BIO3204', nameTh: 'พันธุศาสตร์มนุษย์', nameEn: 'Human Genetics', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BIO', prereq: 'BIO2201' },
+      { code: 'BIO3205', nameTh: 'พันธุวิศวกรรมเบื้องต้น', nameEn: 'Introduction to Genetic Engineering', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BIO', prereq: 'BIO2201' },
+      { code: 'BIO3206', nameTh: 'เซลล์พันธุศาสตร์', nameEn: 'Cytogenetics', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BIO', prereq: 'BIO2201' },
+      { code: 'BIO3301', nameTh: 'มิญชวิทยาเปรียบเทียบ', nameEn: 'Comparative Histology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BIO', prereq: 'BIO2401' },
+      { code: 'BIO3501', nameTh: 'เทคโนโลยีชีวภาพเบื้องต้น', nameEn: 'Introduction to Biotechnology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BIO', prereq: 'BIO2201' },
+      { code: 'BIO3502', nameTh: 'การเพาะเลี้ยงเซลล์และเนื้อเยื่อ', nameEn: 'Cell and Tissue Culture', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BIO', prereq: 'BIO2401' },
+      { code: 'BIO3701', nameTh: 'พิษวิทยาสิ่งแวดล้อม', nameEn: 'Environmental Toxicology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BIO', prereq: 'BIO2701' },
+      { code: 'BIO3702', nameTh: 'ชีววิทยาของมลพิษ', nameEn: 'Biology of Pollution', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BIO', prereq: 'BIO2701' },
+      { code: 'BIO3801', nameTh: 'ชีววิทยาการแพทย์เบื้องต้น', nameEn: 'Introduction to Medical Biology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BIO', prereq: 'BIO2401' },
+      { code: 'BIO3802', nameTh: 'นิติชีววิทยา', nameEn: 'Forensic Biology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BIO', prereq: 'BIO2201' },
+      { code: 'BIO4201', nameTh: 'จีโนมิกส์และโปรตีโอมิกส์', nameEn: 'Genomics and Proteomics', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BIO', prereq: 'BIO3202' },
+      { code: 'BIO4202', nameTh: 'พันธุศาสตร์จุลินทรีย์และโมเลกุล', nameEn: 'Microbial and Molecular Genetics', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BIO', prereq: 'BIO3202' },
+      { code: 'BIO4301', nameTh: 'อณูชีววิทยาของการเจริญ', nameEn: 'Molecular Developmental Biology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BIO', prereq: 'BIO3202' },
+      { code: 'BIO4401', nameTh: 'ชีววิทยาของมะเร็ง', nameEn: 'Cancer Biology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BIO', prereq: 'BIO2401' },
+      { code: 'BIO4501', nameTh: 'เทคโนโลยีชีวภาพทางการเกษตรและอุตสาหกรรม', nameEn: 'Agricultural and Industrial Biotechnology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BIO', prereq: 'BIO3501' },
+      { code: 'BIO4701', nameTh: 'นิเวศวิทยาเชิงโมเลกุล', nameEn: 'Molecular Ecology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BIO', prereq: 'BIO2201, BIO2701' },
+      { code: 'BIO4801', nameTh: 'การเขียนบทความวิจัยทางชีววิทยา', nameEn: 'Scientific Writing in Biology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BIO', prereq: 'BIO4101' },
+      { code: 'BIO4802', nameTh: 'หัวข้อพิเศษทางชีววิทยาสมัยใหม่', nameEn: 'Special Topics in Modern Biology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BIO', prereq: 'BIO2201' },
+
+      // BOT (Botany - 19 courses)
+      { code: 'BOT2201', nameTh: 'สัณฐานวิทยาและกายวิภาคศาสตร์ของพืช', nameEn: 'Plant Morphology and Anatomy', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BOT', prereq: 'BOT2101' },
+      { code: 'BOT2301', nameTh: 'อนุกรมวิธานพืชมีท่อลำเลียง', nameEn: 'Taxonomy of Vascular Plants', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BOT', prereq: 'BOT2101' },
+      { code: 'BOT2501', nameTh: 'พฤกษศาสตร์เศรษฐกิจ', nameEn: 'Economic Botany', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BOT', prereq: 'BOT2101' },
+      { code: 'BOT3101', nameTh: 'สาหร่ายวิทยา', nameEn: 'Phycology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BOT', prereq: 'BOT2101' },
+      { code: 'BOT3102', nameTh: 'ไบรโอวิทยาและเทอริโดวิทยา', nameEn: 'Bryology and Pteridology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BOT', prereq: 'BOT2101' },
+      { code: 'BOT3201', nameTh: 'การเพาะเลี้ยงเนื้อเยื่อพืช', nameEn: 'Plant Tissue Culture', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BOT', prereq: 'BOT2101' },
+      { code: 'BOT3301', nameTh: 'นิเวศวิทยาของพืช', nameEn: 'Plant Ecology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BOT', prereq: 'BOT2101, BIO2701' },
+      { code: 'BOT3501', nameTh: 'พืชสมุนไพรและพฤกษเคมีเบื้องต้น', nameEn: 'Medicinal Plants and Phytochemistry', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BOT', prereq: 'BOT2101' },
+      { code: 'BOT3502', nameTh: 'พฤกษศาสตร์พื้นบ้าน', nameEn: 'Ethnobotany', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BOT', prereq: 'BOT2101' },
+      { code: 'BOT3601', nameTh: 'เรณูวิทยา', nameEn: 'Palynology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BOT', prereq: 'BOT2201' },
+      { code: 'BOT3602', nameTh: 'ชีววิทยาการสืบพันธุ์ของพืชดอก', nameEn: 'Reproductive Biology of Angiosperms', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BOT', prereq: 'BOT2201' },
+      { code: 'BOT3701', nameTh: 'โรคพืชวิทยาเบื้องต้น', nameEn: 'Introduction to Plant Pathology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BOT', prereq: 'BOT2101, MIC2101' },
+      { code: 'BOT4101', nameTh: 'พรรณพฤกษชาติของประเทศไทย', nameEn: 'Flora of Thailand', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BOT', prereq: 'BOT2301' },
+      { code: 'BOT4201', nameTh: 'การปรับปรุงพันธุ์พืชเบื้องต้น', nameEn: 'Introduction to Plant Breeding', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BOT', prereq: 'BOT2101, BIO2201' },
+      { code: 'BOT4301', nameTh: 'สรีรนิเวศวิทยาของพืช', nameEn: 'Plant Ecophysiology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BOT', prereq: 'BOT3401' },
+      { code: 'BOT4401', nameTh: 'สารควบคุมการเจริญเติบโตของพืช', nameEn: 'Plant Growth Regulators', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BOT', prereq: 'BOT3401' },
+      { code: 'BOT4501', nameTh: 'กล้วยไม้และไม้ประดับเขตร้อน', nameEn: 'Orchids and Tropical Ornamentals', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BOT', prereq: 'BOT2101' },
+      { code: 'BOT4601', nameTh: 'ชีววิทยาระดับโมเลกุลของพืช', nameEn: 'Plant Molecular Biology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BOT', prereq: 'BOT2101, BIO3202' },
+      { code: 'BOT4801', nameTh: 'หัวข้อพิเศษทางพฤกษศาสตร์', nameEn: 'Special Topics in Botany', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'BOT', prereq: 'BOT2101' },
+
+      // MIC (Microbiology - 19 courses)
+      { code: 'MIC2201', nameTh: 'วิทยาแบคทีเรีย', nameEn: 'Bacteriology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'MIC', prereq: 'MIC2101' },
+      { code: 'MIC2301', nameTh: 'วิทยาเห็ดรา', nameEn: 'Mycology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'MIC', prereq: 'MIC2101' },
+      { code: 'MIC2401', nameTh: 'วิทยาไวรัสเบื้องต้น', nameEn: 'Introduction to Virology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'MIC', prereq: 'MIC2101' },
+      { code: 'MIC3101', nameTh: 'จุลชีววิทยาทางอาหาร', nameEn: 'Food Microbiology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'MIC', prereq: 'MIC2101' },
+      { code: 'MIC3102', nameTh: 'จุลชีววิทยาทางอุตสาหกรรม', nameEn: 'Industrial Microbiology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'MIC', prereq: 'MIC2101' },
+      { code: 'MIC3201', nameTh: 'จุลชีววิทยาทางการแพทย์', nameEn: 'Medical Microbiology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'MIC', prereq: 'MIC2101' },
+      { code: 'MIC3202', nameTh: 'ภูมิคุ้มกันวิทยาเบื้องต้น', nameEn: 'Introduction to Immunology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'MIC', prereq: 'MIC2101' },
+      { code: 'MIC3301', nameTh: 'จุลชีววิทยาของดินและการเกษตร', nameEn: 'Soil and Agricultural Microbiology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'MIC', prereq: 'MIC2101' },
+      { code: 'MIC3302', nameTh: 'จุลชีววิทยาของน้ำและน้ำเสีย', nameEn: 'Water and Wastewater Microbiology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'MIC', prereq: 'MIC2101' },
+      { code: 'MIC3501', nameTh: 'นิเวศวิทยาของจุลินทรีย์', nameEn: 'Microbial Ecology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'MIC', prereq: 'MIC2101, BIO2701' },
+      { code: 'MIC3601', nameTh: 'การหมักและเทคโนโลยีเอนไซม์จุลินทรีย์', nameEn: 'Fermentation and Microbial Enzyme Technology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'MIC', prereq: 'MIC2101' },
+      { code: 'MIC4101', nameTh: 'จุลชีววิทยาควบคุมคุณภาพและความปลอดภัยอาหาร', nameEn: 'Food Safety and Microbiological Quality Control', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'MIC', prereq: 'MIC3101' },
+      { code: 'MIC4201', nameTh: 'จุลชีววิทยาวินิจฉัย', nameEn: 'Diagnostic Microbiology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'MIC', prereq: 'MIC3201' },
+      { code: 'MIC4202', nameTh: 'สารต้านจุลชีพและการดื้อยา', nameEn: 'Antimicrobial Agents and Drug Resistance', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'MIC', prereq: 'MIC2201' },
+      { code: 'MIC4301', nameTh: 'การเพาะเห็ดเศรษฐกิจและเห็ดทางการแพทย์', nameEn: 'Economic and Medicinal Mushroom Cultivation', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'MIC', prereq: 'MIC2301' },
+      { code: 'MIC4401', nameTh: 'โพรไบโอติกส์และพรีไบโอติกส์', nameEn: 'Probiotics and Prebiotics', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'MIC', prereq: 'MIC2101' },
+      { code: 'MIC4501', nameTh: 'การบำบัดทางชีวภาพด้วยจุลินทรีย์', nameEn: 'Microbial Bioremediation', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'MIC', prereq: 'MIC2101' },
+      { code: 'MIC4601', nameTh: 'เมตาจีโนมิกส์และไมโครไบโอม', nameEn: 'Metagenomics and Microbiome', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'MIC', prereq: 'MIC2101, BIO3202' },
+      { code: 'MIC4801', nameTh: 'หัวข้อพิเศษทางจุลชีววิทยา', nameEn: 'Special Topics in Microbiology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'MIC', prereq: 'MIC2101' },
+
+      // ZOO (Zoology - 19 courses)
+      { code: 'ZOO2201', nameTh: 'สัตววิทยาสัตว์ไม่มีกระดูกสันหลัง', nameEn: 'Invertebrate Zoology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'ZOO', prereq: 'ZOO2101' },
+      { code: 'ZOO2202', nameTh: 'สัตววิทยาสัตว์มีกระดูกสันหลัง', nameEn: 'Vertebrate Zoology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'ZOO', prereq: 'ZOO2101' },
+      { code: 'ZOO2301', nameTh: 'กายวิภาคศาสตร์เปรียบเทียบของสัตว์มีกระดูกสันหลัง', nameEn: 'Comparative Anatomy of Vertebrates', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'ZOO', prereq: 'ZOO2101' },
+      { code: 'ZOO3101', nameTh: 'กีฏวิทยาเบื้องต้น', nameEn: 'Introduction to Entomology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'ZOO', prereq: 'ZOO2101' },
+      { code: 'ZOO3102', nameTh: 'ปรสิตวิทยาเบื้องต้น', nameEn: 'Introduction to Parasitology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'ZOO', prereq: 'ZOO2101' },
+      { code: 'ZOO3201', nameTh: 'มีนวิทยา', nameEn: 'Ichthyology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'ZOO', prereq: 'ZOO2101' },
+      { code: 'ZOO3202', nameTh: 'วิทยาสัตว์สะเทินน้ำสะเทินบกและสัตว์เลื้อยคลาน', nameEn: 'Herpetology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'ZOO', prereq: 'ZOO2101' },
+      { code: 'ZOO3203', nameTh: 'ปักษีวิทยา', nameEn: 'Ornithology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'ZOO', prereq: 'ZOO2101' },
+      { code: 'ZOO3204', nameTh: 'วิทยาสัตว์เลี้ยงลูกด้วยนม', nameEn: 'Mammalogy', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'ZOO', prereq: 'ZOO2101' },
+      { code: 'ZOO3301', nameTh: 'พฤติกรรมสัตว์', nameEn: 'Animal Behavior', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'ZOO', prereq: 'ZOO2101' },
+      { code: 'ZOO3501', nameTh: 'ชีววิทยาทางทะเลและสัตว์ทะเล', nameEn: 'Marine Biology and Marine Animals', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'ZOO', prereq: 'ZOO2101' },
+      { code: 'ZOO3601', nameTh: 'ต่อมไร้ท่อวิทยาของสัตว์', nameEn: 'Animal Endocrinology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'ZOO', prereq: 'ZOO2101' },
+      { code: 'ZOO4101', nameTh: 'กีฏวิทยาทางการแพทย์และสัตวแพทย์', nameEn: 'Medical and Veterinary Entomology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'ZOO', prereq: 'ZOO3101' },
+      { code: 'ZOO4102', nameTh: 'การควบคุมแมลงศัตรูพืชโดยชีววิธี', nameEn: 'Biological Control of Insect Pests', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'ZOO', prereq: 'ZOO3101' },
+      { code: 'ZOO4201', nameTh: 'นิเวศวิทยาของสัตว์ป่าและการจัดการ', nameEn: 'Wildlife Ecology and Management', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'ZOO', prereq: 'ZOO2101, BIO2701' },
+      { code: 'ZOO4301', nameTh: 'ชีววิทยาการเพาะเลี้ยงสัตว์น้ำ', nameEn: 'Aquaculture Biology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'ZOO', prereq: 'ZOO2101' },
+      { code: 'ZOO4401', nameTh: 'ประสาทชีววิทยาของสัตว์', nameEn: 'Animal Neurobiology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'ZOO', prereq: 'ZOO3401' },
+      { code: 'ZOO4501', nameTh: 'สัตว์ไม่มีกระดูกสันหลังในดินและน้ำจืด', nameEn: 'Soil and Freshwater Invertebrates', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'ZOO', prereq: 'ZOO2201' },
+      { code: 'ZOO4801', nameTh: 'หัวข้อพิเศษทางสัตววิทยา', nameEn: 'Special Topics in Zoology', credits: 3, group: 'วิชาเลือกเฉพาะสาขา', subField: 'ZOO', prereq: 'ZOO2101' }
+    ];
+
+    // =========================================================================
+    // 3. GENERAL EDUCATION CATALOG (37 RAM COURSES)
+    // =========================================================================
+    const GE_CATALOG = [
+      // 1.1 ภาษา (20 courses)
+      { code: 'RAM1101', nameTh: 'ภาษาไทยเพื่อการสื่อสาร', nameEn: 'Thai for Communication', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.1 ภาษา', prereq: 'ไม่มี' },
+      { code: 'RAM1102', nameTh: 'ภาษาไทยเพื่อการเขียนเชิงวิชาการ', nameEn: 'Thai for Academic Writing', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.1 ภาษา', prereq: 'ไม่มี' },
+      { code: 'RAM1103', nameTh: 'ภาษาไทยเพื่อการทำงาน', nameEn: 'Thai for Careers', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.1 ภาษา', prereq: 'ไม่มี' },
+      { code: 'RAM1112', nameTh: 'ภาษาอังกฤษเพื่อการสื่อสารในงานอาชีพ', nameEn: 'English for Career Communication', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.1 ภาษา', prereq: 'ไม่มี' },
+      { code: 'RAM1113', nameTh: 'ภาษาอังกฤษเพื่อการนำเสนอ', nameEn: 'English for Presentation', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.1 ภาษา', prereq: 'ไม่มี' },
+      { code: 'RAM1114', nameTh: 'ภาษาอังกฤษเพื่อการอ่านเชิงวิชาการ', nameEn: 'English for Academic Reading', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.1 ภาษา', prereq: 'ไม่มี' },
+      { code: 'RAM1115', nameTh: 'ภาษาจีนในชีวิตประจำวัน', nameEn: 'Chinese in Daily Life', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.1 ภาษา', prereq: 'ไม่มี' },
+      { code: 'RAM1116', nameTh: 'ภาษาญี่ปุ่นในชีวิตประจำวัน', nameEn: 'Japanese in Daily Life', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.1 ภาษา', prereq: 'ไม่มี' },
+      { code: 'RAM1117', nameTh: 'ภาษาเกาหลีในชีวิตประจำวัน', nameEn: 'Korean in Daily Life', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.1 ภาษา', prereq: 'ไม่มี' },
+      { code: 'RAM1118', nameTh: 'ภาษาฝรั่งเศสในชีวิตประจำวัน', nameEn: 'French in Daily Life', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.1 ภาษา', prereq: 'ไม่มี' },
+      { code: 'RAM1119', nameTh: 'ภาษาเยอรมันในชีวิตประจำวัน', nameEn: 'German in Daily Life', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.1 ภาษา', prereq: 'ไม่มี' },
+      { code: 'RAM1120', nameTh: 'ภาษาสเปนในชีวิตประจำวัน', nameEn: 'Spanish in Daily Life', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.1 ภาษา', prereq: 'ไม่มี' },
+      { code: 'RAM1121', nameTh: 'ภาษารัสเซียในชีวิตประจำวัน', nameEn: 'Russian in Daily Life', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.1 ภาษา', prereq: 'ไม่มี' },
+      { code: 'RAM1122', nameTh: 'ภาษาอาหรับในชีวิตประจำวัน', nameEn: 'Arabic in Daily Life', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.1 ภาษา', prereq: 'ไม่มี' },
+      { code: 'RAM1123', nameTh: 'ภาษาเวียดนามในชีวิตประจำวัน', nameEn: 'Vietnamese in Daily Life', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.1 ภาษา', prereq: 'ไม่มี' },
+      { code: 'RAM1124', nameTh: 'ภาษามลายูในชีวิตประจำวัน', nameEn: 'Malay in Daily Life', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.1 ภาษา', prereq: 'ไม่มี' },
+      { code: 'RAM1125', nameTh: 'ภาษาเมียนมาในชีวิตประจำวัน', nameEn: 'Myanmar in Daily Life', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.1 ภาษา', prereq: 'ไม่มี' },
+      { code: 'RAM1126', nameTh: 'ภาษาเขมรในชีวิตประจำวัน', nameEn: 'Khmer in Daily Life', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.1 ภาษา', prereq: 'ไม่มี' },
+      { code: 'RAM1127', nameTh: 'ภาษาลาวในชีวิตประจำวัน', nameEn: 'Lao in Daily Life', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.1 ภาษา', prereq: 'ไม่มี' },
+      { code: 'RAM1128', nameTh: 'ภาษาอิตาเลียนในชีวิตประจำวัน', nameEn: 'Italian in Daily Life', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.1 ภาษา', prereq: 'ไม่มี' },
+
+      // 1.2 มนุษยศาสตร์และสังคมศาสตร์ (12 courses)
+      { code: 'RAM1201', nameTh: 'คุณธรรมจริยธรรมเพื่อการดำเนินชีวิต', nameEn: 'Morality and Ethics for Living', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.2 มนุษยศาสตร์และสังคมศาสตร์', prereq: 'ไม่มี' },
+      { code: 'RAM1202', nameTh: 'ศิลปะการใช้ชีวิตและการพัฒนาตนเอง', nameEn: 'Art of Living and Self-Development', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.2 มนุษยศาสตร์และสังคมศาสตร์', prereq: 'ไม่มี' },
+      { code: 'RAM1203', nameTh: 'สุนทรียภาพกับชีวิต', nameEn: 'Aesthetics and Life', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.2 มนุษยศาสตร์และสังคมศาสตร์', prereq: 'ไม่มี' },
+      { code: 'RAM1204', nameTh: 'จิตวิทยาเพื่อการดำเนินชีวิตอย่างมีความสุข', nameEn: 'Psychology for Happy Living', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.2 มนุษยศาสตร์และสังคมศาสตร์', prereq: 'ไม่มี' },
+      { code: 'RAM1211', nameTh: 'ศาสตร์พระราชาเพื่อการพัฒนาที่ยั่งยืน', nameEn: 'King’s Philosophy for Sustainable Development', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.2 มนุษยศาสตร์และสังคมศาสตร์', prereq: 'ไม่มี' },
+      { code: 'RAM1212', nameTh: 'วิถีไทยและพหุวัฒนธรรม', nameEn: 'Thai Way of Life and Multiculturalism', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.2 มนุษยศาสตร์และสังคมศาสตร์', prereq: 'ไม่มี' },
+      { code: 'RAM1213', nameTh: 'พลเมืองดีในระบอบประชาธิปไตย', nameEn: 'Good Citizenship in Democracy', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.2 มนุษยศาสตร์และสังคมศาสตร์', prereq: 'ไม่มี' },
+      { code: 'RAM1214', nameTh: 'สังคมโลกและการเปลี่ยนแปลงร่วมสมัย', nameEn: 'Global Society and Contemporary Change', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.2 มนุษยศาสตร์และสังคมศาสตร์', prereq: 'ไม่มี' },
+      { code: 'RAM1141', nameTh: 'ศาสตร์แห่งการเป็นผู้ประกอบการยุคใหม่', nameEn: 'Modern Entrepreneurship', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.2 มนุษยศาสตร์และสังคมศาสตร์', prereq: 'ไม่มี' },
+      { code: 'RAM1142', nameTh: 'ความคิดสร้างสรรค์และนวัตกรรมธุรกิจ', nameEn: 'Creativity and Business Innovation', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.2 มนุษยศาสตร์และสังคมศาสตร์', prereq: 'ไม่มี' },
+      { code: 'RAM1311', nameTh: 'กฎหมายในชีวิตประจำวัน', nameEn: 'Law in Daily Life', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.2 มนุษยศาสตร์และสังคมศาสตร์', prereq: 'ไม่มี' },
+      { code: 'RAM1312', nameTh: 'เศรษฐศาสตร์เพื่อการดำเนินชีวิต', nameEn: 'Economics for Daily Living', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.2 มนุษยศาสตร์และสังคมศาสตร์', prereq: 'ไม่มี' },
+
+      // 1.3 วิทยาศาสตร์และคณิตศาสตร์ (5 courses)
+      { code: 'RAM1131', nameTh: 'ทักษะความเข้าใจและใช้เทคโนโลยีดิจิทัล', nameEn: 'Digital Literacy', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.3 วิทยาศาสตร์และคณิตศาสตร์', prereq: 'ไม่มี' },
+      { code: 'RAM1132', nameTh: 'เทคโนโลยีสารสนเทศเพื่อการเรียนรู้ตลอดชีวิต', nameEn: 'IT for Lifelong Learning', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.3 วิทยาศาสตร์และคณิตศาสตร์', prereq: 'ไม่มี' },
+      { code: 'RAM1302', nameTh: 'การคิดอย่างมีวิจารณญาณและการแก้ปัญหา', nameEn: 'Critical Thinking and Problem Solving', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.3 วิทยาศาสตร์และคณิตศาสตร์', prereq: 'ไม่มี' },
+      { code: 'RAM1303', nameTh: 'วิทยาศาสตร์และเทคโนโลยีกับคุณภาพชีวิต', nameEn: 'Science, Technology and Quality of Life', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.3 วิทยาศาสตร์และคณิตศาสตร์', prereq: 'ไม่มี' },
+      { code: 'RAM1304', nameTh: 'สุขภาพองค์รวมและการออกกำลังกาย', nameEn: 'Holistic Health and Exercise', credits: 3, group: 'วิชาศึกษาทั่วไป', subGroup: '1.3 วิทยาศาสตร์และคณิตศาสตร์', prereq: 'ไม่มี' }
+    ];
+
+    // =========================================================================
+    // 4. APPLICATION STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'mint_bsc_biology_tracker_v3';
+
+    const GRADE_POINTS = {
+      'A': 4.0, 'B+': 3.5, 'B': 3.0, 'C+': 2.5, 'C': 2.0,
+      'D+': 1.5, 'D': 1.0, 'F': 0.0, 'S': null, 'U': null, 'W': null
+    };
+
+    const CATEGORY_META = [
+      { key: 'วิชาศึกษาทั่วไป', label: 'หมวดวิชาศึกษาทั่วไป', required: 30, color: 'bg-sky-500' },
+      { key: 'วิชาแกน', label: 'วิชาเฉพาะ: วิชาแกน', required: 32, color: 'bg-indigo-500' },
+      { key: 'วิชาบังคับ', label: 'วิชาเฉพาะ: วิชาบังคับ', required: 43, color: 'bg-emerald-600' },
+      { key: 'วิชาบังคับเลือก', label: 'วิชาเฉพาะ: วิชาบังคับเลือก', required: 6, color: 'bg-teal-500' },
+      { key: 'วิชาเลือก', label: 'วิชาเฉพาะ: วิชาเลือกสาขา', required: 18, color: 'bg-amber-500' },
+      { key: 'วิชาเลือกเสรี', label: 'หมวดวิชาเลือกเสรี', required: 6, color: 'bg-purple-500' }
+    ];
+
+    let appState = {
+      activeTab: 'overview',
+      slots: [],
+      expandedSlots: {},
+      expandedCatalog: {},
+      trackerFilter: {
+        search: '',
+        category: 'ALL',
+        status: 'ALL',
+        eligibleOnly: false
+      },
+      catalogFilter: {
+        search: '',
+        pool: 'ALL', // ALL | COMPULSORY | MAJOR | GE
+        subField: 'ALL',
+        eligibleOnly: false
+      },
+      activeAssignSlotId: null,
+      quickAssignCourse: null
+    };
+
+    function cloneInitialSlots() {
+      return INITIAL_SLOTS.map(s => ({
+        ...s,
+        assignedCourse: null
+      }));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.slots) && parsed.slots.length === 50) {
+            appState.slots = parsed.slots;
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+      appState.slots = cloneInitialSlots();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          slots: appState.slots
+        }));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    // =========================================================================
+    // 5. CORE HELPERS (EFFECTIVE SLOT, PREREQS, GPAX, ESCAPE)
+    // =========================================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getEffectiveSlot(slot) {
+      if (slot.assignedCourse) {
+        return {
+          code: slot.assignedCourse.code || slot.defaultCode,
+          nameTh: slot.assignedCourse.nameTh || slot.defaultNameTh,
+          nameEn: slot.assignedCourse.nameEn || '',
+          credits: Number(slot.assignedCourse.credits) || slot.credits,
+          prereq: slot.assignedCourse.prereq || slot.prereq || 'ไม่มี',
+          isAssigned: true
+        };
+      }
+      return {
+        code: slot.defaultCode,
+        nameTh: slot.defaultNameTh,
+        nameEn: slot.defaultNameEn,
+        credits: slot.credits,
+        prereq: slot.prereq || 'ไม่มี',
+        isAssigned: false
+      };
+    }
+
+    function getCourseStatusMap() {
+      const map = {};
+      appState.slots.forEach(s => {
+        const eff = getEffectiveSlot(s);
+        const code = (eff.code || '').toUpperCase().trim();
+        if (!code) return;
+        // Prefer 'ผ่านแล้ว' over 'กำลังเรียน' over 'ยังไม่เริ่ม'
+        const rank = { 'ผ่านแล้ว': 3, 'กำลังเรียน': 2, 'ยังไม่เริ่ม': 1 };
+        const existingRank = rank[map[code]] || 0;
+        const currentRank = rank[s.status] || 0;
+        if (currentRank > existingRank) {
+          map[code] = s.status;
+        }
+      });
+      return map;
+    }
+
+    function evaluatePrerequisite(prereqStr, statusMap) {
+      if (!prereqStr || prereqStr === 'ไม่มี' || prereqStr === '-') {
+        return { status: 'NONE', met: true, missing: [], inProgress: [] };
+      }
+      const tokens = prereqStr
+        .split(/[,/]|และ|and/i)
+        .map(t => t.trim().toUpperCase())
+        .filter(t => /^[A-Z]{2,4}\d{4}$/.test(t));
+
+      if (tokens.length === 0) {
+        return { status: 'NONE', met: true, missing: [], inProgress: [] };
+      }
+
+      const missing = [];
+      const inProgress = [];
+      tokens.forEach(code => {
+        const st = statusMap[code];
+        if (st === 'ผ่านแล้ว') {
+          // satisfied
+        } else if (st === 'กำลังเรียน') {
+          inProgress.push(code);
+        } else {
+          missing.push(code);
+        }
+      });
+
+      if (missing.length === 0 && inProgress.length === 0) {
+        return { status: 'MET', met: true, missing: [], inProgress: [] };
+      }
+      if (missing.length === 0 && inProgress.length > 0) {
+        return { status: 'CONCURRENT', met: true, missing: [], inProgress };
+      }
+      return { status: 'BLOCKED', met: false, missing: [...missing, ...inProgress], inProgress };
+    }
+
+    function computeMetrics() {
+      let earnedCredits = 0;
+      let inProgressCredits = 0;
+      let completedCount = 0;
+      let inProgressCount = 0;
+      let gpaPoints = 0;
+      let gpaCredits = 0;
+
+      const catStats = {};
+      CATEGORY_META.forEach(c => {
+        catStats[c.key] = { ...c, earned: 0, inProgress: 0 };
+      });
+
+      const semesterMap = {};
+
+      appState.slots.forEach(s => {
+        const eff = getEffectiveSlot(s);
+        const cr = eff.credits;
+
+        if (s.status === 'ผ่านแล้ว') {
+          earnedCredits += cr;
+          completedCount += 1;
+          if (catStats[s.category]) catStats[s.category].earned += cr;
+        } else if (s.status === 'กำลังเรียน') {
+          inProgressCredits += cr;
+          inProgressCount += 1;
+          if (catStats[s.category]) catStats[s.category].inProgress += cr;
+        }
+
+        if (s.grade && Object.prototype.hasOwnProperty.call(GRADE_POINTS, s.grade)) {
+          const pts = GRADE_POINTS[s.grade];
+          if (pts !== null) {
+            gpaPoints += pts * cr;
+            gpaCredits += cr;
+          }
+        }
+
+        const semRaw = (s.semester || '').trim();
+        const semKey = semRaw || 'UNASSIGNED';
+        if (!semesterMap[semKey]) {
+          semesterMap[semKey] = {
+            key: semKey,
+            label: semRaw ? `ภาคเรียน ${semRaw}` : 'ยังไม่ระบุภาคเรียน',
+            earned: 0,
+            inProgress: 0,
+            courseCount: 0
+          };
+        }
+
+        if (s.status === 'ผ่านแล้ว') {
+          semesterMap[semKey].earned += cr;
+          semesterMap[semKey].courseCount += 1;
+        } else if (s.status === 'กำลังเรียน') {
+          semesterMap[semKey].inProgress += cr;
+          semesterMap[semKey].courseCount += 1;
+        }
+      });
+
+      const parseSemesterSortValue = (key) => {
+        if (key === 'UNASSIGNED') return Number.MAX_SAFE_INTEGER;
+        const m = key.match(/^([123sS])\/(\d{2,4})$/);
+        if (!m) return Number.MAX_SAFE_INTEGER - 1;
+        const termRaw = m[1].toUpperCase();
+        const termOrder = termRaw === '1' ? 1 : (termRaw === '2' ? 2 : 3);
+        const yearNum = parseInt(m[2], 10);
+        return yearNum * 10 + termOrder;
+      };
+
+      const semesterStats = Object.values(semesterMap)
+        .filter(sem => sem.earned > 0 || sem.inProgress > 0)
+        .sort((a, b) => parseSemesterSortValue(a.key) - parseSemesterSortValue(b.key));
+
+      const gpax = gpaCredits > 0 ? (gpaPoints / gpaCredits) : 0;
+      const pct = Math.min(100, Math.round((earnedCredits / 135) * 100));
+
+      return {
+        earnedCredits,
+        inProgressCredits,
+        remainingCredits: Math.max(0, 135 - earnedCredits),
+        completedCount,
+        inProgressCount,
+        gpax,
+        pct,
+        catStats,
+        semesterStats
+      };
+    }
+
+    function updateHeaderBadges() {
+      const m = computeMetrics();
+      const crEl = document.getElementById('headerCreditsBadge');
+      const gpEl = document.getElementById('headerGpaxBadge');
+      if (crEl) crEl.textContent = `${m.earnedCredits}/135 นก.`;
+      if (gpEl) gpEl.textContent = `GPAX ${m.gpax.toFixed(2)}`;
+    }
+
+    // =========================================================================
+    // 6. TAB NAVIGATION
+    // =========================================================================
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      ['overview', 'tracker', 'catalog', 'prereq'].forEach(t => {
+        const viewEl = document.getElementById(`view-${t}`);
+        const btnEl = document.getElementById(`tab-${t}`);
+        if (!viewEl || !btnEl) return;
+        if (t === tabName) {
+          viewEl.classList.remove('hidden');
+          btnEl.className = 'tab-btn py-1.5 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition';
+        } else {
+          viewEl.classList.add('hidden');
+          btnEl.className = 'tab-btn py-1.5 px-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition';
+        }
+      });
+      renderCurrentTab();
+    }
+
+    function renderCurrentTab() {
+      updateHeaderBadges();
+      if (appState.activeTab === 'overview') renderOverview();
+      else if (appState.activeTab === 'tracker') renderTracker();
+      else if (appState.activeTab === 'catalog') renderCatalog();
+      else if (appState.activeTab === 'prereq') renderPrereqView();
+    }
+
+    // =========================================================================
+    // 7. VIEW 1: OVERVIEW DASHBOARD ('ภาพรวม')
+    // =========================================================================
+    function renderOverview() {
+      const m = computeMetrics();
+      const container = document.getElementById('view-overview');
+      const radius = 34;
+      const circumference = 2 * Math.PI * radius;
+      const dashOffset = circumference - (m.pct / 100) * circumference;
+
+      const activeCourses = appState.slots
+        .filter(s => s.status === 'กำลังเรียน')
+        .map(s => ({ slot: s, eff: getEffectiveSlot(s) }));
+
+      container.innerHTML = `
+        <!-- Hero Progress Card -->
+        <section class="bg-white rounded-3xl p-4 sm:p-6 border border-slate-200/80 shadow-sm">
+          <div class="flex items-center gap-4 sm:gap-6">
+            <div class="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 84 84">
+                <circle cx="42" cy="42" r="${radius}" stroke="#e2e8f0" stroke-width="8" fill="none" />
+                <circle cx="42" cy="42" r="${radius}" stroke="#059669" stroke-width="8" stroke-linecap="round" fill="none"
+                  stroke-dasharray="${circumference}" stroke-dashoffset="${dashOffset}" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="text-base sm:text-lg font-bold text-slate-900 code-font">${m.pct}%</span>
+                <span class="text-[10px] text-slate-400">สำเร็จ</span>
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-semibold text-emerald-700 uppercase tracking-wide">ความก้าวหน้าหลักสูตร</div>
+              <div class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5 code-font">
+                ${m.earnedCredits} <span class="text-sm font-medium text-slate-400">/ 135 หน่วยกิต</span>
+              </div>
+              <div class="mt-2 flex flex-wrap gap-1.5 text-[11px]">
+                <span class="px-2 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200/70 font-medium">
+                  กำลังเรียน ${m.inProgressCredits} นก. (${m.inProgressCount} วิชา)
+                </span>
+                <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 font-medium">
+                  คงเหลือ ${m.remainingCredits} นก.
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Compact KPI Tiles -->
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 mt-4 pt-4 border-t border-slate-100">
+            <div class="p-2.5 sm:p-3 rounded-2xl bg-slate-50 border border-slate-100 text-center">
+              <div class="text-[11px] text-slate-500">เกรดเฉลี่ยสะสม</div>
+              <div class="text-base sm:text-lg font-bold text-slate-900 code-font mt-0.5">${m.gpax.toFixed(2)}</div>
+            </div>
+            <div class="p-2.5 sm:p-3 rounded-2xl bg-emerald-50/60 border border-emerald-100 text-center">
+              <div class="text-[11px] text-emerald-700">ผ่านแล้ว</div>
+              <div class="text-base sm:text-lg font-bold text-emerald-800 code-font mt-0.5">${m.completedCount}/50</div>
+            </div>
+            <div class="p-2.5 sm:p-3 rounded-2xl bg-amber-50/60 border border-amber-100 text-center">
+              <div class="text-[11px] text-amber-700">กำลังลงทะเบียน</div>
+              <div class="text-base sm:text-lg font-bold text-amber-800 code-font mt-0.5">${m.inProgressCount} วิชา</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Currently Enrolled Courses Card -->
+        <section class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-slate-900">วิชาที่กำลังเรียนอยู่ (${activeCourses.length})</h2>
+            <button type="button" onclick="switchTab('tracker')" class="text-xs font-semibold text-emerald-700 hover:underline">จัดการรายวิชา →</button>
+          </div>
+          ${activeCourses.length === 0 ? `
+            <div class="text-xs text-slate-400 py-3 text-center">ยังไม่มีรายวิชาที่มีสถานะ "กำลังเรียน"</div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${activeCourses.map(({ slot, eff }) => `
+                <div onclick="jumpToSlot(${slot.id})" class="cursor-pointer p-3 rounded-2xl bg-amber-50/50 border border-amber-200/80 hover:border-amber-400 transition flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-xs font-bold text-slate-900 code-font">${escapeHtml(eff.code)}</span>
+                      <span class="text-[10px] px-1.5 py-0.5 rounded bg-white text-amber-800 border border-amber-200 code-font">${escapeHtml(slot.semester)}</span>
+                    </div>
+                    <div class="text-xs text-slate-700 font-medium truncate mt-0.5">${escapeHtml(eff.nameTh)}</div>
+                  </div>
+                  <span class="shrink-0 text-xs font-semibold text-slate-600 code-font">${eff.credits} นก.</span>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </section>
+
+        <!-- Category Progress Breakdown -->
+        <section class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-slate-900">สัดส่วนหน่วยกิตแยกตามหมวดวิชา</h2>
+            <span class="text-[11px] text-slate-400">เกณฑ์จบ 135 นก.</span>
+          </div>
+          <div class="space-y-3">
+            ${CATEGORY_META.map(cat => {
+              const st = m.catStats[cat.key];
+              const earnedPct = Math.min(100, (st.earned / st.required) * 100);
+              const progPct = Math.min(100 - earnedPct, (st.inProgress / st.required) * 100);
+              return `
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-medium text-slate-700">${cat.label}</span>
+                    <span class="code-font font-semibold text-slate-900">
+                      ${st.earned}<span class="text-slate-400 font-normal">/${st.required} นก.</span>
+                      ${st.inProgress > 0 ? `<span class="text-amber-600 text-[11px]"> (+${st.inProgress})</span>` : ''}
+                    </span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden flex">
+                    <div class="${cat.color} h-full transition-all duration-300" style="width: ${earnedPct}%"></div>
+                    <div class="bg-amber-400 h-full transition-all duration-300" style="width: ${progPct}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- Semester Roadmap Summary -->
+        <section class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-slate-900">หน่วยกิตรายภาคการศึกษา</h2>
+            <span class="text-[11px] text-slate-400">เรียงตามภาคเรียนที่ลงทะเบียน</span>
+          </div>
+          ${m.semesterStats.length === 0 ? `
+            <div class="text-xs text-slate-400 py-3 text-center">ยังไม่มีรายวิชาที่ลงทะเบียนหรือผ่านแล้วในภาคการศึกษาใด</div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              ${m.semesterStats.map(sem => {
+                const totalRegistered = sem.earned + sem.inProgress;
+                const earnedPct = totalRegistered > 0 ? Math.min(100, (sem.earned / totalRegistered) * 100) : 0;
+                const inProgPct = totalRegistered > 0 ? Math.min(100 - earnedPct, (sem.inProgress / totalRegistered) * 100) : 0;
+                return `
+                  <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-bold text-slate-800">${escapeHtml(sem.label)}</span>
+                      <span class="text-[11px] font-semibold text-slate-600 code-font">${totalRegistered} นก. (${sem.courseCount} วิชา)</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-slate-200/80 overflow-hidden flex">
+                      <div class="bg-emerald-600 h-full transition-all duration-300" style="width: ${earnedPct}%"></div>
+                      <div class="bg-amber-400 h-full transition-all duration-300" style="width: ${inProgPct}%"></div>
+                    </div>
+                    <div class="space-y-1 pt-0.5">
+                      <div class="text-xs text-slate-500 flex justify-between">
+                        <span>ผ่านแล้ว:</span>
+                        <span class="code-font font-semibold text-emerald-700">${sem.earned} นก.</span>
+                      </div>
+                      <div class="text-xs text-slate-500 flex justify-between">
+                        <span>กำลังเรียน:</span>
+                        <span class="code-font font-semibold text-amber-700">${sem.inProgress} นก.</span>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </section>
+
+        <!-- External Links Section ('ลิงก์ภายนอก') -->
+        <section class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-slate-900">ลิงก์ภายนอก</h2>
+            <span class="text-[11px] text-slate-400">เปิดในแท็บใหม่</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- 1. RU e-Service -->
+            <a href="https://beta-e-service.ru.ac.th/" target="_blank" rel="noopener noreferrer"
+              class="group p-3 rounded-2xl bg-slate-50/90 hover:bg-emerald-50/60 border border-slate-200/80 hover:border-emerald-300 transition flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-emerald-800 truncate">RU e-Service</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">ระบบบริการนักศึกษา (ลงทะเบียนเรียน ตรวจสอบผลการเรียน และประวัตินักศึกษา)</p>
+                <div class="text-[10px] text-slate-400 code-font mt-1 truncate">beta-e-service.ru.ac.th</div>
+              </div>
+            </a>
+
+            <!-- 2. RU e-Testing -->
+            <a href="https://elearn02.ru.ac.th/" target="_blank" rel="noopener noreferrer"
+              class="group p-3 rounded-2xl bg-slate-50/90 hover:bg-sky-50/60 border border-slate-200/80 hover:border-sky-300 transition flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-sky-800 truncate">RU e-Testing</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-600 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">ระบบสอบออนไลน์ e-Testing (elearn02.ru.ac.th)</p>
+                <div class="text-[10px] text-slate-400 code-font mt-1 truncate">elearn02.ru.ac.th</div>
+              </div>
+            </a>
+
+            <!-- 3. RU Course OnDemand -->
+            <a href="https://ondemand.ru.ac.th/" target="_blank" rel="noopener noreferrer"
+              class="group p-3 rounded-2xl bg-slate-50/90 hover:bg-violet-50/60 border border-slate-200/80 hover:border-violet-300 transition flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-violet-800 truncate">RU Course OnDemand</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-violet-600 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">วิดีโอบรรยายย้อนหลัง (ondemand.ru.ac.th)</p>
+                <div class="text-[10px] text-slate-400 code-font mt-1 truncate">ondemand.ru.ac.th</div>
+              </div>
+            </a>
+
+            <!-- 4. ตารางเรียนรวม (ม.ร. 30 ส่วนกลาง) -->
+            <a href="http://www.regis.ru.ac.th/index.php/schedule/mr30_central" target="_blank" rel="noopener noreferrer"
+              class="group p-3 rounded-2xl bg-slate-50/90 hover:bg-amber-50/60 border border-slate-200/80 hover:border-amber-300 transition flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-amber-800 truncate">ตารางเรียนรวม (ม.ร. 30 ส่วนกลาง)</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-600 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">ตรวจสอบวัน-เวลาเรียนและตารางสอบส่วนกลาง ม.รามคำแหง</p>
+                <div class="text-[10px] text-slate-400 code-font mt-1 truncate">regis.ru.ac.th</div>
+              </div>
+            </a>
+
+            <!-- 4. RU e-Testing (Facebook) -->
+            <a href="https://www.facebook.com/share/157TKTB358J/" target="_blank" rel="noopener noreferrer"
+              class="group p-3 rounded-2xl bg-slate-50/90 hover:bg-blue-50/60 border border-slate-200/80 hover:border-blue-300 transition flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-blue-800 truncate">RU e-Testing (Facebook)</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">เพจ Facebook ศูนย์ทดสอบทางอิเล็กทรอนิกส์ (e-Testing)</p>
+                <div class="text-[10px] text-slate-400 code-font mt-1 truncate">facebook.com</div>
+              </div>
+            </a>
+
+            <!-- 5. คณะวิทยาศาสตร์ -->
+            <a href="https://www.facebook.com/share/1C6bboSH2q/" target="_blank" rel="noopener noreferrer"
+              class="group p-3 rounded-2xl bg-slate-50/90 hover:bg-teal-50/60 border border-slate-200/80 hover:border-teal-300 transition flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-teal-800 truncate">คณะวิทยาศาสตร์</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-teal-600 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">เพจ Facebook คณะวิทยาศาสตร์ มหาวิทยาลัยรามคำแหง</p>
+                <div class="text-[10px] text-slate-400 code-font mt-1 truncate">facebook.com</div>
+              </div>
+            </a>
+
+            <!-- 6. สโมสรนักศึกษาคณะวิทยาศาสตร์ -->
+            <a href="https://www.facebook.com/share/1ChsdCCSwh/" target="_blank" rel="noopener noreferrer"
+              class="group p-3 rounded-2xl bg-slate-50/90 hover:bg-indigo-50/60 border border-slate-200/80 hover:border-indigo-300 transition flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-indigo-800 truncate">สโมสรนักศึกษาคณะวิทยาศาสตร์</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">เพจ Facebook สโมสรนักศึกษาคณะวิทยาศาสตร์ ม.รามคำแหง</p>
+                <div class="text-[10px] text-slate-400 code-font mt-1 truncate">facebook.com</div>
+              </div>
+            </a>
+
+            <!-- 7. กองกิจการนักศึกษา -->
+            <a href="https://www.facebook.com/share/1A4QnZeZd8/" target="_blank" rel="noopener noreferrer"
+              class="group p-3 rounded-2xl bg-slate-50/90 hover:bg-purple-50/60 border border-slate-200/80 hover:border-purple-300 transition flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-purple-800 truncate">กองกิจการนักศึกษา</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-purple-600 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">เพจ Facebook กองกิจการนักศึกษา มหาวิทยาลัยรามคำแหง</p>
+                <div class="text-[10px] text-slate-400 code-font mt-1 truncate">facebook.com</div>
+              </div>
+            </a>
+
+            <!-- 8. หน่วยบัตรประจำตัวนักศึกษา -->
+            <a href="https://www.facebook.com/share/1EoXKDXdJJ/" target="_blank" rel="noopener noreferrer"
+              class="group p-3 rounded-2xl bg-slate-50/90 hover:bg-rose-50/60 border border-slate-200/80 hover:border-rose-300 transition flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-rose-800 truncate">หน่วยบัตรประจำตัวนักศึกษา</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-rose-600 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">เพจ Facebook หน่วยบัตรประจำตัวนักศึกษา ม.รามคำแหง</p>
+                <div class="text-[10px] text-slate-400 code-font mt-1 truncate">facebook.com</div>
+              </div>
+            </a>
+
+            <!-- 10. มหาวิทยาลัยรามคำแหง -->
+            <a href="https://www.facebook.com/share/1RJuLrFdUj/" target="_blank" rel="noopener noreferrer"
+              class="group p-3 rounded-2xl bg-slate-50/90 hover:bg-blue-50/60 border border-slate-200/80 hover:border-blue-300 transition flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-blue-900 truncate">มหาวิทยาลัยรามคำแหง</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-700 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">เพจ Facebook หลัก มหาวิทยาลัยรามคำแหง</p>
+                <div class="text-[10px] text-slate-400 code-font mt-1 truncate">facebook.com</div>
+              </div>
+            </a>
+          </div>
+        </section>
+      `;
+    }
+
+    function jumpToSlot(slotId) {
+      appState.expandedSlots[slotId] = true;
+      appState.trackerFilter.search = '';
+      appState.trackerFilter.category = 'ALL';
+      appState.trackerFilter.status = 'ALL';
+      appState.trackerFilter.eligibleOnly = false;
+      switchTab('tracker');
+      setTimeout(() => {
+        const el = document.getElementById(`slot-card-${slotId}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    }
+
+    // =========================================================================
+    // 8. VIEW 2: COURSE TRACKER ('รายวิชา' — 50 SLOTS)
+    // =========================================================================
+    function renderTracker() {
+      const container = document.getElementById('view-tracker');
+      const statusMap = getCourseStatusMap();
+      const f = appState.trackerFilter;
+
+      const filtered = appState.slots.filter(s => {
+        const eff = getEffectiveSlot(s);
+        const prereqRes = evaluatePrerequisite(eff.prereq, statusMap);
+
+        if (f.category !== 'ALL' && s.category !== f.category) return false;
+        if (f.status !== 'ALL' && s.status !== f.status) return false;
+        if (f.eligibleOnly && (s.status !== 'ยังไม่เริ่ม' || !prereqRes.met)) return false;
+
+        if (f.search.trim()) {
+          const q = f.search.trim().toLowerCase();
+          const match = eff.code.toLowerCase().includes(q) ||
+                        eff.nameTh.toLowerCase().includes(q) ||
+                        (eff.nameEn || '').toLowerCase().includes(q) ||
+                        s.defaultCode.toLowerCase().includes(q) ||
+                        (s.semester || '').toLowerCase().includes(q);
+          if (!match) return false;
+        }
+        return true;
+      });
+
+      const categories = ['ALL', 'วิชาศึกษาทั่วไป', 'วิชาแกน', 'วิชาบังคับ', 'วิชาบังคับเลือก', 'วิชาเลือก', 'วิชาเลือกเสรี'];
+      const statuses = ['ALL', 'กำลังเรียน', 'ผ่านแล้ว', 'ยังไม่เริ่ม'];
+
+      container.innerHTML = `
+        <!-- Filter & Search Controls -->
+        <div class="bg-white rounded-3xl p-3.5 sm:p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+          <div class="relative">
+            <input type="text" id="trackerSearchInput" value="${escapeHtml(f.search)}" oninput="onTrackerSearch(this.value)"
+              placeholder="ค้นหารหัสวิชา, ชื่อวิชา, หรือภาคเรียน (เช่น 2/69)..."
+              class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-emerald-500" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+            ${f.search ? `
+              <button type="button" onclick="onTrackerSearch('')" class="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 text-xs px-1">✕</button>
+            ` : ''}
+          </div>
+
+          <!-- Horizontal Category Pills -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            ${categories.map(cat => {
+              const active = f.category === cat;
+              const label = cat === 'ALL' ? 'ทุกหมวด (50)' : cat;
+              return `
+                <button type="button" onclick="setTrackerCategory('${cat}')"
+                  class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-medium transition ${active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                  ${label}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Status & Eligibility Row -->
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+              ${statuses.map(st => {
+                const active = f.status === st;
+                const label = st === 'ALL' ? 'ทุกสถานะ' : st;
+                return `
+                  <button type="button" onclick="setTrackerStatus('${st}')"
+                    class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${active ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                    ${label}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <label class="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-600 cursor-pointer select-none">
+              <input type="checkbox" ${f.eligibleOnly ? 'checked' : ''} onchange="toggleTrackerEligible(this.checked)" class="rounded text-emerald-600" />
+              <span>ลงได้ตอนนี้</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Result Count -->
+        <div class="flex items-center justify-between px-1 text-xs text-slate-500">
+          <span>แสดง <strong class="text-slate-800 code-font">${filtered.length}</strong> จาก 50 ช่องรายวิชา</span>
+          <span>แตะการ์ดเพื่อแก้ไขสถานะ/เกรด</span>
+        </div>
+
+        <!-- Course Cards List -->
+        <div class="space-y-2">
+          ${filtered.length === 0 ? `
+            <div class="bg-white rounded-3xl p-8 text-center border border-slate-200 text-xs text-slate-500">
+              ไม่พบรายวิชาที่ตรงกับเงื่อนไขการกรอง
+            </div>
+          ` : filtered.map(s => renderSlotCard(s, statusMap)).join('')}
+        </div>
+      `;
+    }
+
+    function renderSlotCard(s, statusMap) {
+      const eff = getEffectiveSlot(s);
+      const isExp = Boolean(appState.expandedSlots[s.id]);
+      const prereqRes = evaluatePrerequisite(eff.prereq, statusMap);
+
+      let accentBorder = 'border-l-slate-300';
+      let badgeHtml = `<span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-600">ยังไม่เริ่ม</span>`;
+
+      if (s.status === 'ผ่านแล้ว') {
+        accentBorder = 'border-l-emerald-500';
+        badgeHtml = `<span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-emerald-100 text-emerald-800">ผ่านแล้ว${s.grade ? ` (${escapeHtml(s.grade)})` : ''}</span>`;
+      } else if (s.status === 'กำลังเรียน') {
+        accentBorder = 'border-l-amber-500';
+        badgeHtml = `<span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-amber-100 text-amber-800">กำลังเรียน</span>`;
+      }
+
+      const needsElectivePick = s.isElective && !eff.isAssigned;
+
+      return `
+        <article id="slot-card-${s.id}" class="bg-white rounded-2xl border border-slate-200/85 border-l-4 ${accentBorder} shadow-xs overflow-hidden transition">
+          <!-- Compact Header (Always Visible) -->
+          <div onclick="toggleSlotExpand(${s.id})" class="p-3 sm:p-3.5 cursor-pointer flex items-center justify-between gap-2.5 select-none">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[11px] text-slate-400 code-font">#${s.id}</span>
+                <span class="text-xs sm:text-sm font-bold text-slate-900 code-font">${escapeHtml(eff.code)}</span>
+                <span class="text-[11px] px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 code-font">${eff.credits} นก.</span>
+                ${s.semester ? `<span class="text-[11px] text-slate-400 code-font">• ${escapeHtml(s.semester)}</span>` : ''}
+                ${needsElectivePick ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200 font-semibold">ช่องวิชาเลือก</span>` : ''}
+              </div>
+              <div class="text-xs sm:text-sm font-medium text-slate-800 truncate mt-0.5">${escapeHtml(eff.nameTh)}</div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${needsElectivePick ? `
+                <button type="button" onclick="event.stopPropagation(); openAssignModal(${s.id})"
+                  class="px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-teal-600 text-white hover:bg-teal-700 active:scale-95 transition">
+                  เลือกวิชา
+                </button>
+              ` : badgeHtml}
+              <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 ${isExp ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Expanded Details & Controls -->
+          ${isExp ? `
+            <div class="px-3.5 pb-3.5 pt-2.5 border-t border-slate-100 bg-slate-50/60 space-y-3">
+              <div class="space-y-1 text-xs">
+                ${eff.nameEn ? `<div class="text-slate-500">${escapeHtml(eff.nameEn)}</div>` : ''}
+                <div class="text-[11px] text-slate-500">${escapeHtml(s.category)} • ${escapeHtml(s.subCategory)}</div>
+                <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
+                  <span class="text-[11px] text-slate-500">บุพวิชา: <span class="code-font text-slate-700">${escapeHtml(eff.prereq)}</span></span>
+                  ${prereqRes.status === 'MET' ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">✓ ผ่านบุพวิชาแล้ว</span>` : ''}
+                  ${prereqRes.status === 'CONCURRENT' ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">กำลังเรียนบุพวิชา (${prereqRes.inProgress.join(', ')})</span>` : ''}
+                  ${prereqRes.status === 'BLOCKED' ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold">⚠ ต้องผ่าน ${prereqRes.missing.join(', ')} ก่อน</span>` : ''}
+                </div>
+              </div>
+
+              ${s.isElective ? `
+                <div class="p-2.5 rounded-xl bg-teal-50/80 border border-teal-200/80 flex items-center justify-between gap-2">
+                  <div class="min-w-0 text-xs text-teal-900">
+                    <span class="font-semibold">รายวิชาที่เลือก:</span>
+                    <span class="truncate">${eff.isAssigned ? `${escapeHtml(eff.code)} — ${escapeHtml(eff.nameTh)}` : 'ยังไม่ได้เลือกวิชาลงช่องนี้'}</span>
+                  </div>
+                  <button type="button" onclick="event.stopPropagation(); openAssignModal(${s.id})"
+                    class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-700 text-white hover:bg-teal-800 transition">
+                    ${eff.isAssigned ? 'เปลี่ยนวิชา' : 'เลือกวิชา'}
+                  </button>
+                </div>
+              ` : ''}
+
+              <!-- Touch-Friendly Status / Semester / Grade Controls -->
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">สถานะ</label>
+                  <select onchange="updateSlotStatus(${s.id}, this.value)" class="w-full px-2 py-1.5 text-xs rounded-xl border border-slate-200 bg-white font-medium text-slate-800">
+                    <option value="ยังไม่เริ่ม" ${s.status === 'ยังไม่เริ่ม' ? 'selected' : ''}>ยังไม่เริ่ม</option>
+                    <option value="กำลังเรียน" ${s.status === 'กำลังเรียน' ? 'selected' : ''}>กำลังเรียน</option>
+                    <option value="ผ่านแล้ว" ${s.status === 'ผ่านแล้ว' ? 'selected' : ''}>ผ่านแล้ว</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">ภาคเรียน</label>
+                  <input type="text" value="${escapeHtml(s.semester)}" onchange="updateSlotSemester(${s.id}, this.value)"
+                    placeholder="เช่น 2/69" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white code-font text-slate-800" />
+                </div>
+
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">เกรด</label>
+                  <select onchange="updateSlotGrade(${s.id}, this.value)" class="w-full px-2 py-1.5 text-xs rounded-xl border border-slate-200 bg-white code-font font-semibold text-slate-800">
+                    <option value="" ${!s.grade ? 'selected' : ''}>-</option>
+                    ${['A', 'B+', 'B', 'C+', 'C', 'D+', 'D', 'F', 'S', 'U', 'W'].map(g => `
+                      <option value="${g}" ${s.grade === g ? 'selected' : ''}>${g}</option>
+                    `).join('')}
+                  </select>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    function toggleSlotExpand(slotId) {
+      appState.expandedSlots[slotId] = !appState.expandedSlots[slotId];
+      renderTracker();
+    }
+
+    function onTrackerSearch(val) {
+      appState.trackerFilter.search = val;
+      renderTracker();
+      const input = document.getElementById('trackerSearchInput');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function setTrackerCategory(cat) {
+      appState.trackerFilter.category = cat;
+      renderTracker();
+    }
+
+    function setTrackerStatus(st) {
+      appState.trackerFilter.status = st;
+      renderTracker();
+    }
+
+    function toggleTrackerEligible(checked) {
+      appState.trackerFilter.eligibleOnly = checked;
+      renderTracker();
+    }
+
+    function updateSlotStatus(slotId, newStatus) {
+      const slot = appState.slots.find(s => s.id === slotId);
+      if (!slot) return;
+      slot.status = newStatus;
+      saveState();
+      renderCurrentTab();
+    }
+
+    function updateSlotSemester(slotId, newSemester) {
+      const slot = appState.slots.find(s => s.id === slotId);
+      if (!slot) return;
+      slot.semester = newSemester.trim();
+      saveState();
+      renderCurrentTab();
+    }
+
+    function updateSlotGrade(slotId, newGrade) {
+      const slot = appState.slots.find(s => s.id === slotId);
+      if (!slot) return;
+      slot.grade = newGrade;
+      if (['A', 'B+', 'B', 'C+', 'C', 'D+', 'D', 'S'].includes(newGrade)) {
+        slot.status = 'ผ่านแล้ว';
+      }
+      saveState();
+      renderCurrentTab();
+    }
+
+    // =========================================================================
+    // 9. VIEW 3: ELECTIVES CATALOG ('คลังวิชา' — 100 ELECTIVES + 37 GE)
+    // =========================================================================
+    function renderCatalog() {
+      const container = document.getElementById('view-catalog');
+      const statusMap = getCourseStatusMap();
+      const cf = appState.catalogFilter;
+
+      // Map assigned codes to slot IDs
+      const assignedMap = {};
+      appState.slots.forEach(s => {
+        if (s.assignedCourse) {
+          assignedMap[s.assignedCourse.code.toUpperCase()] = s.id;
+        }
+      });
+
+      const allCourses = [...ELECTIVE_CATALOG, ...GE_CATALOG];
+
+      const filtered = allCourses.filter(c => {
+        if (cf.pool === 'COMPULSORY' && c.group !== 'วิชาบังคับเลือก') return false;
+        if (cf.pool === 'MAJOR' && c.group !== 'วิชาเลือกเฉพาะสาขา') return false;
+        if (cf.pool === 'GE' && c.group !== 'วิชาศึกษาทั่วไป') return false;
+
+        if (cf.pool === 'MAJOR' && cf.subField !== 'ALL' && c.subField !== cf.subField) return false;
+
+        const prereqRes = evaluatePrerequisite(c.prereq, statusMap);
+        if (cf.eligibleOnly && !prereqRes.met) return false;
+
+        if (cf.search.trim()) {
+          const q = cf.search.trim().toLowerCase();
+          const match = c.code.toLowerCase().includes(q) ||
+                        c.nameTh.toLowerCase().includes(q) ||
+                        (c.nameEn || '').toLowerCase().includes(q) ||
+                        (c.prereq || '').toLowerCase().includes(q);
+          if (!match) return false;
+        }
+        return true;
+      });
+
+      const pools = [
+        { key: 'ALL', label: `ทั้งหมด (${allCourses.length})` },
+        { key: 'COMPULSORY', label: 'บังคับเลือก (7)' },
+        { key: 'MAJOR', label: 'เลือกเฉพาะสาขา (93)' },
+        { key: 'GE', label: 'ศึกษาทั่วไป RAM (37)' }
+      ];
+
+      const subFields = ['ALL', 'BID', 'BIO', 'BOT', 'MIC', 'ZOO'];
+
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl p-3.5 sm:p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+          <div class="relative">
+            <input type="text" id="catalogSearchInput" value="${escapeHtml(cf.search)}" oninput="onCatalogSearch(this.value)"
+              placeholder="ค้นหาวิชาเลือกในคลัง (เช่น BOT3401, พันธุศาสตร์, ญี่ปุ่น)..."
+              class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-emerald-500" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+            ${cf.search ? `<button type="button" onclick="onCatalogSearch('')" class="absolute right-2.5 top-2 text-slate-400 text-xs px-1">✕</button>` : ''}
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            ${pools.map(p => {
+              const active = cf.pool === p.key;
+              return `
+                <button type="button" onclick="setCatalogPool('${p.key}')"
+                  class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-medium transition ${active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                  ${p.label}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${cf.pool === 'MAJOR' ? `
+            <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+              ${subFields.map(sf => {
+                const active = cf.subField === sf;
+                return `
+                  <button type="button" onclick="setCatalogSubField('${sf}')"
+                    class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold code-font transition ${active ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}">
+                    ${sf === 'ALL' ? 'ทุกกลุ่มวิชา' : sf}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          ` : ''}
+
+          <div class="flex items-center justify-between text-xs text-slate-500 pt-0.5">
+            <span>พบ <strong class="text-slate-800 code-font">${filtered.length}</strong> รายวิชา</span>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-[11px] font-medium text-slate-600">
+              <input type="checkbox" ${cf.eligibleOnly ? 'checked' : ''} onchange="toggleCatalogEligible(this.checked)" class="rounded text-emerald-600" />
+              <span>ปลดล็อกบุพวิชาแล้ว</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          ${filtered.length === 0 ? `
+            <div class="bg-white rounded-3xl p-8 text-center border border-slate-200 text-xs text-slate-500">
+              ไม่พบรายวิชาในคลังที่ตรงกับคำค้นหา
+            </div>
+          ` : filtered.map(c => {
+            const isExp = Boolean(appState.expandedCatalog[c.code]);
+            const prereqRes = evaluatePrerequisite(c.prereq, statusMap);
+            const assignedSlotId = assignedMap[c.code.toUpperCase()];
+            const encoded = JSON.stringify(c).replace(/'/g, '&#39;');
+
+            return `
+              <article class="bg-white rounded-2xl border border-slate-200/85 shadow-xs overflow-hidden">
+                <div onclick="toggleCatalogExpand('${c.code}')" class="p-3 sm:p-3.5 cursor-pointer flex items-center justify-between gap-2.5 select-none">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="text-xs sm:text-sm font-bold text-slate-900 code-font">${escapeHtml(c.code)}</span>
+                      <span class="text-[11px] px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 code-font">${c.credits} นก.</span>
+                      <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-50 text-slate-500 border border-slate-200/80">${escapeHtml(c.subField || c.subGroup || c.group)}</span>
+                      ${prereqRes.status === 'BLOCKED' ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">ติดบุพวิชา</span>` : ''}
+                    </div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-800 truncate mt-0.5">${escapeHtml(c.nameTh)}</div>
+                  </div>
+
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${assignedSlotId ? `
+                      <span class="px-2 py-1 rounded-xl text-[11px] font-semibold bg-emerald-100 text-emerald-800">อยู่ในช่อง #${assignedSlotId}</span>
+                    ` : `
+                      <button type="button" onclick='event.stopPropagation(); openQuickSlotPicker(${encoded})'
+                        class="px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-emerald-600 text-white hover:bg-emerald-700 active:scale-95 transition">
+                        + เลือกเข้าแผน
+                      </button>
+                    `}
+                    <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 ${isExp ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </div>
+                </div>
+
+                ${isExp ? `
+                  <div class="px-3.5 pb-3 pt-2 border-t border-slate-100 bg-slate-50/60 text-xs space-y-1">
+                    ${c.nameEn ? `<div class="text-slate-500">${escapeHtml(c.nameEn)}</div>` : ''}
+                    <div class="text-[11px] text-slate-500">หมวด: ${escapeHtml(c.group)}</div>
+                    <div class="text-[11px] text-slate-500">บุพวิชา (Prerequisite): <span class="code-font text-slate-800">${escapeHtml(c.prereq || 'ไม่มี')}</span></div>
+                  </div>
+                ` : ''}
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function toggleCatalogExpand(code) {
+      appState.expandedCatalog[code] = !appState.expandedCatalog[code];
+      renderCatalog();
+    }
+
+    function onCatalogSearch(val) {
+      appState.catalogFilter.search = val;
+      renderCatalog();
+      const input = document.getElementById('catalogSearchInput');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function setCatalogPool(pool) {
+      appState.catalogFilter.pool = pool;
+      appState.catalogFilter.subField = 'ALL';
+      renderCatalog();
+    }
+
+    function setCatalogSubField(sf) {
+      appState.catalogFilter.subField = sf;
+      renderCatalog();
+    }
+
+    function toggleCatalogEligible(checked) {
+      appState.catalogFilter.eligibleOnly = checked;
+      renderCatalog();
+    }
+
+    // =========================================================================
+    // 10. QUICK SLOT PICKER MODAL (FROM CATALOG TAB)
+    // =========================================================================
+    function openQuickSlotPicker(courseObj) {
+      appState.quickAssignCourse = courseObj;
+      document.getElementById('quickSlotCourseLabel').textContent = `${courseObj.code} — ${courseObj.nameTh} (${courseObj.credits} นก.)`;
+
+      let candidateSlots = [];
+      if (courseObj.group === 'วิชาบังคับเลือก') {
+        candidateSlots = appState.slots.filter(s => s.poolType === 'COMPULSORY_ELECTIVE' || s.poolType === 'FREE_ELECTIVE');
+      } else if (courseObj.group === 'วิชาเลือกเฉพาะสาขา') {
+        candidateSlots = appState.slots.filter(s => s.poolType === 'MAJOR_ELECTIVE' || s.poolType === 'FREE_ELECTIVE');
+      } else if (courseObj.subGroup) {
+        if (courseObj.subGroup.startsWith('1.1')) {
+          candidateSlots = appState.slots.filter(s => s.poolType === 'GE_1_1' || s.poolType === 'FREE_ELECTIVE');
+        } else if (courseObj.subGroup.startsWith('1.2')) {
+          candidateSlots = appState.slots.filter(s => s.poolType === 'GE_1_2' || s.poolType === 'FREE_ELECTIVE');
+        } else {
+          candidateSlots = appState.slots.filter(s => s.poolType === 'GE_1_3' || s.poolType === 'FREE_ELECTIVE');
+        }
+      } else {
+        candidateSlots = appState.slots.filter(s => s.isElective);
+      }
+
+      candidateSlots.sort((a, b) => Number(Boolean(a.assignedCourse)) - Number(Boolean(b.assignedCourse)) || a.id - b.id);
+
+      const optionsEl = document.getElementById('quickSlotOptions');
+      optionsEl.innerHTML = candidateSlots.map(s => {
+        const eff = getEffectiveSlot(s);
+        const isOccupied = Boolean(s.assignedCourse);
+        return `
+          <button type="button" onclick="confirmQuickAssign(${s.id})"
+            class="w-full text-left p-3 rounded-2xl border ${isOccupied ? 'border-amber-200 bg-amber-50/40' : 'border-slate-200 bg-white hover:border-emerald-500'} flex items-center justify-between gap-3 transition">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-900 code-font">ช่อง #${s.id}: ${escapeHtml(s.defaultCode)}</div>
+              <div class="text-[11px] text-slate-500 truncate">${escapeHtml(s.subCategory)}</div>
+              ${isOccupied
+                ? `<div class="text-[11px] font-semibold text-amber-800 mt-0.5 truncate">มีวิชาเดิม: ${escapeHtml(eff.code)} (${escapeHtml(eff.nameTh)})</div>`
+                : `<div class="text-[11px] font-semibold text-emerald-700 mt-0.5">ช่องว่าง (พร้อมบรรจุ)</div>`}
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-semibold ${isOccupied ? 'bg-amber-600 text-white' : 'bg-emerald-600 text-white'}">
+              ${isOccupied ? 'แทนที่' : 'เลือกช่องนี้'}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('quickSlotPickerModal').classList.remove('hidden');
+    }
+
+    function closeQuickSlotPicker() {
+      document.getElementById('quickSlotPickerModal').classList.add('hidden');
+      appState.quickAssignCourse = null;
+    }
+
+    function confirmQuickAssign(slotId) {
+      const slot = appState.slots.find(s => s.id === slotId);
+      const c = appState.quickAssignCourse;
+      if (!slot || !c) return;
+
+      slot.assignedCourse = {
+        code: c.code,
+        nameTh: c.nameTh,
+        nameEn: c.nameEn || '',
+        credits: c.credits,
+        prereq: c.prereq || 'ไม่มี'
+      };
+      saveState();
+      closeQuickSlotPicker();
+      renderCatalog();
+      showToast(`บรรจุวิชา ${c.code} ลงในช่อง #${slot.id} เรียบร้อยแล้ว`);
+    }
+
+    // =========================================================================
+    // 11. SLOT COURSE PICKER BOTTOM SHEET ('เลือกวิชา' IN TRACKER TAB)
+    // =========================================================================
+    function getCandidateCoursesForSlot(slot) {
+      if (!slot) return [];
+      const dc = (slot.defaultCode || '').trim();
+
+      if (dc === 'RAM1101-1103') {
+        return GE_CATALOG.filter(c => ['RAM1101', 'RAM1102', 'RAM1103'].includes(c.code));
+      }
+      if (dc === 'RAM1201-1204') {
+        return GE_CATALOG.filter(c => ['RAM1201', 'RAM1202', 'RAM1203', 'RAM1204'].includes(c.code));
+      }
+      if (dc === 'RAM1141-1142') {
+        return GE_CATALOG.filter(c => ['RAM1141', 'RAM1142'].includes(c.code));
+      }
+      if (dc === 'RAM1112-1128') {
+        return GE_CATALOG.filter(c => {
+          const num = parseInt(c.code.replace('RAM', ''), 10);
+          return num >= 1112 && num <= 1128;
+        });
+      }
+      if (dc === 'RAM1211-1214') {
+        return GE_CATALOG.filter(c => ['RAM1211', 'RAM1212', 'RAM1213', 'RAM1214'].includes(c.code));
+      }
+      if (dc === 'RAM1311-1312') {
+        return GE_CATALOG.filter(c => ['RAM1311', 'RAM1312'].includes(c.code));
+      }
+      if (dc === 'RAM1131-1132') {
+        return GE_CATALOG.filter(c => ['RAM1131', 'RAM1132'].includes(c.code));
+      }
+      if (dc === 'RAM1302-1303') {
+        return GE_CATALOG.filter(c => ['RAM1302', 'RAM1303'].includes(c.code));
+      }
+
+      if (slot.poolType === 'GE_1_1') {
+        return GE_CATALOG.filter(c => c.subGroup.startsWith('1.1'));
+      }
+      if (slot.poolType === 'GE_1_2') {
+        return GE_CATALOG.filter(c => c.subGroup.startsWith('1.2'));
+      }
+      if (slot.poolType === 'GE_1_3') {
+        return GE_CATALOG.filter(c => c.subGroup.startsWith('1.3'));
+      }
+      if (slot.poolType === 'COMPULSORY_ELECTIVE') {
+        return ELECTIVE_CATALOG.filter(c => c.group === 'วิชาบังคับเลือก');
+      }
+      if (slot.poolType === 'MAJOR_ELECTIVE') {
+        return ELECTIVE_CATALOG.filter(c => c.group === 'วิชาเลือกเฉพาะสาขา');
+      }
+      return [...ELECTIVE_CATALOG, ...GE_CATALOG];
+    }
+
+    function openAssignModal(slotId) {
+      const slot = appState.slots.find(s => s.id === slotId);
+      if (!slot) return;
+      appState.activeAssignSlotId = slotId;
+
+      document.getElementById('assignModalTitle').textContent = `เลือกวิชา • ช่อง #${slot.id} (${slot.defaultCode})`;
+      document.getElementById('assignModalSubtitle').textContent = `${slot.category} • ${slot.subCategory}`;
+      document.getElementById('modalSearchInput').value = '';
+      document.getElementById('modalEligibleOnly').checked = false;
+
+      const customBox = document.getElementById('customCourseBox');
+      const customCodeEl = document.getElementById('customCodeInput');
+      const customThEl = document.getElementById('customNameThInput');
+      const customEnEl = document.getElementById('customNameEnInput');
+      const customCrEl = document.getElementById('customCreditsInput');
+      const clearBtn = document.getElementById('clearSlotAssignmentBtn');
+
+      if (slot.assignedCourse) {
+        customCodeEl.value = slot.assignedCourse.code || '';
+        customThEl.value = slot.assignedCourse.nameTh || '';
+        customEnEl.value = slot.assignedCourse.nameEn || '';
+        customCrEl.value = slot.assignedCourse.credits !== undefined ? slot.assignedCourse.credits : slot.credits;
+        clearBtn.classList.remove('hidden');
+      } else {
+        customCodeEl.value = '';
+        customThEl.value = '';
+        customEnEl.value = '';
+        customCrEl.value = slot.credits || 3;
+        clearBtn.classList.add('hidden');
+      }
+
+      // Auto-expand custom form for Free Electives
+      if (slot.poolType === 'FREE_ELECTIVE') {
+        customBox.classList.remove('hidden');
+      } else {
+        customBox.classList.add('hidden');
+      }
+
+      renderAssignModalList();
+      document.getElementById('assignModal').classList.remove('hidden');
+    }
+
+    function closeAssignModal() {
+      document.getElementById('assignModal').classList.add('hidden');
+      appState.activeAssignSlotId = null;
+    }
+
+    function toggleCustomCourseForm() {
+      const box = document.getElementById('customCourseBox');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    function renderAssignModalList() {
+      const slot = appState.slots.find(s => s.id === appState.activeAssignSlotId);
+      const listEl = document.getElementById('assignModalList');
+      const countEl = document.getElementById('modalCandidateCount');
+      if (!slot || !listEl) return;
+
+      const statusMap = getCourseStatusMap();
+      const q = (document.getElementById('modalSearchInput').value || '').trim().toLowerCase();
+      const eligibleOnly = document.getElementById('modalEligibleOnly').checked;
+
+      const assignedElsewhere = new Set();
+      appState.slots.forEach(s => {
+        if (s.id !== slot.id && s.assignedCourse) {
+          assignedElsewhere.add(s.assignedCourse.code.toUpperCase());
+        }
+      });
+
+      const candidates = getCandidateCoursesForSlot(slot).filter(c => {
+        const evalRes = evaluatePrerequisite(c.prereq, statusMap);
+        if (eligibleOnly && !evalRes.met) return false;
+        if (q) {
+          const match = c.code.toLowerCase().includes(q) ||
+                        c.nameTh.toLowerCase().includes(q) ||
+                        (c.nameEn || '').toLowerCase().includes(q) ||
+                        (c.prereq || '').toLowerCase().includes(q);
+          if (!match) return false;
+        }
+        return true;
+      });
+
+      if (countEl) countEl.textContent = `${candidates.length} วิชา`;
+
+      if (candidates.length === 0) {
+        listEl.innerHTML = `
+          <div class="py-8 text-center text-xs text-slate-500 space-y-2">
+            <div>ไม่พบรายวิชาในกลุ่มที่ตรงกับคำค้นหา</div>
+            <button type="button" onclick="document.getElementById('customCourseBox').classList.remove('hidden')" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-semibold">
+              + กรอกรหัสวิชาด้วยตนเอง
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = candidates.map(c => {
+        const evalRes = evaluatePrerequisite(c.prereq, statusMap);
+        const isCurrent = slot.assignedCourse && slot.assignedCourse.code.toUpperCase() === c.code.toUpperCase();
+        const isUsedOther = assignedElsewhere.has(c.code.toUpperCase());
+        const encodedCourse = JSON.stringify(c).replace(/'/g, '&#39;');
+
+        return `
+          <div class="p-3 rounded-2xl border ${isCurrent ? 'border-emerald-500 bg-emerald-50/70' : 'border-slate-200 bg-white hover:border-emerald-400'} flex items-center justify-between gap-2.5 transition">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-bold text-xs sm:text-sm text-slate-900 code-font">${escapeHtml(c.code)}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700 code-font">${c.credits} นก.</span>
+                ${evalRes.status !== 'NONE' ? (
+                  evalRes.met
+                    ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">✓ ปลดล็อกแล้ว</span>`
+                    : `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800">⚠ ขาด ${evalRes.missing.join(', ')}</span>`
+                ) : ''}
+                ${isUsedOther ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-purple-100 text-purple-800">เลือกไว้ช่องอื่นแล้ว</span>` : ''}
+              </div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-800 mt-0.5">${escapeHtml(c.nameTh)}</div>
+              ${c.nameEn ? `<div class="text-[11px] text-slate-500 truncate">${escapeHtml(c.nameEn)}</div>` : ''}
+              ${c.prereq && c.prereq !== 'ไม่มี' ? `<div class="text-[10px] text-slate-400 mt-0.5">บุพวิชา: <span class="code-font">${escapeHtml(c.prereq)}</span></div>` : ''}
+            </div>
+
+            <button type="button" onclick='selectCourseForActiveSlot(${encodedCourse})'
+              class="shrink-0 px-3 py-2 rounded-xl text-xs font-semibold ${isCurrent ? 'bg-emerald-700 text-white' : 'bg-emerald-600 text-white hover:bg-emerald-700 active:scale-95'} transition">
+              ${isCurrent ? '✓ เลือกอยู่' : 'เลือก'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectCourseForActiveSlot(courseObj) {
+      const slot = appState.slots.find(s => s.id === appState.activeAssignSlotId);
+      if (!slot || !courseObj) return;
+
+      slot.assignedCourse = {
+        code: courseObj.code,
+        nameTh: courseObj.nameTh,
+        nameEn: courseObj.nameEn || '',
+        credits: courseObj.credits !== undefined ? Number(courseObj.credits) : slot.credits,
+        prereq: courseObj.prereq || 'ไม่มี'
+      };
+      appState.expandedSlots[slot.id] = true;
+      saveState();
+      closeAssignModal();
+      renderCurrentTab();
+      showToast(`เลือกวิชา ${courseObj.code} (${courseObj.nameTh}) เรียบร้อยแล้ว`);
+    }
+
+    function applyCustomCourse() {
+      const slot = appState.slots.find(s => s.id === appState.activeAssignSlotId);
+      if (!slot) return;
+
+      const code = (document.getElementById('customCodeInput').value || '').trim().toUpperCase();
+      const nameTh = (document.getElementById('customNameThInput').value || '').trim();
+      const nameEn = (document.getElementById('customNameEnInput').value || '').trim();
+      const creditsVal = parseInt(document.getElementById('customCreditsInput').value, 10);
+
+      if (!code || !nameTh) {
+        showToast('กรุณากรอกรหัสวิชาและชื่อวิชาภาษาไทย');
+        return;
+      }
+
+      slot.assignedCourse = {
+        code,
+        nameTh,
+        nameEn,
+        credits: !isNaN(creditsVal) && creditsVal > 0 ? creditsVal : slot.credits,
+        prereq: 'ไม่มี'
+      };
+      appState.expandedSlots[slot.id] = true;
+      saveState();
+      closeAssignModal();
+      renderCurrentTab();
+      showToast(`บันทึกวิชา ${code} ลงในช่อง #${slot.id} เรียบร้อยแล้ว`);
+    }
+
+    function clearSlotAssignment() {
+      const slot = appState.slots.find(s => s.id === appState.activeAssignSlotId);
+      if (!slot) return;
+
+      slot.assignedCourse = null;
+      saveState();
+      closeAssignModal();
+      renderCurrentTab();
+      showToast(`ล้างค่าช่อง #${slot.id} กลับเป็นค่าเริ่มต้นแล้ว`);
+    }
+
+    // =========================================================================
+    // 12. VIEW 4: PREREQUISITE CHAINS ('สายวิชา')
+    // =========================================================================
+    function renderPrereqView() {
+      const container = document.getElementById('view-prereq');
+      const statusMap = getCourseStatusMap();
+
+      const chains = [
+        {
+          title: 'สายวิชาชีววิทยาหลัก (Biology Core Chain)',
+          desc: 'BIO1105 เป็นกุญแจสำคัญในการปลดล็อกวิชาบังคับชีววิทยาชั้นปีที่ 2–4 เกือบทั้งหมด',
+          tiers: [
+            { label: 'ขั้นที่ 1 (พื้นฐาน)', codes: ['BIO1105'] },
+            { label: 'ขั้นที่ 2 (วิชาบังคับระดับ 2000)', codes: ['BIO2103', 'BIO2201', 'BIO2401', 'BIO2701', 'BOT2101', 'ZOO2101', 'MIC2101'] },
+            { label: 'ขั้นที่ 3 (ระดับ 3000)', codes: ['BIO3101', 'BIO3202', 'BIO3601', 'BIO2104', 'BOT3401', 'ZOO3401', 'MIC3401'] }
+          ]
+        },
+        {
+          title: 'สายวิชาเคมีและชีวเคมี (Chemistry → Biochemistry Chain)',
+          desc: 'ต้องเรียนเรียงลำดับจากเคมีทั่วไป → เคมีอินทรีย์ → ชีวเคมีเบื้องต้น เพื่อต่อยอดสู่อณูชีววิทยาและสรีรวิทยา',
+          tiers: [
+            { label: 'ขั้นที่ 1', codes: ['CMS1101', 'CMS1107'] },
+            { label: 'ขั้นที่ 2', codes: ['CMS1102', 'CMS1108'] },
+            { label: 'ขั้นที่ 3', codes: ['CMS2201', 'CMS2203'] },
+            { label: 'ขั้นที่ 4', codes: ['BCH2101', 'BCH2102'] }
+          ]
+        },
+        {
+          title: 'สายวิชาคณิตศาสตร์ ฟิสิกส์ และวิจัย (Math, Physics & Research)',
+          desc: 'แคลคูลัส 1 ปลดล็อกแคลคูลัส 2 และฟิสิกส์ ส่วนสถิติชีวภาพปลดล็อกระเบียบวิธีวิจัยและปัญหาพิเศษ',
+          tiers: [
+            { label: 'สายคำนวณ', codes: ['MTH1101', 'MTH1102', 'PHY1105'] },
+            { label: 'สายวิจัย & สัมมนา', codes: ['STA2016', 'BIO4101', 'BIO4901', 'BIO4902'] }
+          ]
+        }
+      ];
+
+      // Build lookup for course names
+      const nameLookup = {};
+      appState.slots.forEach(s => {
+        const eff = getEffectiveSlot(s);
+        nameLookup[eff.code] = eff.nameTh;
+      });
+      ELECTIVE_CATALOG.forEach(c => { if (!nameLookup[c.code]) nameLookup[c.code] = c.nameTh; });
+
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-bold text-slate-800">สัญลักษณ์สถานะในสายวิชา:</div>
+          <div class="flex items-center gap-2 text-[11px]">
+            <span class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-semibold">ผ่านแล้ว</span>
+            <span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 font-semibold">กำลังเรียน</span>
+            <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 font-semibold">ยังไม่เริ่ม</span>
+          </div>
+        </div>
+
+        ${chains.map(chain => `
+          <section class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-sm space-y-3">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">${chain.title}</h2>
+              <p class="text-xs text-slate-500 mt-0.5">${chain.desc}</p>
+            </div>
+
+            <div class="space-y-3">
+              ${chain.tiers.map((tier, idx) => `
+                <div class="p-3 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-2">
+                  <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">${tier.label}</div>
+                  <div class="flex flex-wrap gap-2">
+                    ${tier.codes.map(code => {
+                      const st = statusMap[code] || 'ยังไม่เริ่ม';
+                      let pillCls = 'bg-white border-slate-200 text-slate-700';
+                      if (st === 'ผ่านแล้ว') pillCls = 'bg-emerald-50 border-emerald-300 text-emerald-900';
+                      else if (st === 'กำลังเรียน') pillCls = 'bg-amber-50 border-amber-300 text-amber-900';
+                      return `
+                        <div class="px-2.5 py-1.5 rounded-xl border ${pillCls} text-xs">
+                          <div class="font-bold code-font">${code}</div>
+                          <div class="text-[10px] opacity-80 truncate max-w-[160px]">${escapeHtml(nameLookup[code] || '')}</div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+                ${idx < chain.tiers.length - 1 ? `
+                  <div class="flex justify-center -my-1">
+                    <span class="text-slate-400 text-xs font-bold">↓ ปลดล็อก</span>
+                  </div>
+                ` : ''}
+              `).join('')}
+            </div>
+          </section>
+        `).join('')}
+      `;
+    }
+
+    // =========================================================================
+    // 13. EXPORT, RESET & TOAST UTILITIES
+    // =========================================================================
+    function exportProgressJson() {
+      try {
+        const m = computeMetrics();
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const payload = {
+          app: 'BSc Biology Mint Curriculum Tracker',
+          version: 3,
+          storageKey: STORAGE_KEY,
+          student: 'Mint',
+          program: 'BSc Biology (Ramkhamhaeng University)',
+          exportedAt: new Date().toISOString(),
+          summary: {
+            earnedCredits: m.earnedCredits,
+            inProgressCredits: m.inProgressCredits,
+            gpax: Number(m.gpax.toFixed(2))
+          },
+          slots: appState.slots.map(s => ({
+            id: s.id,
+            status: s.status,
+            semester: s.semester,
+            grade: s.grade,
+            assignedCourse: s.assignedCourse ? { ...s.assignedCourse } : null
+          })),
+          courses: appState.slots.map(s => {
+            const eff = getEffectiveSlot(s);
+            return {
+              slot: s.id,
+              category: s.category,
+              code: eff.code,
+              nameTh: eff.nameTh,
+              nameEn: eff.nameEn || '',
+              credits: eff.credits,
+              prereq: eff.prereq || 'ไม่มี',
+              isAssigned: eff.isAssigned,
+              status: s.status,
+              semester: s.semester,
+              grade: s.grade
+            };
+          })
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `mint-bsc-biology-backup-${todayStr}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`บันทึกไฟล์ mint-bsc-biology-backup-${todayStr}.json แล้ว`);
+      } catch (e) {
+        showToast('ไม่สามารถส่งออกไฟล์สำรองข้อมูลได้');
+      }
+    }
+
+    function triggerImportJson() {
+      const input = document.getElementById('importJsonFileInput');
+      if (input) {
+        input.value = '';
+        input.click();
+      }
+    }
+
+    function handleImportJsonFile(event) {
+      const file = event && event.target && event.target.files ? event.target.files[0] : null;
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed !== 'object') {
+            throw new Error('Invalid JSON object');
+          }
+
+          const allowedStatuses = ['ยังไม่เริ่ม', 'กำลังเรียน', 'ผ่านแล้ว'];
+          const allowedGrades = ['', 'A', 'B+', 'B', 'C+', 'C', 'D+', 'D', 'F', 'S', 'U', 'W'];
+          let updatedCount = 0;
+
+          // Support full slots array or exported summary courses array
+          const incomingList = Array.isArray(parsed.slots)
+            ? parsed.slots
+            : (Array.isArray(parsed.courses) ? parsed.courses : null);
+
+          if (!incomingList || incomingList.length === 0) {
+            throw new Error('Missing slots or courses array');
+          }
+
+          const freshSlots = cloneInitialSlots();
+
+          incomingList.forEach(item => {
+            if (!item || typeof item !== 'object') return;
+            const slotId = Number(item.id !== undefined ? item.id : item.slot);
+            if (!Number.isInteger(slotId) || slotId < 1 || slotId > 50) return;
+
+            const target = freshSlots.find(s => s.id === slotId);
+            if (!target) return;
+
+            if (typeof item.status === 'string' && allowedStatuses.includes(item.status)) {
+              target.status = item.status;
+            }
+            if (typeof item.semester === 'string') {
+              target.semester = item.semester.trim();
+            }
+            if (typeof item.grade === 'string' && allowedGrades.includes(item.grade)) {
+              target.grade = item.grade;
+            }
+
+            if (item.assignedCourse && typeof item.assignedCourse === 'object' && item.assignedCourse.code) {
+              target.assignedCourse = {
+                code: String(item.assignedCourse.code).trim().toUpperCase(),
+                nameTh: String(item.assignedCourse.nameTh || target.defaultNameTh).trim(),
+                nameEn: String(item.assignedCourse.nameEn || '').trim(),
+                credits: Number(item.assignedCourse.credits) || target.credits,
+                prereq: String(item.assignedCourse.prereq || target.prereq || 'ไม่มี').trim()
+              };
+            } else if (item.isAssigned && item.code && item.code !== target.defaultCode) {
+              target.assignedCourse = {
+                code: String(item.code).trim().toUpperCase(),
+                nameTh: String(item.nameTh || target.defaultNameTh).trim(),
+                nameEn: String(item.nameEn || '').trim(),
+                credits: Number(item.credits) || target.credits,
+                prereq: String(item.prereq || target.prereq || 'ไม่มี').trim()
+              };
+            } else {
+              target.assignedCourse = null;
+            }
+
+            updatedCount += 1;
+          });
+
+          if (updatedCount === 0) {
+            throw new Error('No valid curriculum slots found in file');
+          }
+
+          appState.slots = freshSlots;
+          saveState();
+          renderCurrentTab();
+          showToast(`นำเข้าข้อมูลสำเร็จ (${updatedCount} ช่องรายวิชา)`);
+        } catch (err) {
+          console.error('Import JSON failed:', err);
+          showToast('ไฟล์ JSON ไม่ถูกต้อง หรือรูปแบบข้อมูลไม่ตรงกับหลักสูตร');
+        }
+      };
+      reader.onerror = function () {
+        showToast('เกิดข้อผิดพลาดในการอ่านไฟล์');
+      };
+      reader.readAsText(file);
+    }
+
+    function openResetConfirm() {
+      document.getElementById('resetConfirmModal').classList.remove('hidden');
+    }
+
+    function closeResetConfirm() {
+      document.getElementById('resetConfirmModal').classList.add('hidden');
+    }
+
+    function confirmResetAll() {
+      appState.slots = cloneInitialSlots();
+      appState.expandedSlots = {};
+      saveState();
+      closeResetConfirm();
+      renderCurrentTab();
+      showToast('รีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้นเรียบร้อยแล้ว');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const textEl = document.getElementById('toastText');
+      if (!banner || !textEl) return;
+      textEl.textContent = msg;
+      banner.classList.remove('opacity-0', 'translate-y-2');
+      banner.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('opacity-0', 'translate-y-2');
+        banner.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 14. INITIALIZE APP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      switchTab('overview');
+    });
+  </script>
+</body>
+</html>
